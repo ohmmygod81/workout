@@ -924,15 +924,25 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
       $("#heroNext").innerHTML = "";
     } else {
       const first = row.ln[0];
-      $("#heroTitle").textContent = lineMain(first);
+      const allPage = row.ln.every(l => l.t === "page");
+      const sameBook = allPage && row.ln.every(l => l.book === first.book);
+      if (sameBook && row.ln.length > 1){
+        const a = first.part.replace("PART ", ""), z = row.ln[row.ln.length-1].part.replace("PART ", "");
+        $("#heroTitle").textContent = first.book + " PART " + a + "~" + z;
+      } else {
+        $("#heroTitle").textContent = lineMain(first);
+      }
       const items = $("#heroItems");
       items.innerHTML = "";
       if (row.ln.length > 1){
         row.ln.forEach(l => {
           const li = el("li");
-          const b = el("b", null, lineSub(l));
-          li.appendChild(b);
-          li.appendChild(document.createTextNode(" " + lineMain(l)));
+          if (l.t === "page"){
+            li.appendChild(el("b", null, pageText(l)));
+            li.appendChild(document.createTextNode(" " + (l.title || "")));
+          } else {
+            li.textContent = l.text || "";
+          }
           items.appendChild(li);
         });
       }
@@ -940,7 +950,7 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
       const cy = CYCLE_OF(iso);
       $("#heroMeta").innerHTML =
         '<span class="chip '+shiftCls+'">'+row.sh+' · '+row.h+'</span>'+
-        (cy ? '<span class="chip">'+cycleLabel(cy.id)+' · 날짜 '+(daysBetween(cy.start, iso)+1)+'/'+cy.rows.length+'</span>' : '')+
+        (cy ? '<span class="chip">'+cycleLabel(cy.id)+' · '+(daysBetween(cy.start, iso)+1)+'/'+cy.rows.length+'일차</span>' : '')+
         '<span class="chip">오늘 '+todayMinutes()+'분</span>';
 
       // next study day
