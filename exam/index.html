@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>전기기사 핵심기출</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="전기기사 기출">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="전기기사 필기 핵심기출 통합 — 회로이론 99 · 제어공학 51, 문제·도표·즉시 채점·단계별 풀이·영상 풀이 링크">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="kick">전기기사 필기 · 핵심기출</div>
+    <h1>전기기사 핵심기출<span class="cnt" id="hcnt">150</span></h1>
+  </div>
+  <nav class="subjbar" id="subjbar" aria-label="과목 선택"></nav>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <details class="toc">
+    <summary id="tocsum"><span>목차</span></summary>
+    <div class="tocgrid" id="toc"></div>
+  </details>
+  <div class="lead" id="lead"></div>
+  <div id="books"><div class="loading">문제 데이터를 불러오는 중…</div></div>
+</main>
+<footer class="foot">
+  <span>전기기사 필기 핵심기출 통합 · 회로이론 99 + 제어공학 51</span>
+  <span>배러데이 소현쌤 「전기기사 필기 치트키」 강의 기반 개인 복습 정리본</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
