@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<title>데일리 루틴</title>
+<title>운동 기록</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="데일리 루틴">
+<meta name="apple-mobile-web-app-title" content="운동 기록">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{
@@ -50,7 +50,7 @@
   h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.035em;font-weight:800;}
   .sub{margin:0;font-size:12.5px;color:var(--muted);letter-spacing:-.005em;}
   .pill{
-    flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--pink);
+    flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--pink);
     background:rgba(255,55,95,.14);border:1px solid rgba(255,55,95,.28);
     padding:6px 11px;border-radius:999px;margin-bottom:3px;white-space:nowrap;
   }
@@ -74,7 +74,7 @@
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;pointer-events:none;
   }
-  .ringmid b{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1;}
+  .ringmid b{font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1;}
   .ringmid small{font-size:8px;color:var(--muted);letter-spacing:0;margin-top:4px;}
 
   .ringstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:8px;}
@@ -100,62 +100,11 @@
     width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:800;flex:0 0 19px;
     display:inline-flex;align-items:center;justify-content:center;
   }
-  .n0{background:conic-gradient(from 210deg,#FF375F,#A4FF00,#00D4FF,#FF375F);color:#000;}
   .n1{background:rgba(255,55,95,.18);color:var(--pink);}
   .n2{background:rgba(164,255,0,.14);color:var(--green-txt);}
   .n3{background:rgba(0,212,255,.15);color:var(--cyan);}
   .n4{background:rgba(10,132,255,.18);color:#4DA6FF;}
   .hint{font-size:9.5px;color:var(--dim);letter-spacing:0;}
-
-  /* ───────── ① 오늘의 루틴 현황 ───────── */
-  .rcard{padding:14px 14px 15px;}
-  .routine{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-  .rcol{background:var(--sub);border-radius:16px;padding:10px 10px 11px;min-width:0;}
-  .rh{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--faint);letter-spacing:0;}
-  .rh i{width:6px;height:6px;border-radius:50%;flex:0 0 6px;}
-  .rstate{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.02em;margin-top:7px;padding:3px 7px;border-radius:999px;white-space:nowrap;}
-  .st-ok{color:var(--pink);background:rgba(255,55,95,.14);}
-  .st-wait{color:var(--green-txt);background:rgba(164,255,0,.10);}
-  .rval{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:8px;white-space:nowrap;}
-  .rval em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--faint);margin-left:2px;letter-spacing:0;}
-  .rbar{height:6px;border-radius:3px;background:#3A3A3C;overflow:hidden;margin-top:8px;}
-  .tr-ok{background:rgba(255,55,95,.16);}
-  .tr-wait{background:rgba(164,255,0,.12);}
-  .rfill{height:100%;border-radius:3px;}
-  .rsub{margin-top:7px;font-size:9px;line-height:1.5;color:var(--dim);letter-spacing:0;}
-  .rsub b{color:var(--faint);font-weight:700;}
-
-  .ddays{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;}
-  .dday{background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.20);border-radius:13px;padding:8px 9px;}
-  .dday .dl{display:block;font-size:8.5px;color:#9FC4F0;letter-spacing:0;}
-  .dday .dv{display:flex;align-items:baseline;gap:4px;margin-top:2px;}
-  .dday b{font-size:14px;font-weight:800;color:#6CB6FF;letter-spacing:-.02em;}
-  .dday .dd{font-size:8.5px;color:var(--faint);letter-spacing:0;}
-
-  .wk{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;}
-  .wkhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
-  .wkhead .t{font-size:9.5px;color:var(--faint);letter-spacing:0;}
-  .wkhead .s{font-size:9px;color:var(--dim);letter-spacing:0;}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;}
-  .wday{background:var(--sub);border-radius:11px;padding:6px 1px 7px;text-align:center;border:1px solid transparent;}
-  .wday .wl{display:block;font-size:8px;color:var(--dim);letter-spacing:0;}
-  .wday .wn{display:block;font-size:9.5px;font-weight:800;color:var(--faint);letter-spacing:-.02em;margin-top:1px;}
-  .wd{display:flex;justify-content:center;gap:3px;margin-top:5px;}
-  .wd i{width:6px;height:6px;border-radius:50%;background:#3A3A3C;display:block;}
-  .wday.today{background:rgba(255,55,95,.10);border-color:rgba(255,55,95,.30);}
-  .wday.today .wl{color:var(--pink);}
-  .wday.today .wn{color:var(--white);}
-  .wd i.on1{background:var(--pink);box-shadow:0 0 6px rgba(255,55,95,.8);}
-  .wd i.ring2{border:1.5px solid rgba(164,255,0,.55);background:transparent;}
-  .wday.next{background:transparent;border:1px dashed #333335;}
-  .wday.next .wd i{background:#2A2A2C;}
-  .wlegend{display:flex;align-items:center;gap:11px;margin-top:8px;font-size:8.5px;color:var(--dim);letter-spacing:0;}
-  .wlegend span{display:flex;align-items:center;gap:4px;}
-  .lg1{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 6px rgba(255,55,95,.8);}
-  .lg2{width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(164,255,0,.55);}
-
-  .rnote{margin-top:11px;background:rgba(164,255,0,.075);border-radius:12px;padding:8px 10px;font-size:9.5px;line-height:1.5;color:#C8F58A;letter-spacing:0;}
-  .rnote b{color:var(--green-txt);font-weight:800;}
 
   /* ───────── 종목별 볼륨 ───────── */
   .vrow{margin-bottom:15px;}
@@ -214,8 +163,6 @@
     .chip .s,.chip .v{font-size:8px;}
     .tval{font-size:22px;}
     h1{font-size:27px;}
-    .rval{font-size:18px;}
-    .week{gap:3px;}
   }
 
   /* ───────── 누적 성장 ───────── */
@@ -247,144 +194,62 @@
   <!-- 헤더 -->
   <header class="hero">
     <div class="hero-top">
-      <span class="eyebrow">DAILY ROUTINE</span>
+      <span class="eyebrow">WORKOUT LOG</span>
       <span class="date">2026.11.28 (토)</span>
     </div>
     <div class="hero-title">
       <div>
-        <h1>오늘의 루틴</h1>
-        <p class="sub">운동 + 전기기사 공부</p>
+        <h1>오늘의 운동</h1>
+        <p class="sub">첫 기록 · 3종목 10세트 · 총 109회</p>
       </div>
-      <span class="pill">DAY 01 · 야간2일차</span>
+      <span class="pill">DAY 01</span>
     </div>
   </header>
 
-  <!-- 요약 · 3겹 액티비티 링 -->
+  <!-- 요약 · 액티비티 링 -->
   <section class="card ringcard">
     <div class="ringhead">
       <span class="t">오늘의 링</span>
-      <span class="s">운동 · 공부 · 루틴</span>
+      <span class="s">다음 목표 대비</span>
     </div>
 
     <div class="ringwrap">
-      <svg class="rings" viewBox="0 0 140 140" role="img" aria-label="운동 100%, 공부 0%, 오늘 루틴 50% 달성">
+      <svg class="rings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 85%, 세트 83%, 총 횟수 91% 달성">
         <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round" stroke-width="11">
           <circle cx="70" cy="70" r="60" stroke="rgba(255,55,95,.20)"/>
           <circle cx="70" cy="70" r="44" stroke="rgba(164,255,0,.16)"/>
           <circle cx="70" cy="70" r="28" stroke="rgba(0,212,255,.18)"/>
-          <circle class="r1" cx="70" cy="70" r="60" stroke="#FF375F" stroke-dasharray="376.99" stroke-dashoffset="0"/>
-          <circle class="r2" cx="70" cy="70" r="44" stroke="#A4FF00" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
-          <circle class="r3" cx="70" cy="70" r="28" stroke="#00D4FF" stroke-dasharray="175.93" stroke-dashoffset="87.97"/>
+          <circle class="r1" cx="70" cy="70" r="60" stroke="#FF375F" stroke-dasharray="376.99" stroke-dashoffset="56.55"/>
+          <circle class="r2" cx="70" cy="70" r="44" stroke="#A4FF00" stroke-dasharray="276.46" stroke-dashoffset="46.08"/>
+          <circle class="r3" cx="70" cy="70" r="28" stroke="#00D4FF" stroke-dasharray="175.93" stroke-dashoffset="16.13"/>
         </g>
       </svg>
-      <div class="ringmid"><b>50%</b><small>오늘 루틴</small></div>
+      <div class="ringmid"><b>5,095</b><small>kg 총 볼륨</small></div>
     </div>
 
     <div class="ringstats">
       <div class="rs">
-        <span class="rl"><i class="d1"></i>운동</span>
-        <b>100<em>%</em></b>
-        <span class="pct p1">10세트 · 5,095kg</span>
+        <span class="rl"><i class="d1"></i>총 볼륨</span>
+        <b>5,095<em>kg</em></b>
+        <span class="pct p1">목표 6,000 · 85%</span>
       </div>
       <div class="rs">
-        <span class="rl"><i class="d2"></i>공부</span>
-        <b>0<em>%</em></b>
-        <span class="pct p2">0 / 60분 · 대기 중</span>
+        <span class="rl"><i class="d2"></i>세트</span>
+        <b>10<em>세트</em></b>
+        <span class="pct p2">목표 12 · 83%</span>
       </div>
       <div class="rs">
-        <span class="rl"><i class="d3"></i>루틴</span>
-        <b>50<em>%</em></b>
-        <span class="pct p3">1/2 완료 · 연속 1일째</span>
+        <span class="rl"><i class="d3"></i>총 횟수</span>
+        <b>109<em>회</em></b>
+        <span class="pct p3">목표 120 · 91%</span>
       </div>
     </div>
   </section>
 
-  <!-- 1 오늘의 루틴 현황 & 주간 스트릭 -->
+  <!-- 1 종목별 총 볼륨 -->
   <section class="sec">
     <div class="sec-head">
-      <h2><span class="n n0">1</span>오늘의 루틴 현황</h2>
-      <span class="hint">운동 완료 · 공부 대기</span>
-    </div>
-    <div class="card rcard">
-
-      <div class="routine">
-        <div class="rcol">
-          <div class="rh"><i class="d1"></i>운동</div>
-          <span class="rstate st-ok">✓ 완료</span>
-          <div class="rval c1">5,095<em>kg</em></div>
-          <div class="rbar tr-ok"><div class="rfill f1" style="width:100%"></div></div>
-          <div class="rsub"><b>3종목 · 10세트 · 109회</b><br>1시간 루틴 100%</div>
-        </div>
-        <div class="rcol">
-          <div class="rh"><i class="d2"></i>공부</div>
-          <span class="rstate st-wait">⏳ 대기 중</span>
-          <div class="rval c2">0<em>/ 60분</em></div>
-          <div class="rbar tr-wait"><div class="rfill f2" style="width:0%"></div></div>
-          <div class="rsub"><b>회로이론 PART 03 후반</b><br>교류 전력·인덕턴스 p.15~18</div>
-        </div>
-      </div>
-
-      <div class="ddays">
-        <div class="dday">
-          <span class="dl">계획 완료일</span>
-          <span class="dv"><b>D-76</b><span class="dd">2/12 (금)</span></span>
-        </div>
-        <div class="dday">
-          <span class="dl">목표 시험일</span>
-          <span class="dv"><b>D-94</b><span class="dd">3/2 (화)</span></span>
-        </div>
-      </div>
-
-      <div class="wk">
-        <div class="wkhead">
-          <span class="t">주간 스트릭</span>
-          <span class="s">11/28 ~ 12/4 · 연속 1일째</span>
-        </div>
-        <div class="week">
-          <div class="wday today">
-            <span class="wl">토</span><span class="wn">28</span>
-            <span class="wd"><i class="on1"></i><i class="ring2"></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">일</span><span class="wn">29</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">월</span><span class="wn">30</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">화</span><span class="wn">1</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">수</span><span class="wn">2</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">목</span><span class="wn">3</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-          <div class="wday next">
-            <span class="wl">금</span><span class="wn">4</span>
-            <span class="wd"><i></i><i></i></span>
-          </div>
-        </div>
-        <div class="wlegend">
-          <span><i class="lg1"></i>운동</span>
-          <span><i class="lg2"></i>공부</span>
-          <span>빈칸 = 아직</span>
-        </div>
-      </div>
-
-      <div class="rnote">공부 <b>60분</b>을 채우면 오늘 루틴 <b>100%</b> · 스트릭 <b>2일째</b>로 이어져요.</div>
-    </div>
-  </section>
-
-  <!-- 2 종목별 총 볼륨 -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2><span class="n n1">2</span>종목별 총 볼륨</h2>
+      <h2><span class="n n1">1</span>종목별 총 볼륨</h2>
       <span class="hint">무게 × 횟수 합계</span>
     </div>
     <div class="card pad">
@@ -415,10 +280,10 @@
     </div>
   </section>
 
-  <!-- 3 종목별 최고 무게 -->
+  <!-- 2 종목별 최고 무게 -->
   <section class="sec">
     <div class="sec-head">
-      <h2><span class="n n2">3</span>종목별 최고 무게</h2>
+      <h2><span class="n n2">2</span>종목별 최고 무게</h2>
       <span class="hint">한 세트 기준</span>
     </div>
     <div class="tiles">
@@ -440,10 +305,10 @@
     </div>
   </section>
 
-  <!-- 4 세트별 상세 기록 -->
+  <!-- 3 세트별 기록 -->
   <section class="sec">
     <div class="sec-head">
-      <h2><span class="n n3">4</span>세트별 상세 기록</h2>
+      <h2><span class="n n3">3</span>세트별 기록</h2>
       <span class="hint">무게 kg × 횟수</span>
     </div>
 
@@ -485,10 +350,10 @@
     </article>
   </section>
 
-  <!-- 5 누적 성장 -->
+  <!-- 4 누적 성장 -->
   <section class="sec">
     <div class="sec-head">
-      <h2><span class="n n4">5</span>누적 성장 기록</h2>
+      <h2><span class="n n4">4</span>누적 성장 기록</h2>
       <span class="hint">총 볼륨 기준</span>
     </div>
     <div class="card grow">
@@ -508,14 +373,14 @@
         <div class="g-val">— kg</div>
       </div>
       <div class="g-note">
-        오늘 기록이 <b>1일차 기준선</b>이에요. 운동을 마칠 때마다 <b>workout-log.md</b>에,
-        공부 시간은 <b>routine-log.md</b>에 쌓여 이 자리가 채워집니다.
+        오늘 기록이 <b>1일차 기준선</b>이에요. 운동을 마칠 때마다 <b>workout-log.md</b>에 한 줄씩 쌓이고
+        이 자리에 DAY 02 · 03이 이어집니다.
       </div>
     </div>
   </section>
 
   <div class="foot">
-    <span>2026.11.28 · 운동 100% · 공부 대기</span>
+    <span>2026.11.28 · 첫 기록 기준선 · 총 볼륨 5,095kg</span>
     <span class="pill">DAY 01</span>
   </div>
 
