@@ -289,10 +289,15 @@
       var a = e.target.closest('.tocrow');
       if (!a) return;
       e.preventDefault();
-      applyPart(S.sid, +a.dataset.k, true);
+      var k = +a.dataset.k;
       var d = tocEl.closest('details');
-      if (d) d.open = false;
-      remember();
+      if (d) d.open = false;          // 먼저 접어 위쪽 높이를 확정한 뒤 스크롤한다
+      applyPart(S.sid, k, false);
+      requestAnimationFrame(function () {
+        var t = root.querySelector('.book.on .part[data-k="' + k + '"]');
+        if (t) t.scrollIntoView({ block: 'start' });
+        setTimeout(remember, 350);
+      });
     });
 
     root.addEventListener('click', function (e) {
