@@ -243,13 +243,26 @@
   }
 
   /* ── 과목 전환 ── */
+  function ensureTab(btn) {
+    // 좁은 화면에서 과목 세그먼트가 가로 스크롤될 때 선택한 탭을 보이게
+    if (!btn || ssubj.scrollWidth <= ssubj.clientWidth + 1) return;
+    var r = btn.getBoundingClientRect(), br = ssubj.getBoundingClientRect();
+    if (r.left < br.left + 6) ssubj.scrollLeft += r.left - br.left - 6;
+    else if (r.right > br.right - 6) ssubj.scrollLeft += r.right - br.right + 6;
+  }
+
   function showSubject(sid, scroll) {
     if (!subjectOf(sid)) sid = SUBJ[0].id;
     S.sid = sid;
     var books = root.querySelectorAll('.book');
     for (var i = 0; i < books.length; i++) books[i].classList.toggle('on', books[i].dataset.sid === sid);
-    var btns = ssubj.querySelectorAll('.sb');
-    for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('on', btns[j].dataset.sid === sid);
+    var btns = ssubj.querySelectorAll('.sb'), cur = null;
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].dataset.sid === sid;
+      btns[j].classList.toggle('on', on);
+      if (on) cur = btns[j];
+    }
+    ensureTab(cur);
     buildNav(subjectOf(sid));
     if (scroll) window.scrollTo(0, S.y[sid] || 0);
     save();

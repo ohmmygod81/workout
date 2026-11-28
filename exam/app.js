@@ -232,13 +232,27 @@
   }
 
   /* ── 과목 전환 ── */
+  function ensureTab(btn) {
+    // 5과목 탭바: 선택한 탭이 화면 밖에 있으면 가로로만 밀어 보이게 한다
+    if (!btn) return;
+    var r = btn.getBoundingClientRect(), br = subjbar.getBoundingClientRect();
+    if (r.left < br.left + 6) subjbar.scrollLeft += r.left - br.left - 6;
+    else if (r.right > br.right - 6) subjbar.scrollLeft += r.right - br.right + 6;
+  }
+
   function showSubject(sid, scroll) {
     if (!subjectOf(sid)) sid = SUBJ[0].id;
     S.sid = sid;
     var books = root.querySelectorAll('.book');
     for (var i = 0; i < books.length; i++) books[i].classList.toggle('on', books[i].dataset.sid === sid);
     var btns = subjbar.querySelectorAll('.sb');
-    for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('on', btns[j].dataset.sid === sid);
+    var cur = null;
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].dataset.sid === sid;
+      btns[j].classList.toggle('on', on);
+      if (on) cur = btns[j];
+    }
+    ensureTab(cur);
     var s = subjectOf(sid);
     buildChips(s);
     buildTOC(s);

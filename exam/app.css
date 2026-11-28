@@ -34,15 +34,17 @@ button{font-family:inherit;}
 .brand h1 .cnt{font-size:11.5px;font-weight:800;color:#fff;background:var(--red);padding:2px 6px;
   margin-left:7px;vertical-align:2px;letter-spacing:0;font-variant-numeric:tabular-nums;}
 
-/* 과목 탭바 */
-.subjbar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px 0 7px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+/* 과목 탭바 — 5과목이 393px 폭에 모두 보이게: 선택한 탭에만 문제 수를 붙인다 */
+.subjbar{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 0 7px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
 .subjbar::-webkit-scrollbar{display:none;}
-.subjbar .sb{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
-  min-height:35px;padding:0 11px;font-size:13.5px;font-weight:800;line-height:1;letter-spacing:-.2px;
+.subjbar .sb{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+  min-height:35px;padding:0 8px;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.4px;
   color:#3a3a3a;background:#fff;border:1.5px solid #dcdcdc;border-radius:0;
   touch-action:manipulation;transition:background .12s,border-color .12s,color .12s;}
-.subjbar .sb .n{font-size:10.5px;font-weight:800;color:var(--lgray);font-variant-numeric:tabular-nums;}
+.subjbar .sb .n{display:none;font-size:10px;font-weight:800;color:var(--lgray);
+  font-variant-numeric:tabular-nums;letter-spacing:0;}
+.subjbar .sb.on .n{display:inline;}
 .subjbar .sb:active{background:#f2f2f2;}
 .subjbar .sb.on{background:var(--ink);border-color:var(--ink);color:#fff;}
 .subjbar .sb.on .n{color:#c9c9c9;}
@@ -112,6 +114,7 @@ main{max-width:600px;margin:0 auto;padding:0 var(--pad) 46px;}
 .qtag{font-size:11.5px;font-weight:800;color:var(--gray);letter-spacing:.01em;flex:1 1 auto;min-width:0;}
 .qtext{font-size:16px;line-height:1.72;color:var(--ink);margin:0 0 11px;letter-spacing:-.2px;}
 .qtext .hl,.hl{background:linear-gradient(transparent 58%,var(--sky) 58%);font-weight:700;}
+.qtext .tagmini{font-size:11px;font-weight:800;color:var(--lgray);letter-spacing:0;white-space:nowrap;}
 .hly,.hl-yel{background:linear-gradient(transparent 58%,#ffe98a 58%);font-weight:700;}
 .hl-sky{background:linear-gradient(transparent 58%,var(--sky) 58%);font-weight:700;}
 
