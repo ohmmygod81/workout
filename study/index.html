@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8EE">
+<title>전기기사 · 단트키</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="전기기사">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --cream:#FAF8EE;
+    --cream-2:#F4F0E1;
+    --card:#FFFFFF;
+    --ink:#1A1A18;
+    --ink-2:#3E3D36;
+    --muted:#8A8677;
+    --faint:#B4B0A1;
+    --line:#EDE8D8;
+    --line-2:#E4DECB;
+    --yellow:#F5C518;
+    --yellow-l:#FFD43B;
+    --yellow-soft:#FFF6D6;
+    --yellow-line:#F6E19A;
+    --yellow-ink:#8A6A00;
+    --green:#1F7A50;
+    --green-soft:#E7F6EE;
+    --red:#C9432C;
+    --red-soft:#FBEAE6;
+    --shadow:0 2px 10px rgba(74,62,24,.06), 0 1px 2px rgba(74,62,24,.05);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--cream);}
+  html{overflow-x:hidden;}
+  body{
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Helvetica Neue",Arial,"Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.45;letter-spacing:-0.02em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:calc(86px + env(safe-area-inset-bottom));
+  }
+  button{font-family:inherit;letter-spacing:inherit;color:inherit;}
+  input,select,textarea{font-family:inherit;letter-spacing:inherit;}
+  .hide{display:none !important;}
+
+  /* ---------- app frame ---------- */
+  .wrap{max-width:480px;margin:0 auto;}
+
+  .appbar{
+    display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 14px) 20px 0;
+  }
+  .brand{
+    width:40px;height:40px;border-radius:13px;flex:0 0 40px;
+    background:linear-gradient(160deg,#FFD950,#F5C518);
+    display:grid;place-items:center;
+    box-shadow:0 5px 14px rgba(245,197,24,.38);
+  }
+  .brand svg{width:21px;height:21px;fill:#231F16;}
+  .brand-name{font-size:21px;font-weight:800;letter-spacing:-0.04em;}
+  .appbar .today{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);}
+
+  main{padding:0 20px 8px;}
+
+  /* ---------- shared ---------- */
+  .card{
+    background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+    border:1px solid rgba(237,232,216,.9);
+    padding:18px;
+  }
+  .card + .card{margin-top:12px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;cursor:pointer;border-radius:999px;
+    font-size:15px;font-weight:800;letter-spacing:-0.03em;
+    padding:14px 20px;min-height:48px;
+    background:linear-gradient(180deg,#FFD84A,#F5C518);
+    color:#1F1B0F;
+    box-shadow:0 5px 14px rgba(245,197,24,.34);
+    transition:transform .08s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn.block{width:100%;}
+  .btn svg{width:17px;height:17px;stroke:#1F1B0F;fill:none;stroke-width:2.4;}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12px;font-weight:800;letter-spacing:-0.02em;
+    padding:6px 10px;border-radius:999px;
+    background:var(--cream-2);color:#6B6553;
+  }
+  .chip.night{background:#EDEAF6;color:#4E4680;}
+  .chip.day{background:#FFF2D2;color:#8A6A00;}
+  .chip.off{background:#E8F3E9;color:#2E6B44;}
+
+  .page-title{font-size:26px;font-weight:800;letter-spacing:-0.045em;line-height:1.25;}
+  .page-sub{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.5;}
+
+  .sec-title{font-size:13px;font-weight:800;color:#7B7666;letter-spacing:0.01em;margin:22px 2px 0;}
+
+  /* ---------- home ---------- */
+  .hi{font-size:14px;font-weight:600;color:var(--muted);margin:24px 0 5px;}
+  .h1{font-size:26px;font-weight:800;letter-spacing:-0.045em;line-height:1.28;margin:0;}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 12px;font-size:12.5px;font-weight:800;color:#4F4B3E;
+    box-shadow:0 1px 2px rgba(74,62,24,.03);
+  }
+  .pill b{font-weight:800;}
+  .pill.dday{background:var(--yellow-soft);border-color:var(--yellow-line);color:var(--yellow-ink);}
+  .pill.dday-2{background:#fff;border-color:var(--yellow-line);color:#8A6A00;}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);}
+
+  .hero{position:relative;overflow:hidden;margin-top:16px;padding:20px;background:linear-gradient(175deg,#FFFFFF 55%,#FFFCF0);}
+  .hero .glow{display:none;}
+  .hero .bolt{
+    position:absolute;right:18px;top:18px;width:58px;height:58px;border-radius:50%;
+    background:#FFF5CE;display:grid;place-items:center;
+  }
+  .hero .bolt svg{width:26px;height:26px;fill:#F2C008;}
+  .hero .eyebrow{font-size:12px;font-weight:800;color:#B0912A;letter-spacing:0.02em;}
+  .hero .htitle{
+    position:relative;font-size:21px;font-weight:800;letter-spacing:-0.045em;line-height:1.38;
+    margin:9px 66px 0 0;
+  }
+  @media (max-width:340px){ .hero .htitle{font-size:19.5px;margin-right:58px;} }
+  .hero .items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;}
+  .hero .items li{font-size:13.5px;color:#6D685A;line-height:1.45;}
+  .hero .items li b{color:#3E3D36;font-weight:700;}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .hero .btn{margin-top:15px;width:100%;}
+  .hero .next{
+    margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2);
+    font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:baseline;
+  }
+  .hero .next b{color:#5D5949;font-weight:800;flex:0 0 auto;}
+  .hero .next span{min-width:0;}
+
+  .quick{display:flex;align-items:center;gap:14px;padding:16px 18px;text-align:left;width:100%;cursor:pointer;}
+  .quick .txt{flex:1;min-width:0;}
+  .quick .t{font-size:17px;font-weight:800;letter-spacing:-0.035em;}
+  .quick .s{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .quick .art{
+    flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#FFF8DE;
+    display:grid;place-items:center;
+  }
+  .quick .art svg{width:24px;height:24px;stroke:#D8A800;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .quick .arrow{flex:0 0 auto;color:#CFC9B6;font-size:19px;font-weight:700;margin-left:-4px;}
+
+  .strip{
+    display:flex;align-items:center;gap:10px;margin-top:16px;padding:13px 16px;
+    background:#FFFCF1;border:1px solid var(--yellow-line);border-radius:14px;
+    font-size:12.5px;color:#7A6A2E;font-weight:700;
+  }
+  .strip svg{width:16px;height:16px;stroke:#B79A2E;fill:none;stroke-width:1.8;flex:0 0 16px;}
+  .strip span{min-width:0;}
+
+  /* ---------- notes ---------- */
+  .notes-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:24px;}
+  .count-badge{
+    flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:7px 11px;font-size:12px;font-weight:800;color:#6C6656;
+  }
+  .count-badge b{color:var(--ink);font-size:15px;}
+  .add-btn{margin-top:16px;}
+  .search{margin-top:14px;position:relative;}
+  .search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#A9A491;fill:none;stroke-width:1.8;}
+  input.searchinput{
+    width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:13px 44px 13px 14px;font-size:15px;color:var(--ink);outline:none;appearance:none;
+  }
+  input.searchinput::placeholder{color:#B6B1A0;}
+  input.searchinput:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.18);}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;margin:12px -20px 0;padding:2px 20px 4px;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chipbtn{
+    flex:0 0 auto;background:#fff;border:1px solid var(--line);color:#6E6959;
+    border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;cursor:pointer;
+  }
+  .chipbtn.on{background:#1A1A18;border-color:#1A1A18;color:#fff;}
+
+  .seg{display:flex;gap:6px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;}
+  .seg button{
+    flex:1;border:none;background:transparent;border-radius:999px;
+    padding:9px 6px;font-size:12.5px;font-weight:800;color:#8A8574;cursor:pointer;
+    white-space:nowrap;
+  }
+  .seg button.on{background:var(--ink);color:#fff;}
+
+  .note{padding:16px;margin-top:12px;}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;}
+  .b{font-size:11.5px;font-weight:800;letter-spacing:-0.02em;padding:5px 9px;border-radius:8px;}
+  .b.todo{background:var(--yellow-soft);color:var(--yellow-ink);}
+  .b.done{background:var(--green-soft);color:var(--green);}
+  .b.sub{background:#F7F4E9;color:#7C7664;border:1px solid #EFE9D6;}
+  .note h3{font-size:16.5px;font-weight:800;letter-spacing:-0.04em;line-height:1.4;margin:10px 0 0;}
+  .note .body{font-size:13.5px;color:#6D685A;line-height:1.58;margin:6px 0 0;white-space:pre-wrap;}
+  .note .body.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .note .thumb{
+    display:block;margin-top:12px;border-radius:12px;border:1px solid var(--line);
+    max-width:100%;max-height:300px;width:auto;object-fit:contain;
+    background:#FBF8EC;cursor:zoom-in;
+  }
+  .note .meta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    margin-top:12px;padding-top:11px;border-top:1px solid #F4F0E2;
+    font-size:12px;color:var(--muted);font-weight:600;
+  }
+  .note .meta svg{width:13px;height:13px;stroke:#B3AE9C;fill:none;stroke-width:1.9;flex:0 0 13px;}
+  .note .meta .sep{color:#D5D0BF;}
+  .note .acts{display:flex;gap:7px;margin-top:12px;}
+  .mini{
+    border:1px solid var(--line-2);background:#fff;border-radius:10px;
+    padding:9px 12px;font-size:12.5px;font-weight:800;color:#5F5A4C;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .mini svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+  .mini.on{background:var(--green-soft);border-color:#CFE9DA;color:var(--green);}
+  .mini.danger{color:#B05340;border-color:#F0D9D2;background:#FFF9F7;margin-left:auto;}
+  .mini.warn{background:var(--yellow-soft);border-color:var(--yellow-line);color:var(--yellow-ink);}
+
+  .empty{
+    text-align:center;padding:34px 22px;background:#fff;border:1px dashed var(--line-2);
+    border-radius:var(--r);margin-top:14px;
+  }
+  .empty .ic{width:54px;height:54px;border-radius:50%;background:#FFF8DE;display:grid;place-items:center;margin:0 auto 12px;}
+  .empty .ic svg{width:24px;height:24px;stroke:#D8A800;fill:none;stroke-width:1.8;}
+  .empty b{display:block;font-size:15.5px;font-weight:800;}
+  .empty p{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.55;}
+
+  /* ---------- form ---------- */
+  .form{margin-top:14px;padding:18px;background:linear-gradient(180deg,#FFFFFF,#FFFDF6);}
+  .form .fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .form .fh b{font-size:15.5px;font-weight:800;}
+  .form .fh button{border:none;background:transparent;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;padding:4px;}
+  .field{margin-top:13px;}
+  .field label{display:block;font-size:12.5px;font-weight:800;color:#6E6959;margin-bottom:6px;}
+  .field input[type=text],.field select,.field textarea{
+    width:100%;background:#FDFCF6;border:1px solid var(--line-2);border-radius:12px;
+    padding:12px 13px;font-size:16px;color:var(--ink);outline:none;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A29D8B' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;
+  }
+  .field textarea{min-height:88px;resize:vertical;line-height:1.55;}
+  .field input::placeholder,.field textarea::placeholder{color:#BCB7A6;}
+  .field input[type=text]:focus,.field select:focus,.field textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.16);}
+  .field .row2{display:flex;gap:9px;}
+  .field .row2 > *{flex:1;min-width:0;}
+  .filelabel{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    border:1px dashed var(--yellow-line);background:#FFFCF0;color:#8A6A00;
+    border-radius:12px;padding:14px;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .filelabel svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;}
+  .previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;}
+  .previews .pv{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  .previews .pv img{width:100%;height:100%;object-fit:cover;display:block;}
+  .previews .pv button{
+    position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;
+    border:none;background:rgba(20,20,18,.72);color:#fff;font-size:12px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .form .actions{display:flex;gap:8px;margin-top:16px;}
+  .form .actions .btn{flex:1;min-height:46px;padding:12px;font-size:14.5px;}
+  .form .actions .ghost{
+    flex:0 0 92px;background:#fff;border:1px solid var(--line-2);
+    box-shadow:none;color:#6E6959;font-weight:800;
+  }
+
+  /* ---------- plan tab ---------- */
+  .dday-card{
+    margin-top:18px;padding:20px;border-radius:var(--r);position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#FFE071,#F7C81E 65%,#F2BE05);
+    box-shadow:0 8px 22px rgba(245,197,24,.32);
+    color:#231C05;
+  }
+  .dday-card .k{font-size:12.5px;font-weight:800;opacity:.72;}
+  .dday-card .n{font-size:44px;font-weight:800;letter-spacing:-0.05em;line-height:1.1;margin-top:2px;}
+  .dday-card .n span{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin-left:2px;}
+  .dday-card .d{font-size:13px;font-weight:700;opacity:.8;margin-top:3px;}
+  .dday-card .bolt2{display:none;}
+  .dday-card .bolt2 svg{width:100%;height:100%;fill:#231C05;}
+  .dday-card .two{display:flex;gap:8px;margin-top:14px;}
+  .dday-card .two div{
+    flex:1;background:rgba(255,255,255,.52);border-radius:12px;padding:10px 11px;
+  }
+  .dday-card .two b{display:block;font-size:15px;font-weight:800;}
+  .dday-card .two span{font-size:11.5px;font-weight:700;opacity:.72;}
+
+  .miles{margin-top:12px;}
+  .mile{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F4F0E2;}
+  .mile:last-child{border-bottom:none;}
+  .mile .mk{
+    flex:0 0 74px;font-size:12px;font-weight:800;color:#8A6A00;background:var(--yellow-soft);
+    border-radius:8px;padding:6px 0;text-align:center;
+  }
+  .mile .mk.past{background:#F2EFE4;color:#9A9483;}
+  .mile .mt{flex:1;min-width:0;font-size:14px;font-weight:800;}
+  .mile .mt span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
+  .mile .tag{flex:0 0 auto;font-size:11px;font-weight:800;color:#2E6B44;background:#E8F3E9;border-radius:6px;padding:4px 6px;}
+  .mile .tag.soon{color:#8A6A00;background:var(--yellow-soft);}
+  .mile .tag.off{color:#9A9483;background:#F4F1E7;}
+
+  .cyc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .cyc-head b{font-size:16px;font-weight:800;letter-spacing:-0.03em;}
+  .cyc-head .rng{font-size:12px;color:var(--muted);font-weight:700;}
+  .bar{height:8px;border-radius:999px;background:#F1EDDD;overflow:hidden;margin-top:12px;}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD84A,#F0BB06);transition:width .4s ease;}
+  .cyc-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-top:7px;}
+
+  .checklist{margin-top:4px;}
+  .check{
+    display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid #F4F0E2;cursor:pointer;
+  }
+  .check:last-child{border-bottom:none;padding-bottom:2px;}
+  .check .box{
+    flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:1.8px solid #DCD6C2;background:#fff;
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .check .box svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.8;opacity:0;}
+  .check.done .box{background:var(--yellow);border-color:var(--yellow);}
+  .check.done .box svg{opacity:1;stroke:#2A2410;}
+  .check .ct{flex:1;min-width:0;font-size:14px;font-weight:700;color:#3E3D36;line-height:1.5;}
+  .check.done .ct{color:#A9A493;text-decoration:line-through;}
+  .check .cd{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;text-decoration:none;}
+
+  .up{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #F4F0E2;}
+  .up:last-child{border-bottom:none;}
+  .up .dt{flex:0 0 54px;font-size:12px;font-weight:800;color:#6E6959;padding-top:2px;}
+  .up .dt span{display:block;font-size:11px;color:var(--muted);font-weight:700;}
+  .up .ut{flex:1;min-width:0;font-size:13px;color:#54503F;line-height:1.5;}
+  .up .ut b{font-weight:800;color:#34322A;}
+
+  .cycrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F4F0E2;}
+  .cycrow:last-child{border-bottom:none;padding-bottom:2px;}
+  .cycrow .cn{flex:0 0 52px;font-size:12px;font-weight:800;color:#8A8574;}
+  .cycrow .cb{flex:1;min-width:0;}
+  .cycrow .cb b{display:block;font-size:13.5px;font-weight:800;color:#3E3D36;}
+  .cycrow .cb span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px;}
+  .cycrow .cs{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:4px 7px;border-radius:6px;background:#F4F1E7;color:#9A9483;}
+  .cycrow.now{background:#FFFDF3;margin:0 -18px;padding:12px 18px;border-bottom-color:#F6EECF;}
+  .cycrow.now .cn{color:var(--yellow-ink);}
+  .cycrow.now .cs{background:var(--yellow-soft);color:var(--yellow-ink);}
+  .cycrow.past .cb b{color:#9A9483;}
+
+  /* ---------- my page ---------- */
+  .profile{display:flex;align-items:center;gap:14px;padding:18px;}
+  .avatar{
+    flex:0 0 56px;width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(160deg,#FFE071,#F5C518);display:grid;place-items:center;
+    font-size:22px;font-weight:800;color:#2A2410;
+  }
+  .profile .nm{font-size:18px;font-weight:800;letter-spacing:-0.03em;}
+  .profile .rl{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px;}
+  .stats{display:flex;gap:9px;}
+  .stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--shadow);}
+  .stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;line-height:1.2;}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px;}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #F4F0E2;}
+  .row:last-child{border-bottom:none;}
+  .row .lk{font-size:13.5px;font-weight:700;color:#5E5A4B;}
+  .row .lv{font-size:13.5px;font-weight:800;}
+  .linkbtn{
+    border:1px solid var(--line-2);background:#fff;border-radius:999px;
+    padding:8px 13px;font-size:12.5px;font-weight:800;color:#5E5A4B;cursor:pointer;
+  }
+  .linkbtn.danger{color:#B05340;border-color:#F0D9D2;background:#FFF9F7;}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid #EFEADB;
+    padding:7px 0 calc(5px + env(safe-area-inset-bottom));
+    display:flex;
+  }
+  .tabbar .inner{display:flex;width:100%;max-width:480px;margin:0 auto;}
+  .tab{
+    flex:1;border:none;background:transparent;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:5px 2px;font-size:11px;font-weight:800;color:#A9A492;letter-spacing:-0.03em;
+  }
+  .tab svg{width:23px;height:23px;stroke:#B5B0A0;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+  .tab.on{color:#1A1A18;}
+  .tab.on svg{stroke:#1A1A18;}
+  .tab .badge{
+    position:absolute;transform:translate(13px,-2px);
+    min-width:15px;height:15px;border-radius:999px;background:var(--yellow);
+    color:#2A2410;font-size:9.5px;font-weight:800;display:grid;place-items:center;padding:0 3px;
+  }
+  .tab .ic{position:relative;display:grid;place-items:center;}
+
+  /* ---------- sheet ---------- */
+  .sheet-wrap{
+    position:fixed;inset:0;z-index:80;display:none;
+    background:rgba(29,26,16,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .sheet-wrap.on{display:flex;align-items:flex-end;}
+  .sheet{
+    width:100%;max-width:480px;margin:0 auto;background:#fff;
+    border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(40,34,12,.18);
+    max-height:92vh;overflow-y:auto;
+    animation:up .26s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+  .grab{width:38px;height:4px;border-radius:99px;background:#E2DCC9;margin:2px auto 12px;}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .sheet-head b{font-size:17px;font-weight:800;letter-spacing:-0.03em;}
+  .xbtn{border:none;background:#F4F1E7;width:30px;height:30px;border-radius:50%;font-size:16px;color:#7C7766;cursor:pointer;line-height:1;display:grid;place-items:center;}
+
+  .clock{
+    text-align:center;font-size:60px;font-weight:800;letter-spacing:-0.05em;
+    font-variant-numeric:tabular-nums;line-height:1.1;margin:22px 0 4px;color:#24211A;
+  }
+  .clock.dim{color:#C6C0AD;}
+  .pbar{height:7px;border-radius:99px;background:#F3EFE0;overflow:hidden;margin:12px 0 0;}
+  .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD84A,#F0BB06);width:0;}
+  .presets{display:flex;gap:7px;margin-top:18px;}
+  .presets button{
+    flex:1;border:1px solid var(--line-2);background:#fff;border-radius:12px;
+    padding:11px 0;font-size:13.5px;font-weight:800;color:#6E6959;cursor:pointer;
+  }
+  .presets button.on{background:var(--yellow-soft);border-color:var(--yellow-line);color:var(--yellow-ink);}
+  .tacts{display:flex;gap:8px;margin-top:18px;}
+  .tacts .btn{flex:1;}
+  .tacts .ghost{background:#fff;border:1px solid var(--line-2);box-shadow:none;color:#6E6959;}
+  .thint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:13px;line-height:1.5;}
+  .tstat{display:flex;justify-content:center;gap:14px;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px;}
+  .tstat b{color:#4A4638;font-weight:800;}
+
+  .viewer{position:fixed;inset:0;z-index:90;display:none;background:rgba(16,15,10,.94);}
+  .viewer.on{display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);}
+  .viewer img{max-width:100%;max-height:100%;border-radius:8px;}
+  .viewer button{
+    position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;
+    width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:rgba(26,24,18,.94);color:#fff;font-size:13.5px;font-weight:700;
+    padding:12px 18px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;max-width:calc(100% - 40px);text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.18);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+
+  /* wider screens: keep the phone-like column */
+  @media (min-width:520px){
+    body{background:#F3EFE2;}
+    .wrap{background:var(--cream);min-height:100vh;box-shadow:0 0 0 1px #EEE9DA;}
+    .tabbar{border-top:1px solid #EFEADB;}
+    .clock{font-size:66px;}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2 4 13.6h6.2L9.8 22 19 10.4h-6.2z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.7 5.2 8.9 4.5 6.8 4.5H4v14h2.8c2.1 0 3.9.7 5.2 2 1.3-1.3 3.1-2 5.2-2H20v-14h-2.8c-2.1 0-3.9.7-5.2 2z"/><path d="M12 6.5v14"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M20 14.5A3.5 3.5 0 0 1 16.5 18H9l-5 3.5V6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5z"/><path d="M9.6 9.2a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .9-1 1.6v.4"/><path d="M12 16.2h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/><path d="M8 14.5h2M14 14.5h2M8 18h2M14 18h2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.8 20.4c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.8 15.8 21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.9"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.5l1.2-1.9h5.4L15.9 6h1.5A2.6 2.6 0 0 1 20 8.6v8.8A2.6 2.6 0 0 1 17.4 20H6.6A2.6 2.6 0 0 1 4 17.4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.6l4.8 4.8L19.5 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.5 7l.8 12.1A1.4 1.4 0 0 0 8.7 20.5h6.6a1.4 1.4 0 0 0 1.4-1.4L17.5 7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.9 18a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.4 15h9.2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 10.5a5.5 5.5 0 0 1 11 0c0 3 .7 4.4 1.5 5.5H5c.8-1.1 1.5-2.5 1.5-5.5z"/><path d="M10 19.2a2.1 2.1 0 0 0 4 0"/></symbol>
+</svg>
+
+<div class="wrap" id="app">
+  <header class="appbar">
+    <div class="brand"><svg><use href="#i-bolt"/></svg></div>
+    <div class="brand-name" id="brandName">단트키</div>
+    <div class="today" id="todayLabel">11/28 (토)</div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section id="page-home" class="page">
+      <p class="hi" id="greetHi">안녕하세요, 최형배님</p>
+      <h1 class="h1" id="greetMain">오늘도 합격으로<br>한 걸음!</h1>
+
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>전기기사 · 필기</span>
+        <span class="pill dday" id="pillExam">D-76 (2/12 계획)</span>
+        <span class="pill dday-2" id="pillEnd">D-94 (3/2 시험)</span>
+      </div>
+
+      <div class="card hero" id="heroCard">
+        <div class="glow"></div>
+        <div class="bolt"><svg><use href="#i-bolt"/></svg></div>
+        <div class="eyebrow">오늘의 플랜 학습</div>
+        <div class="htitle" id="heroTitle">—</div>
+        <ul class="items" id="heroItems"></ul>
+        <div class="meta" id="heroMeta"></div>
+        <button class="btn block" id="timerOpen">공부 타이머 시작 <svg><use href="#i-chev"/></svg></button>
+        <div class="next" id="heroNext"></div>
+      </div>
+
+      <div class="sec-title">바로가기</div>
+
+      <div class="card quick" id="quickNotes" role="button" tabindex="0">
+        <div class="txt">
+          <div class="t">자율 학습</div>
+          <div class="s" id="quickNotesSub">오답노트에서 틀린 문제 다시 보기</div>
+        </div>
+        <div class="art"><svg><use href="#i-flask"/></svg></div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card quick" id="quickCheck" role="button" tabindex="0">
+        <div class="txt">
+          <div class="t">오늘 공부 진도 체크</div>
+          <div class="s" id="quickCheckSub">0 / 1 완료</div>
+        </div>
+        <div class="art"><svg><use href="#i-check"/></svg></div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="card quick" id="quickAdd" role="button" tabindex="0">
+        <div class="txt">
+          <div class="t">틀린 문제 등록하기</div>
+          <div class="s">사진 찍어서 바로 올리기</div>
+        </div>
+        <div class="art"><svg><use href="#i-camera"/></svg></div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="strip">
+        <svg><use href="#i-bell"/></svg>
+        <span id="stripText">원서접수 1/18(월)~1/21(목) · 필기 2/12(금)</span>
+      </div>
+      <div style="height:6px"></div>
+    </section>
+
+    <!-- ================= NOTES ================= -->
+    <section id="page-notes" class="page hide">
+      <div class="notes-top">
+        <div>
+          <div class="page-title">오답노트</div>
+          <div class="page-sub">틀린 문제를 모아 두면<br>시험 전날 그게 제일 셉니다.</div>
+        </div>
+        <div class="count-badge">오답 <b id="noteTotal">0</b>개</div>
+      </div>
+
+      <button class="btn block add-btn" id="addOpen">+ 틀린 문제 올리기</button>
+
+      <form class="card form hide" id="noteForm" autocomplete="off">
+        <div class="fh">
+          <b>틀린 문제 올리기</b>
+          <button type="button" id="formClose">닫기</button>
+        </div>
+        <div class="field">
+          <label for="fSubject">과목</label>
+          <select id="fSubject">
+            <option>회로이론</option>
+            <option>제어공학</option>
+            <option>전기자기학</option>
+            <option>전기기기</option>
+            <option>전력공학</option>
+            <option>전기설비기술기준</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fRound">회차 / 번호</label>
+          <input type="text" id="fRound" placeholder="예) 17년 3회 61번" inputmode="text">
+        </div>
+        <div class="field">
+          <label for="fMemo">문제 / 핵심 메모</label>
+          <textarea id="fMemo" placeholder="문제 요약, 틀린 이유, 다시 볼 공식"></textarea>
+        </div>
+        <div class="field">
+          <label>사진 (선택)</label>
+          <label class="filelabel" for="fPhoto">
+            <svg><use href="#i-camera"/></svg> 문제 사진 추가
+          </label>
+          <input type="file" id="fPhoto" accept="image/*" multiple class="hide">
+          <div class="previews" id="previews"></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn">저장하기</button>
+          <button type="button" class="btn ghost" id="formCancel">취소</button>
+        </div>
+      </form>
+
+      <div class="search">
+        <input class="searchinput" id="q" type="text" placeholder="문제 · 회차 · 메모 검색" enterkeyhint="search">
+        <svg><use href="#i-search"/></svg>
+      </div>
+
+      <div class="chips" id="subjChips"></div>
+
+      <div class="seg" id="stateSeg">
+        <button data-f="all" class="on">전체</button>
+        <button data-f="todo">복습 필요</button>
+        <button data-f="done">암기 완료</button>
+      </div>
+
+      <div id="noteList"></div>
+      <div style="height:8px"></div>
+    </section>
+
+    <!-- ================= PLAN ================= -->
+    <section id="page-plan" class="page hide">
+      <div class="page-title" style="margin-top:24px">공부플랜</div>
+      <div class="page-sub">전기치트키 6사이클 · 85일 일정</div>
+
+      <div class="dday-card">
+        <div class="k">2027년 1회 전기기사 필기까지</div>
+        <div class="n" id="planDday">D-94</div>
+        <div class="d" id="planExamDate">시험 기간 2027-02-12 ~ 03-02</div>
+        <div class="two">
+          <div><b id="planExamD">D-76</b><span>목표 2/12(금)</span></div>
+          <div><b id="planResultD">D-102</b><span>합격 발표 3/10</span></div>
+        </div>
+        <div class="bolt2" aria-hidden="true"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 6px">시험 일정</div>
+        <div class="miles" id="miles"></div>
+      </div>
+
+      <div class="card" id="cycCard">
+        <div class="cyc-head">
+          <b id="cycName">1사이클</b>
+          <span class="rng" id="cycRange">11/19 ~ 11/30</span>
+        </div>
+        <div class="cyc-sub" style="font-size:13px;color:var(--muted);font-weight:600;margin-top:3px" id="cycBooks">회로이론 + 제어공학</div>
+        <div class="bar"><i id="cycBar" style="width:0%"></i></div>
+        <div class="cyc-meta"><span id="cycPct">0%</span><span id="cycLeft">12일 남음</span></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 4px">6사이클 로드맵</div>
+        <div id="cycList"></div>
+      </div>
+
+      <div class="card" id="todayCard">
+        <div class="sec-title" style="margin:0">오늘 진도 체크</div>
+        <div class="checklist" id="planChecklist"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 2px">다음 학습</div>
+        <div id="upcoming"></div>
+      </div>
+      <div style="height:8px"></div>
+    </section>
+
+    <!-- ================= ME ================= -->
+    <section id="page-me" class="page hide">
+      <div class="page-title" style="margin-top:24px">마이페이지</div>
+
+      <div class="card profile">
+        <div class="avatar">최</div>
+        <div>
+          <div class="nm">최형배님</div>
+          <div class="rl">2조 2교대 · 하루 1시간 루틴</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 12px">나의 기록</div>
+        <div class="stats">
+          <div class="stat"><b id="stNotes">0</b><span>누적 오답</span></div>
+          <div class="stat"><b id="stDone">0</b><span>암기 완료</span></div>
+          <div class="stat"><b id="stTime">0분</b><span>공부 시간</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span class="lk">목표 시험</span><span class="lv" id="meExam">2027-03-02 (D-94)</span></div>
+        <div class="row"><span class="lk">목표 CBT</span><span class="lv" id="meCbt">2027-02-12 (D-76)</span></div>
+        <div class="row"><span class="lk">원서접수</span><span class="lv" id="meApply">1/18 ~ 1/21</span></div>
+        <div class="row"><span class="lk">오늘 공부</span><span class="lv" id="meToday">0분</span></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 12px">데이터</div>
+        <div class="row">
+          <span class="lk">오답노트 백업</span>
+          <button class="linkbtn" id="exportBtn">JSON 내보내기</button>
+        </div>
+        <div class="row">
+          <span class="lk">백업 파일 불러오기</span>
+          <button class="linkbtn" id="importBtn">가져오기</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" class="hide">
+        <div class="row">
+          <span class="lk">모든 데이터 초기화</span>
+          <button class="linkbtn danger" id="resetBtn">초기화</button>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--faint);text-align:center;margin:18px 0 6px;line-height:1.6">
+        이 기기에만 저장됩니다 · 사진은 올릴 때 자동으로 줄여서 보관해요
+      </p>
+      <div style="height:8px"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="inner">
+      <button class="tab on" data-tab="home">
+        <span class="ic"><svg><use href="#i-book"/></svg></span>학습하기
+      </button>
+      <button class="tab" data-tab="notes">
+        <span class="ic"><svg><use href="#i-note"/></svg><span class="badge hide" id="tabBadge">0</span></span>오답노트
+      </button>
+      <button class="tab" data-tab="plan">
+        <span class="ic"><svg><use href="#i-cal"/></svg></span>공부플랜
+      </button>
+      <button class="tab" data-tab="me">
+        <span class="ic"><svg><use href="#i-user"/></svg></span>마이페이지
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- timer sheet -->
+<div class="sheet-wrap" id="timerSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="공부 타이머">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <b>공부 타이머</b>
+      <button class="xbtn" id="timerClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="seg" id="timerMode">
+      <button data-m="down" class="on">타이머</button>
+      <button data-m="up">스톱워치</button>
+    </div>
+    <div class="clock" id="clock">60:00</div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+    <div class="presets" id="presets">
+      <button data-p="30">30분</button>
+      <button data-p="40">40분</button>
+      <button data-p="60" class="on">60분</button>
+      <button data-p="90">90분</button>
+    </div>
+    <div class="tacts">
+      <button class="btn" id="startBtn">시작</button>
+      <button class="btn ghost" id="saveBtn">기록 저장</button>
+    </div>
+    <div class="tstat"><span>오늘 <b id="tToday">0분</b></span><span>이번 주 <b id="tWeek">0분</b></span></div>
+    <div class="thint" id="timerHint">오늘 목표: 야간 30~40분 · 끝나면 자동으로 기록돼요</div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer"><button id="viewerClose" aria-label="닫기">✕</button><img id="viewerImg" alt="문제 사진"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01-18","applyB":"2027-01-21","result":"2027-03-10","practical":"2027-04-18","planEnd":"2027-02-11"},"cycles":[{"id":1,"start":"2026-11-19","end":"2026-11-30","rows":[{"d":"2026-11-19","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 01","title":"옴의 법칙·키르히호프·저항 직병렬·휘스톤","s":4,"e":6},{"t":"page","book":"회로이론","part":"PART 02","title":"정현파 교류 표현·실효값·평균값","s":7,"e":11},{"t":"page","book":"회로이론","part":"PART 03","title":"R-L-C 직병렬·교류 전력·인덕턴스","s":12,"e":18}]},{"d":"2026-11-20","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 04","title":"전원변환·중첩·테브난·밀만","s":19,"e":27},{"t":"page","book":"회로이론","part":"PART 05","title":"평형 3상·Y-Δ·V결선","s":28,"e":34},{"t":"page","book":"회로이론","part":"PART 06","title":"부하 Y-Δ 변환·2전력계법","s":35,"e":40}]},{"d":"2026-11-21","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 07","title":"대칭좌표법·불평형률","s":41,"e":43},{"t":"page","book":"회로이론","part":"PART 08","title":"비정현파의 푸리에 급수","s":44,"e":50}]},{"d":"2026-11-22","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 09","title":"2단자망","s":51,"e":54},{"t":"page","book":"회로이론","part":"PART 10","title":"4단자정수 I·II","s":55,"e":58}]},{"d":"2026-11-23","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 11","title":"4단자정수 III·분포정수회로","s":59,"e":62},{"t":"page","book":"회로이론","part":"PART 12","title":"기본함수의 라플라스 변환","s":63,"e":64}]},{"d":"2026-11-24","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 13","title":"시간·복소추이·초기값·최종값 정리","s":65,"e":70}]},{"d":"2026-11-25","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 14","title":"과도현상·전기회로의 전달함수","s":71,"e":77},{"t":"page","book":"제어공학","part":"PART 01","title":"제어계 구성·자동제어계 분류","s":78,"e":80},{"t":"page","book":"제어공학","part":"PART 02","title":"블록선도·신호흐름선도","s":81,"e":88},{"t":"page","book":"제어공학","part":"PART 03","title":"루스 안정도 판별법","s":89,"e":93}]},{"d":"2026-11-26","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"제어공학","part":"PART 04","title":"2차 지연 제어계","s":94,"e":95},{"t":"page","book":"제어공학","part":"PART 05","title":"과도응답·정상 편차","s":96,"e":98},{"t":"page","book":"제어공학","part":"PART 06","title":"주파수 전달함수·나이퀴스트·보드선도","s":99,"e":102},{"t":"page","book":"제어공학","part":"PART 07","title":"근궤적 I~III","s":103,"e":105},{"t":"page","book":"제어공학","part":"PART 08","title":"상태공간법 I~III","s":106,"e":109},{"t":"page","book":"제어공학","part":"PART 09","title":"시퀀스제어·논리 연산","s":110,"e":117}]},{"d":"2026-11-27","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"회로 PART 01~05 공식 눈으로 (옴·전력·3상)"}]},{"d":"2026-11-28","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"회로 PART 06~09 공식 눈으로 (2전력계법·2단자망)"}]},{"d":"2026-11-29","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"제어 PART 01~05 블록선도·루스 안정도 눈으로"}]},{"d":"2026-11-30","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 틀린 예제 표시한 것만 다시 보기"}]}]},{"id":2,"start":"2026-12-01","end":"2026-12-12","rows":[{"d":"2026-12-01","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 01","title":"벡터·쿨롱의 힘·전계·전기력선·전위","s":118,"e":128},{"t":"page","book":"전기자기학","part":"PART 02","title":"도체의 성질·가우스 정리·전속","s":129,"e":132},{"t":"page","book":"전기자기학","part":"PART 03","title":"가우스 법칙·전기쌍극자","s":133,"e":139}]},{"d":"2026-12-02","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 04","title":"정전용량·콘덴서 연결·도체계 에너지","s":140,"e":148},{"t":"page","book":"전기자기학","part":"PART 05","title":"유전체 경계조건·맥스웰 응력·복합유전체·영상법","s":149,"e":161}]},{"d":"2026-12-03","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 06","title":"전도전류·변위전류·저항","s":162,"e":166},{"t":"page","book":"전기자기학","part":"PART 07","title":"자하에 의한 자계·앙페르의 법칙","s":167,"e":174}]},{"d":"2026-12-04","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 08","title":"전자력·로렌츠의 힘","s":175,"e":179},{"t":"page","book":"전기자기학","part":"PART 09","title":"자성체·히스테리시스 곡선","s":180,"e":184}]},{"d":"2026-12-05","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 10","title":"자기회로","s":185,"e":187},{"t":"page","book":"전기자기학","part":"PART 11","title":"패러데이 법칙·표피효과","s":188,"e":192}]},{"d":"2026-12-06","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 벡터·전계·정전용량"}]},{"d":"2026-12-07","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 12","title":"자기인덕턴스·상호인덕턴스","s":193,"e":199},{"t":"page","book":"전기자기학","part":"PART 13","title":"전자계·맥스웰 전자 방정식","s":200,"e":204},{"t":"page","book":"전기자기학","part":"PART 14","title":"전계·자계 특수현상","s":205,"e":206},{"t":"page","book":"전기자기학","part":"부록","title":"공식모음","s":207,"e":207},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 자계·인덕턴스"}]},{"d":"2026-12-08","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"기출 맛보기 — 전기자기학 20문항 + 해설"},{"t":"extra","kind":"정리","text":"1사이클 회로·제어 공식 카드 복습"}]},{"d":"2026-12-09","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 01~05 공식 눈으로 (전계·정전용량)"}]},{"d":"2026-12-10","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 06~09 공식 눈으로 (전류·자계·자성체)"}]},{"d":"2026-12-11","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 10~14 공식 눈으로 (자기회로·인덕턴스)"}]},{"d":"2026-12-12","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 틀린 예제 표시한 것만 다시 보기"}]}]},{"id":3,"start":"2026-12-13","end":"2026-12-24","rows":[{"d":"2026-12-13","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 01","title":"직류기 구조·원리·전기자 권선법·반작용","s":210,"e":217},{"t":"page","book":"전기기기","part":"PART 02","title":"직류기 종류","s":218,"e":222},{"t":"page","book":"전기기기","part":"PART 03","title":"직류 전동기 토크·속도제어·효율","s":223,"e":227}]},{"d":"2026-12-14","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 04","title":"동기기 구조·권선법·발전기 출력","s":228,"e":231},{"t":"page","book":"전기기기","part":"PART 05","title":"동기 임피던스·단락·전압변동률","s":232,"e":235},{"t":"page","book":"전기기기","part":"PART 06","title":"동기기 병렬운전·V곡선","s":236,"e":240},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 직류기·동기기"}]},{"d":"2026-12-15","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 07","title":"변압기 구조·등가회로·무부하/단락시험","s":241,"e":247},{"t":"extra","kind":"복습","text":"2사이클 전기자기학 약점 PART 재확인 (표시해 둔 곳)"}]},{"d":"2026-12-16","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 08","title":"변압기 전압변동률·%임피던스","s":248,"e":252},{"t":"page","book":"전기기기","part":"PART 09","title":"변압기 3상 결선·병렬운전","s":253,"e":258}]},{"d":"2026-12-17","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 10","title":"변압기 손실·효율·단권변압기·보호계전기","s":259,"e":265}]},{"d":"2026-12-18","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 11","title":"유도기 구조·등가회로·전력변환","s":266,"e":273}]},{"d":"2026-12-19","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 12","title":"유도기 토크 특성·기동방법","s":274,"e":276},{"t":"page","book":"전기기기","part":"PART 13","title":"유도기 속도제어·단상 유도전동기","s":277,"e":279},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 변압기·유도기"}]},{"d":"2026-12-20","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 14","title":"정류기·다이오드·SCR","s":280,"e":287},{"t":"page","book":"전기기기","part":"PART 15","title":"정류자 전동기·서보·스텝·고주파","s":288,"e":294},{"t":"extra","kind":"기출","text":"기출 맛보기 — 전기기기 20문항 + 해설"}]},{"d":"2026-12-21","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"직류기·동기기 공식 카드 만들기"}]},{"d":"2026-12-22","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"변압기 등가회로·%임피던스 눈으로"}]},{"d":"2026-12-23","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"유도기·정류기 공식 훑기"}]},{"d":"2026-12-24","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 오답·예제 다시 보기"}]}]},{"id":4,"start":"2026-12-25","end":"2027-01-05","rows":[{"d":"2026-12-25","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전력공학","part":"PART 01","title":"전선로 구성·전선 길이·복도체·코로나","s":296,"e":301},{"t":"page","book":"전력공학","part":"PART 02","title":"선로정수·충전전류·충전용량","s":302,"e":307},{"t":"page","book":"전력공학","part":"PART 03","title":"단거리·중거리·장거리 송전선로","s":308,"e":313}]},{"d":"2026-12-26","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전력공학","part":"PART 04","title":"역률·조상설비·콘덴서·리액터","s":314,"e":321},{"t":"page","book":"전력공학","part":"PART 05","title":"고장·단락사고","s":322,"e":325},{"t":"page","book":"전력공학","part":"PART 06","title":"1선지락·접지방식 I~III","s":326,"e":331}]},{"d":"2026-12-27","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 07","title":"안정도·이상전압·피뢰기·가공지선","s":332,"e":340}]},{"d":"2026-12-28","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 08","title":"보호계전방식 I~IV","s":341,"e":345},{"t":"page","book":"전력공학","part":"PART 09","title":"차단기·단로기·배전방식","s":346,"e":350}]},{"d":"2026-12-29","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 10","title":"공급방식·선로의 전력손실","s":351,"e":356},{"t":"page","book":"전력공학","part":"PART 11","title":"부하특성","s":357,"e":360}]},{"d":"2026-12-30","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 12","title":"수력·화력발전·타과목 치트키","s":361,"e":369}]},{"d":"2026-12-31","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 01","title":"총칙·가공전선 높이·고압 안전율","s":370,"e":375},{"t":"page","book":"전기설비기술기준","part":"PART 02","title":"병가공·이격거리·유도장해·조가용선","s":376,"e":385}]},{"d":"2027-01-01","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 03","title":"보안공사·풍압하중·지지물·지중전선로","s":386,"e":398},{"t":"page","book":"전기설비기술기준","part":"PART 04","title":"저압 옥내공사 I~III·시설 방법","s":399,"e":406}]},{"d":"2027-01-02","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 05","title":"대지전압 제한·절연내력시험","s":407,"e":411},{"t":"night","text":"조문 읽기 — 대지전압·절연내력 숫자만, 외우지 말고 눈으로"}]},{"d":"2027-01-03","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 06","title":"과전류 차단기·보호장치·누전차단기","s":412,"e":416},{"t":"night","text":"조문 읽기 — 과전류 차단기·누전차단기 표 눈으로"}]},{"d":"2027-01-04","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 07","title":"조상설비·발전소 계측·태양광·울타리","s":417,"e":424},{"t":"night","text":"조문 읽기 — 태양광·조상설비 숫자만"}]},{"d":"2027-01-05","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 08","title":"센서등·전기울타리","s":425,"e":427},{"t":"page","book":"전기설비기술기준","part":"PART 09","title":"전력보안통신·도체 단면적·전기철도","s":428,"e":430},{"t":"night","text":"전기철도·통신 조문 마지막 훑기 — 교재 1회독 끝"}]}]},{"id":5,"start":"2027-01-06","end":"2027-01-17","rows":[{"d":"2027-01-06","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2026년 3회 전 과목 100문항 — 실전처럼 150분"},{"t":"extra","kind":"정리","text":"채점 후 과목별 점수 적기, 틀린 문제 표시"}]},{"d":"2027-01-07","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2026년 3회 오답 해설 읽기 (틀린 문제만)"},{"t":"extra","kind":"정리","text":"틀린 문제의 교재 PART 표시 → 약점 파트 목록 만들기"}]},{"d":"2027-01-08","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 회로이론·제어공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-09","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전기기기 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-10","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전력공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-11","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전기자기학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-12","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 KEC 20문항 + 2026년 1회 100문항 실전"},{"t":"extra","kind":"정리","text":"2026년 1회는 150분 재고 채점까지 (합쳐 3시간 반)"}]},{"d":"2027-01-13","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2026년 1회 오답 해설 읽기"},{"t":"extra","kind":"중요","text":"★ 원서접수 1/18(월)~1/21(목) — 큐넷 로그인·접수 준비, 시험일 2/12(금)"},{"t":"extra","kind":"정리","text":"접수 기간 1/18~21·시험일 2/12를 이 계획서 2쪽에 적기"}]},{"d":"2027-01-14","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 1회독 눈으로 — 2026년 3회 계산 실수"}]},{"d":"2027-01-15","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"부록 공식모음 p.207 훑기 (자기학·회로)"}]},{"d":"2027-01-16","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 숫자·조문 카드 훑기 (높이·이격거리)"}]},{"d":"2027-01-17","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"약점 파트 3개 정하고 6사이클 계획 확인"}]}]},{"id":6,"start":"2027-01-18","end":"2027-01-29","rows":[{"d":"2027-01-18","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2025년 3회 전 과목 100문항 — 실전 150분 + 채점"},{"t":"extra","kind":"중요","text":"★ 원서접수 시작 — 큐넷에서 2/12(금) 시험일로 접수 (1/21 마감)"},{"t":"extra","kind":"정리","text":"1회독 점수와 비교, 오늘부터 2회독"}]},{"d":"2027-01-19","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2025년 3회 오답 해설 읽기"},{"t":"extra","kind":"기출","text":"2025년 2회 회로이론·제어공학 20문항"}]},{"d":"2027-01-20","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전기기기 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"}]},{"d":"2027-01-21","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전력공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"},{"t":"extra","kind":"중요","text":"★ 원서접수 마감일 — 접수 완료 화면 확인 (18시까지)"}]},{"d":"2027-01-22","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전기자기학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"}]},{"d":"2027-01-23","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 KEC 20문항"},{"t":"extra","kind":"기출","text":"2026년 3회 틀린 문제만 다시 풀기 (2회독)"}]},{"d":"2027-01-24","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"모의고사","text":"CBT 실전 모의고사 ① — 100문항 150분"},{"t":"extra","kind":"정리","text":"채점 → 과목별 점수와 과락 여부 확인"}]},{"d":"2027-01-25","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"모의고사 ① 오답 정리"},{"t":"extra","kind":"기출","text":"3회독 — 2026년 3회·2025년 3회 틀린 문제만"}]},{"d":"2027-01-26","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 눈으로 — 계산 실수 유형만"}]},{"d":"2027-01-27","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"부록 공식모음 p.207 통째로 눈으로"}]},{"d":"2027-01-28","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 조문·숫자 카드 마지막 훑기"}]},{"d":"2027-01-29","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"6사이클 마무리 — 오답노트 최종 정리 · 여유 기간(1/30~2/11) 계획 확인, 밀린 PART 체크"}]}]},{"id":7,"start":"2027-01-30","end":"2027-02-11","rows":[{"d":"2027-01-30","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2024년 3회 전 과목 100문항 — 실전 150분 + 채점"},{"t":"extra","kind":"정리","text":"6사이클 점수와 비교, 과락 과목 표시"}]},{"d":"2027-01-31","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2024년 3회 오답 해설 읽기"},{"t":"extra","kind":"정리","text":"약점 PART 3개 목록 다시 정리"}]},{"d":"2027-02-01","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 1 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-02","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 2 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-03","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 3 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-04","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"오답노트 2회독 — 계산 실수 태그만"}]},{"d":"2027-02-05","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"모의고사","text":"CBT 실전 모의고사 ② — 100문항 150분"},{"t":"extra","kind":"정리","text":"채점 → 40점 미만 과목 확인"}]},{"d":"2027-02-06","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"모의고사 ② 오답 정리"},{"t":"extra","kind":"복습","text":"부록 공식모음 p.207 훑기"}]},{"d":"2027-02-07","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"공식 카드 눈으로 — 자기학·회로"}]},{"d":"2027-02-08","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 조문·숫자 카드 훑기"}]},{"d":"2027-02-09","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 눈으로 — 틀린 문제만"}]},{"d":"2027-02-10","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"시험 전 최종 카드 — 계산기 초기화 순서까지"}]},{"d":"2027-02-11","sh":"휴무","h":"2시간","ln":[{"t":"extra","kind":"중요","text":"시험 전날 — 오답노트 마지막 1회"},{"t":"extra","kind":"중요","text":"준비물·시험장·이동 시간 확인, 23시 전 취침"}]}]}]};
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- constants ---------------- */
+  const KEY = "dk_study_v1";
+  const TKEY = "dk_timer_v1";
+  const SUBJECTS = ["회로이론","제어공학","전기자기학","전기기기","전력공학","전기설비기술기준"];
+  const CYCLE_NAME = {
+    1:"회로이론 + 제어공학", 2:"전기자기학", 3:"전기기기", 4:"전력공학 + KEC",
+    5:"기출 1회독 (2026년)", 6:"기출 2회독 (2025년)", 7:"여유 기간 · 마무리"
+  };
+  const EXAM_END = "2027-03-02";
+
+  /* ---------------- date helpers ---------------- */
+  const p2 = n => String(n).padStart(2,"0");
+  const isoOf = d => d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+  const todayISO = () => isoOf(new Date());
+  function parseISO(s){ const a = s.split("-").map(Number); return new Date(a[0], a[1]-1, a[2]); }
+  function daysBetween(a,b){ return Math.round((parseISO(b)-parseISO(a))/86400000); }
+  function dday(target){ return daysBetween(todayISO(), target); }
+  function ddayText(target){
+    const n = dday(target);
+    if (n === 0) return "D-DAY";
+    return n > 0 ? "D-"+n : "D+"+Math.abs(n);
+  }
+  function md(s){ const d = parseISO(s); return (d.getMonth()+1)+"/"+d.getDate(); }
+  function mdw(s){ const d = parseISO(s); return md(s)+" ("+"일월화수목금토"[d.getDay()]+")"; }
+  const WEEK = ["일","월","화","수","목","금","토"];
+  function weekday(s){ return WEEK[parseISO(s).getDay()]; }
+
+  const ROW = {};
+  PLAN.cycles.forEach(c => c.rows.forEach(r => { ROW[r.d] = r; }));
+  const CYCLE_OF = iso => PLAN.cycles.find(c => iso >= c.start && iso <= c.end) || null;
+
+  /* ---------------- state ---------------- */
+  let S = loadState();
+  function loadState(){
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ d = null; }
+    if (!d || typeof d !== "object") d = {};
+    d.notes = Array.isArray(d.notes) ? d.notes : [];
+    d.checks = d.checks && typeof d.checks === "object" ? d.checks : {};
+    d.minutes = d.minutes && typeof d.minutes === "object" ? d.minutes : {};
+    if (!d.seeded){
+      d.notes.push({
+        id: "seed-"+Date.now(),
+        subject: "회로이론",
+        round: "17년 3회 61번",
+        memo: "2전력계법 — 유효전력 P = P1 + P2, 무효전력 Q = √3 (P1 − P2).\n√3을 곱하는 건 무효전력 쪽이다. 부호까지 확인하고 넘어가기.",
+        photos: [],
+        done: false,
+        createdAt: new Date(Date.now()-86400000).toISOString(),
+        sample: true
+      });
+      d.seeded = true;
+    }
+    return d;
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+    catch(e){ toast("저장 공간이 부족해요. 사진이 많은 오답은 백업 후 정리해 주세요."); return false; }
+  }
+  function todayMinutes(){ return S.minutes[todayISO()] || 0; }
+  function weekMinutes(){
+    const now = new Date(); const day = (now.getDay()+6)%7; // monday=0
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate()-day);
+    let sum = 0;
+    for (let i=0;i<7;i++){
+      const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+i);
+      sum += S.minutes[isoOf(d)] || 0;
+    }
+    return sum;
+  }
+  function addMinutes(min){
+    if (min <= 0) return;
+    const k = todayISO();
+    S.minutes[k] = (S.minutes[k] || 0) + min;
+    save();
+  }
+  function hhmm(min){
+    if (min < 60) return min + "분";
+    const h = Math.floor(min/60), m = min%60;
+    return m ? h+"시간 "+m+"분" : h+"시간";
+  }
+
+  /* ---------------- dom helpers ---------------- */
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  let toastTimer = null;
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("on"), 2400);
+  }
+  function esc(s){ return String(s == null ? "" : s); }
+
+  /* ---------------- line helpers ---------------- */
+  function pageText(l){
+    const pn = l.s === l.e ? "p."+l.s : "p."+l.s+"~"+l.e;
+    return l.book + " " + l.part + " " + pn;
+  }
+  function lineMain(l){
+    if (l.t === "page") return pageText(l);
+    return l.text || "";
+  }
+  function lineSub(l){
+    if (l.t === "page") return l.title || "";
+    return l.kind ? l.kind : "";
+  }
+  function cycleLabel(id){ return id + "사이클"; }
+
+  /* ---------------- tab navigation ---------------- */
+  let currentTab = "home";
+  function goTab(name){
+    currentTab = name;
+    $$(".page").forEach(p => p.classList.add("hide"));
+    const page = $("#page-"+name);
+    if (page) page.classList.remove("hide");
+    $$(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+    if (name === "notes") renderNotes();
+    if (name === "plan") renderPlan();
+    if (name === "me") renderMe();
+  }
+  $$(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+
+  /* ---------------- home ---------------- */
+  function renderHome(){
+    const iso = todayISO();
+    const row = ROW[iso];
+    $("#todayLabel").textContent = md(iso) + " (" + weekday(iso) + ")";
+
+    const de = dday(PLAN.meta.exam), dend = dday(EXAM_END);
+    $("#pillExam").textContent = "D-" + Math.max(0,de) + " (2/12 계획)";
+    $("#pillEnd").textContent = "D-" + Math.max(0,dend) + " (3/2 시험)";
+    if (de < 0) $("#pillExam").textContent = "D+" + Math.abs(de) + " (2/12 계획)";
+    if (dend < 0) $("#pillEnd").textContent = "D+" + Math.abs(dend) + " (3/2 시험)";
+
+    if (!row){
+      $("#heroTitle").textContent = "계획 기간이 끝났어요";
+      $("#heroItems").innerHTML = "";
+      $("#heroMeta").innerHTML = '<span class="chip">오답노트 복습으로 마무리</span>';
+      $("#heroNext").innerHTML = "";
+    } else {
+      const first = row.ln[0];
+      $("#heroTitle").textContent = lineMain(first);
+      const items = $("#heroItems");
+      items.innerHTML = "";
+      if (row.ln.length > 1){
+        row.ln.forEach(l => {
+          const li = el("li");
+          const b = el("b", null, lineSub(l));
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(" " + lineMain(l)));
+          items.appendChild(li);
+        });
+      }
+      const shiftCls = row.sh === "야간" ? "night" : (row.sh === "주간" ? "day" : "off");
+      const cy = CYCLE_OF(iso);
+      $("#heroMeta").innerHTML =
+        '<span class="chip '+shiftCls+'">'+row.sh+' · '+row.h+'</span>'+
+        (cy ? '<span class="chip">'+cycleLabel(cy.id)+' · 날짜 '+(daysBetween(cy.start, iso)+1)+'/'+cy.rows.length+'</span>' : '')+
+        '<span class="chip">오늘 '+todayMinutes()+'분</span>';
+
+      // next study day
+      const keys = Object.keys(ROW).sort();
+      const nk = keys.find(k => k > iso);
+      if (nk){
+        const n = ROW[nk];
+        $("#heroNext").innerHTML = '<b>다음</b><span>'+md(nk)+" ("+weekday(nk)+") "+n.sh+" · "+lineMain(n.ln[0])+'</span>';
+      } else {
+        $("#heroNext").innerHTML = "";
+      }
+    }
+
+    const checks = S.checks[iso] || [];
+    const total = row ? row.ln.length : 0;
+    $("#quickCheckSub").textContent = total ? (checks.length + " / " + total + " 완료") : "오늘은 체크할 항목이 없어요";
+    const todo = S.notes.filter(n => !n.done).length;
+    $("#quickNotesSub").textContent = todo ? ("복습 필요한 오답 " + todo + "개") : "오답노트에서 틀린 문제 다시 보기";
+
+    const badge = $("#tabBadge");
+    if (todo > 0){ badge.textContent = todo > 99 ? "99+" : String(todo); badge.classList.remove("hide"); }
+    else badge.classList.add("hide");
+
+    $("#stripText").textContent = "원서접수 1/18(월)~1/21(목) · 필기 2/12(금)~3/2(화)";
+  }
+
+  $("#quickNotes").addEventListener("click", () => { goTab("notes"); $("#q").focus({preventScroll:true}); });
+  $("#quickCheck").addEventListener("click", () => {
+    goTab("plan");
+    setTimeout(() => { const c = $("#todayCard"); if (c) c.scrollIntoView({block:"center", behavior:"smooth"}); }, 60);
+  });
+  $("#quickAdd").addEventListener("click", () => { goTab("notes"); openForm(); });
+
+  /* ---------------- notes ---------------- */
+  let filterSubject = "전체";
+  let filterState = "all";
+  const draft = { photos: [] };
+
+  function renderNoteChips(){
+    const box = $("#subjChips");
+    box.innerHTML = "";
+    ["전체"].concat(SUBJECTS).forEach(s => {
+      const b = el("button", "chipbtn" + (filterSubject === s ? " on" : ""), s);
+      b.type = "button";
+      b.addEventListener("click", () => { filterSubject = s; renderNoteChips(); renderNotes(); });
+      box.appendChild(b);
+    });
+  }
+
+  function matches(n){
+    if (filterSubject !== "전체" && n.subject !== filterSubject) return false;
+    if (filterState === "todo" && n.done) return false;
+    if (filterState === "done" && !n.done) return false;
+    const q = ($("#q").value || "").trim().toLowerCase();
+    if (!q) return true;
+    const hay = [n.subject, n.round, n.memo].join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function renderNotes(){
+    const total = S.notes.length;
+    $("#noteTotal").textContent = total;
+    const list = $("#noteList");
+    list.innerHTML = "";
+    const shown = S.notes.slice().sort((a,b) => (a.done === b.done) ? (b.createdAt||"").localeCompare(a.createdAt||"") : (a.done ? 1 : -1)).filter(matches);
+
+    if (!shown.length){
+      const e = el("div", "empty");
+      e.innerHTML =
+        '<div class="ic"><svg><use href="#i-note"/></svg></div>'+
+        (total ? "<b>조건에 맞는 오답이 없어요</b><p>필터를 바꾸거나 검색어를 지워 보세요.</p>"
+               : "<b>아직 올린 오답이 없어요</b><p>시험지 사진을 찍어 올리면<br>시험 전날 한 번에 볼 수 있어요.</p>");
+      list.appendChild(e);
+      return;
+    }
+
+    shown.forEach(n => {
+      const card = el("article", "card note");
+      const badges = el("div", "badges");
+      const st = el("span", "b " + (n.done ? "done" : "todo"), n.done ? "암기 완료" : "복습 필요");
+      const sb = el("span", "b sub", n.subject);
+      badges.appendChild(st); badges.appendChild(sb);
+      card.appendChild(badges);
+
+      const memo = (n.memo || "").trim();
+      const lines = memo.split("\n").filter(x => x.trim());
+      const title = lines[0] || (n.round || "제목 없음");
+      const rest = lines.slice(1).join("\n");
+      const h = el("h3", null, title);
+      card.appendChild(h);
+      if (rest){
+        const p = el("p", "body clamp", rest);
+        p.addEventListener("click", () => p.classList.toggle("clamp"));
+        card.appendChild(p);
+      }
+      if (n.photos && n.photos.length){
+        n.photos.forEach(src => {
+          const img = new Image();
+          img.className = "thumb"; img.src = src; img.alt = "문제 사진"; img.loading = "lazy";
+          img.addEventListener("click", () => openViewer(src));
+          card.appendChild(img);
+        });
+      }
+
+      const meta = el("div", "meta");
+      meta.innerHTML = '<svg><use href="#i-book"/></svg>';
+      const bits = [];
+      if (n.round) bits.push(n.round);
+      const dt = n.createdAt ? parseISO(n.createdAt.slice(0,10)) : null;
+      if (dt) bits.push((dt.getMonth()+1)+"/"+dt.getDate()+" 등록");
+      bits.forEach((t,i) => {
+        if (i) meta.appendChild(el("span","sep","·"));
+        meta.appendChild(el("span", null, t));
+      });
+      card.appendChild(meta);
+
+      const acts = el("div", "acts");
+      const tg = el("button", "mini" + (n.done ? " on" : ""));
+      tg.type = "button";
+      tg.innerHTML = '<svg><use href="#i-'+(n.done ? "rotate" : "check")+'"/></svg>' + (n.done ? "복습 필요로" : "암기 완료");
+      tg.addEventListener("click", () => {
+        n.done = !n.done; save(); renderNotes(); renderHome(); renderMe();
+        toast(n.done ? "암기 완료로 표시했어요" : "복습 목록으로 되돌렸어요");
+      });
+      const del = el("button", "mini danger");
+      del.type = "button";
+      del.innerHTML = '<svg><use href="#i-trash"/></svg>삭제';
+      del.addEventListener("click", () => {
+        if (!confirm("이 오답을 삭제할까요? 되돌릴 수 없어요.")) return;
+        S.notes = S.notes.filter(x => x.id !== n.id); save();
+        renderNotes(); renderHome(); renderMe(); toast("삭제했어요");
+      });
+      acts.appendChild(tg); acts.appendChild(del);
+      card.appendChild(acts);
+
+      list.appendChild(card);
+    });
+  }
+
+  function openForm(){
+    $("#noteForm").classList.remove("hide");
+    $("#addOpen").classList.add("hide");
+    setTimeout(() => { $("#noteForm").scrollIntoView({block:"start", behavior:"smooth"}); }, 50);
+  }
+  function closeForm(){
+    $("#noteForm").classList.add("hide");
+    $("#addOpen").classList.remove("hide");
+  }
+  $("#addOpen").addEventListener("click", openForm);
+  $("#formClose").addEventListener("click", closeForm);
+  $("#formCancel").addEventListener("click", () => { resetForm(); closeForm(); });
+
+  $("#fPhoto").addEventListener("change", async (ev) => {
+    const files = Array.prototype.slice.call(ev.target.files || []).slice(0, 4 - draft.photos.length);
+    for (const f of files){
+      try {
+        const data = await compress(f);
+        draft.photos.push(data);
+      } catch(e){ toast("사진을 읽지 못했어요. 다른 사진으로 해보세요."); }
+    }
+    ev.target.value = "";
+    renderPreviews();
+  });
+
+  function renderPreviews(){
+    const box = $("#previews");
+    box.innerHTML = "";
+    draft.photos.forEach((src, i) => {
+      const d = el("div", "pv");
+      const img = new Image(); img.src = src; img.alt = "첨부 사진";
+      const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label","사진 빼기");
+      x.addEventListener("click", () => { draft.photos.splice(i,1); renderPreviews(); });
+      d.appendChild(img); d.appendChild(x);
+      box.appendChild(d);
+    });
+  }
+
+  function compress(file){
+    return new Promise((resolve, reject) => {
+      if (!/^image\//.test(file.type)) { reject(new Error("not image")); return; }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const MAX = 900;
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error("size");
+          if (w > MAX){ h = Math.round(h * MAX / w); w = MAX; }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = c.toDataURL("image/jpeg", 0.7);
+          URL.revokeObjectURL(url);
+          resolve(data);
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("load")); };
+      img.src = url;
+    });
+  }
+
+  function resetForm(){
+    $("#fRound").value = "";
+    $("#fMemo").value = "";
+    $("#fSubject").value = SUBJECTS[0];
+    draft.photos = [];
+    renderPreviews();
+  }
+
+  $("#noteForm").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const memo = $("#fMemo").value.trim();
+    const round = $("#fRound").value.trim();
+    if (!memo && !round && !draft.photos.length){
+      toast("문제 내용이나 회차를 적어 주세요");
+      $("#fMemo").focus();
+      return;
+    }
+    S.notes.push({
+      id: "n-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),
+      subject: $("#fSubject").value,
+      round: round,
+      memo: memo,
+      photos: draft.photos.slice(),
+      done: false,
+      createdAt: new Date().toISOString()
+    });
+    if (!save()){ S.notes.pop(); return; }
+    resetForm();
+    closeForm();
+    renderNotes(); renderHome(); renderMe();
+    toast("오답노트에 저장했어요");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  $("#q").addEventListener("input", renderNotes);
+  $$("#stateSeg button").forEach(b => b.addEventListener("click", () => {
+    filterState = b.dataset.f;
+    $$("#stateSeg button").forEach(x => x.classList.toggle("on", x === b));
+    renderNotes();
+  }));
+
+  /* photo viewer */
+  function openViewer(src){ $("#viewerImg").src = src; $("#viewer").classList.add("on"); }
+  $("#viewerClose").addEventListener("click", () => $("#viewer").classList.remove("on"));
+  $("#viewer").addEventListener("click", (e) => { if (e.target.id === "viewer") $("#viewer").classList.remove("on"); });
+
+  /* ---------------- plan ---------------- */
+  function renderPlan(){
+    const iso = todayISO();
+    $("#planDday").textContent = ddayText(EXAM_END);
+    $("#planExamDate").textContent = "시험 기간 2027-02-12 ~ 03-02";
+    $("#planExamD").textContent = ddayText(PLAN.meta.exam);
+    $("#planResultD").textContent = ddayText(PLAN.meta.result);
+
+    const miles = [
+      ["1/18", "원서접수 시작", "큐넷 1/18(월) ~ 1/21(목)", PLAN.meta.applyA],
+      ["1/21", "원서접수 마감", "접수 완료 화면까지 확인", PLAN.meta.applyB],
+      ["2/12", "필기 CBT 시작", "목표 응시일 · 2/12(금)", PLAN.meta.exam],
+      ["3/2", "필기 CBT 마지막 날", "시험 기간 종료", EXAM_END],
+      ["3/10", "필기 합격 발표", "큐넷에서 확인", PLAN.meta.result],
+      ["4/18", "실기 (필답형)", "필기 합격 후", PLAN.meta.practical]
+    ];
+    const box = $("#miles");
+    box.innerHTML = "";
+    miles.forEach(([d,t,s,date]) => {
+      const left = dday(date);
+      const row = el("div", "mile");
+      row.innerHTML =
+        '<div class="mk'+(left < 0 ? " past" : "")+'">'+d+'</div>'+
+        '<div class="mt">'+t+'<span>'+s+'</span></div>'+
+        (left < 0 ? '<div class="tag off">지남</div>' : (left <= 21 ? '<div class="tag soon">'+ddayText(date)+'</div>' : '<div class="tag off">'+ddayText(date)+'</div>'));
+      box.appendChild(row);
+    });
+
+    const cy = CYCLE_OF(iso);
+    if (cy){
+      const len = cy.rows.length;
+      const idx = Math.min(len, Math.max(1, daysBetween(cy.start, iso) + 1));
+      const pct = Math.round(idx / len * 100);
+      $("#cycName").textContent = cycleLabel(cy.id) + " · " + (cy.id === 7 ? "마무리" : "진행 중");
+      $("#cycRange").textContent = md(cy.start) + " ~ " + md(cy.end);
+      $("#cycBooks").textContent = CYCLE_NAME[cy.id] || "";
+      $("#cycBar").style.width = pct + "%";
+      $("#cycPct").textContent = pct + "%";
+      $("#cycLeft").textContent = Math.max(0, daysBetween(iso, cy.end)) + "일 남음";
+    } else {
+      $("#cycName").textContent = "전체 일정";
+      $("#cycRange").textContent = "";
+      $("#cycBooks").textContent = "계획 기간이 끝났어요 — 오답노트 복습으로 마무리";
+      $("#cycBar").style.width = "100%";
+      $("#cycPct").textContent = "100%"; $("#cycLeft").textContent = "";
+    }
+
+    // full 6-cycle roadmap (+ buffer)
+    const cl2 = $("#cycList");
+    cl2.innerHTML = "";
+    PLAN.cycles.forEach(c => {
+      const row = el("div", "cycrow" + (c.id === 7 ? " buffer" : ""));
+      const isNow = iso >= c.start && iso <= c.end;
+      const isPast = iso > c.end;
+      if (isNow) row.classList.add("now");
+      if (isPast) row.classList.add("past");
+      row.innerHTML =
+        '<div class="cn">'+(c.id === 7 ? "여유" : c.id+"사이클")+'</div>'+
+        '<div class="cb"><b>'+(CYCLE_NAME[c.id]||"")+'</b><span>'+md(c.start)+" ~ "+md(c.end)+" · "+c.rows.length+"일</span></div>"+
+        '<div class="cs">'+(isNow ? "진행 중" : (isPast ? "완료" : "예정"))+'</div>';
+      cl2.appendChild(row);
+    });
+
+    const cl = $("#planChecklist");
+    cl.innerHTML = "";
+    const row = ROW[iso];
+    if (!row){
+      cl.appendChild(el("p", "page-sub", "오늘은 계획에 잡힌 항목이 없어요."));
+    } else {
+      const done = S.checks[iso] || [];
+      row.ln.forEach((l, i) => {
+        const d = el("div", "check" + (done.indexOf(i) >= 0 ? " done" : ""));
+        d.innerHTML = '<span class="box"><svg><use href="#i-check"/></svg></span>' +
+          '<span class="ct">'+lineMain(l)+'<span class="cd">'+lineSub(l)+'</span></span>';
+        d.addEventListener("click", () => {
+          const arr = S.checks[iso] || [];
+          const at = arr.indexOf(i);
+          if (at >= 0) arr.splice(at,1); else arr.push(i);
+          S.checks[iso] = arr; save();
+          renderPlan(); renderHome();
+        });
+        cl.appendChild(d);
+      });
+      const allDone = done.length >= row.ln.length;
+      if (allDone) cl.appendChild(el("p", "page-sub", "오늘 진도 완료! 이대로만 가면 돼요."));
+    }
+
+    // upcoming 6 days
+    const up = $("#upcoming");
+    up.innerHTML = "";
+    const keys = Object.keys(ROW).sort().filter(k => k > iso).slice(0,6);
+    if (!keys.length) up.appendChild(el("p","page-sub","다음 학습 일정이 없어요."));
+    keys.forEach(k => {
+      const r = ROW[k];
+      const d = el("div", "up");
+      d.innerHTML = '<div class="dt">'+md(k)+'<span>'+r.sh+'</span></div>'+
+        '<div class="ut"><b>'+lineMain(r.ln[0])+'</b>'+(r.ln[1] ? "<br>"+lineMain(r.ln[1]) : "")+'</div>';
+      up.appendChild(d);
+    });
+  }
+
+  /* ---------------- me ---------------- */
+  function renderMe(){
+    $("#stNotes").textContent = S.notes.length;
+    $("#stDone").textContent = S.notes.filter(n => n.done).length;
+    $("#stTime").textContent = hhmm(Object.keys(S.minutes).reduce((a,k) => a + (S.minutes[k]||0), 0));
+    $("#meExam").textContent = "2027-03-02 (" + ddayText(EXAM_END) + ")";
+    $("#meCbt").textContent = "2027-02-12 (" + ddayText(PLAN.meta.exam) + ")";
+    $("#meToday").textContent = hhmm(todayMinutes());
+  }
+
+  /* ---------------- timer ---------------- */
+  let T = loadTimer();
+  function loadTimer(){
+    let t = null;
+    try { t = JSON.parse(localStorage.getItem(TKEY) || "null"); } catch(e){}
+    if (!t || typeof t !== "object") t = {mode:"down", dur:60*60, acc:0, run:false, start:0, logged:false};
+    return t;
+  }
+  function saveTimer(){ try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch(e){} }
+  function elapsed(){ return T.acc + (T.run ? Date.now() - T.start : 0); }
+  function fmtClock(ms){
+    ms = Math.max(0, ms);
+    const s = Math.floor(ms/1000);
+    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
+    return h > 0 ? h+":"+p2(m)+":"+p2(ss) : p2(m)+":"+p2(ss);
+  }
+  function timerTick(){
+    const sheetOpen = $("#timerSheet").classList.contains("on");
+    if (T.mode === "down"){
+      const left = T.dur*1000 - elapsed();
+      if (left <= 0 && T.run){
+        T.run = false; T.acc = T.dur*1000;
+        const mins = Math.round(T.dur/60);
+        if (!T.logged){ T.logged = true; if (mins >= 1) addMinutes(mins); }
+        saveTimer();
+        toast(mins >= 1 ? (mins + "분 공부 기록을 저장했어요 ⚡") : "타이머 완료!");
+        renderHome(); renderMe();
+      }
+      if (sheetOpen){
+        $("#clock").textContent = fmtClock(Math.max(0,left));
+        $("#clock").classList.toggle("dim", left <= 0);
+        $("#pbarFill").style.width = Math.min(100, (elapsed()/(T.dur*1000))*100) + "%";
+      }
+    } else {
+      if (sheetOpen) $("#clock").textContent = fmtClock(elapsed());
+    }
+  }
+  setInterval(timerTick, 500);
+
+  function paintTimer(){
+    $("#timerMode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === T.mode));
+    $("#presets").classList.toggle("hide", T.mode === "up");
+    const id = T.mode === "down" ? String(T.dur/60) : "";
+    $("#presets").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === id));
+    const running = T.run;
+    $("#startBtn").textContent = running ? "일시정지" : (elapsed() > 0 ? "계속" : "시작");
+    if (T.mode === "down"){
+      const left = T.dur*1000 - elapsed();
+      $("#clock").textContent = fmtClock(Math.max(0,left));
+      $("#clock").classList.toggle("dim", left <= 0);
+      $("#pbarFill").style.width = Math.min(100,(elapsed()/(T.dur*1000))*100)+"%";
+    } else {
+      $("#clock").textContent = fmtClock(elapsed());
+      $("#clock").classList.remove("dim");
+      $("#pbarFill").style.width = "0%";
+    }
+    $("#tToday").textContent = hhmm(todayMinutes());
+    $("#tWeek").textContent = hhmm(weekMinutes());
+    const row = ROW[todayISO()];
+    $("#timerHint").textContent = row ? ("오늘 목표: " + row.sh + " " + row.h + " · 끝나면 자동으로 기록돼요")
+                                     : "끝나면 공부 시간에 자동으로 쌓여요";
+  }
+
+  function openTimer(){ $("#timerSheet").classList.add("on"); paintTimer(); }
+  $("#timerOpen").addEventListener("click", openTimer);
+  $("#timerClose").addEventListener("click", () => $("#timerSheet").classList.remove("on"));
+  $("#timerSheet").addEventListener("click", (e) => { if (e.target.id === "timerSheet") $("#timerSheet").classList.remove("on"); });
+
+  $$("#timerMode button").forEach(b => b.addEventListener("click", () => {
+    if (T.run && !confirm("진행 중인 타이머를 바꿀까요?")) return;
+    T.mode = b.dataset.m; T.run = false; T.acc = 0; T.logged = false;
+    saveTimer(); paintTimer();
+  }));
+
+  $("#presets").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (T.run && !confirm("진행 중인 타이머를 바꿀까요?")) return;
+    T.mode = "down"; T.dur = Number(b.dataset.p)*60; T.acc = 0; T.run = false; T.logged = false;
+    saveTimer(); paintTimer();
+  }));
+
+  $("#startBtn").addEventListener("click", () => {
+    if (T.run){
+      T.acc = elapsed(); T.run = false;
+    } else {
+      if (T.mode === "down" && T.dur*1000 - T.acc <= 0){ T.acc = 0; T.logged = false; }
+      T.run = true; T.start = Date.now();
+    }
+    saveTimer(); paintTimer();
+  });
+
+  $("#saveBtn").addEventListener("click", () => {
+    const mins = Math.round(elapsed()/60000);
+    if (mins < 1){ toast("1분 이상 공부한 뒤에 저장할 수 있어요"); return; }
+    addMinutes(mins);
+    T.run = false; T.acc = 0; T.logged = false;
+    saveTimer(); paintTimer(); renderHome(); renderMe();
+    toast(mins + "분 기록했어요 ⚡");
+  });
+
+  /* ---------------- backup ---------------- */
+  $("#exportBtn").addEventListener("click", () => {
+    const payload = { app:"단트키 전기기사", version:1, exportedAt:new Date().toISOString(), notes:S.notes, checks:S.checks, minutes:S.minutes };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "단트키_오답노트_"+todayISO()+".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast("백업 파일을 만들었어요");
+  });
+
+  $("#importBtn").addEventListener("click", () => $("#importFile").click());
+  $("#importFile").addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result));
+        if (!d || !Array.isArray(d.notes)) throw new Error("bad");
+        if (!confirm("지금 오답 " + S.notes.length + "개를 백업 파일의 " + d.notes.length + "개로 바꿀까요?")) return;
+        S.notes = d.notes;
+        if (d.checks) S.checks = d.checks;
+        if (d.minutes) S.minutes = d.minutes;
+        save();
+        renderNotes(); renderHome(); renderPlan(); renderMe();
+        toast("백업을 불러왔어요");
+      } catch(e){ toast("백업 파일을 읽지 못했어요"); }
+    };
+    r.readAsText(f);
+    ev.target.value = "";
+  });
+
+  $("#resetBtn").addEventListener("click", () => {
+    if (!confirm("오답노트·진도 체크·공부 시간을 모두 지울까요? 되돌릴 수 없어요.")) return;
+    S = {notes:[], checks:{}, minutes:{}, seeded:true};
+    save();
+    localStorage.removeItem(TKEY);
+    T = {mode:"down", dur:60*60, acc:0, run:false, start:0, logged:false};
+    renderNotes(); renderHome(); renderPlan(); renderMe(); paintTimer();
+    toast("초기화했어요");
+  });
+
+  /* ---------------- boot ---------------- */
+  if (!localStorage.getItem(KEY)) save();
+  renderNoteChips();
+  renderHome();
+  renderNotes();
+  renderPlan();
+  renderMe();
+  setInterval(renderHome, 60000); // keep minute counters fresh
+})();
+</script>
+</body>
+</html>

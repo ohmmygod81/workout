@@ -1,0 +1,11 @@
+{
+  "name": "전기기사 · 단트키",
+  "short_name": "전기기사",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8EE",
+  "theme_color": "#FAF8EE",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
