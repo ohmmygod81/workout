@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F6F5F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="다이어리">
 <meta name="format-detection" content="telephone=no">
 <title>다이어리</title>
@@ -746,6 +746,396 @@ html{overflow-x:hidden;}
     #view-study .tabbar{border-top:1px solid #EFEADB;}
     #view-study .clock{font-size:66px;}
   }
+
+  /* ══════════════ 📅 일상 화면 CSS (#view-life) ══════════════ */
+  body.mode-life{
+    background:#F4F5F7;color:#191C22;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Helvetica Neue","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  body:not(.mode-life) #view-life{display:none !important;}
+  body.mode-life #view-workout,body.mode-life #view-study{display:none !important;}
+
+  body.mode-life .modesw{
+    background:rgba(244,245,247,.9);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid #E4E7EC;
+  }
+  body.mode-life .modesw-in{background:#EAEDF1;box-shadow:inset 0 0 0 1px #E0E4EA;}
+  body.mode-life .msb{color:#8B919B;}
+  body.mode-life .msb.on{
+    background:linear-gradient(180deg,#33415C,#1C2438);color:#fff;
+    box-shadow:0 2px 12px rgba(28,36,56,.3);
+  }
+
+  #view-life{
+    --l-ink:#191C22;--l-muted:#6B7280;--l-faint:#9AA1AB;
+    --l-card:#FFFFFF;--l-line:#E7E9EE;--l-line2:#F0F2F5;--l-accent:#1C2438;
+    --off-bg:#E2F5EC;--off:#0B8A62;--day-bg:#E4EEFF;--day:#1B62DB;--night-bg:#EAE7FE;--night:#5B43D6;
+    padding-top:var(--swh);min-height:100vh;animation:vfade .22s ease;
+  }
+  @media (prefers-reduced-motion: reduce){#view-life{animation:none;}}
+  #view-life .wrap{max-width:430px;margin:0 auto;padding:0 16px;overflow:hidden;}
+  #view-life button{font-family:inherit;}
+  #view-life input{font-family:inherit;}
+
+  /* ── 헤더 ── */
+  #view-life .lhero{padding:8px 2px 14px;}
+  #view-life .lhero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  #view-life .eyebrow{font-size:10px;font-weight:800;letter-spacing:.19em;color:#7C8798;}
+  #view-life .ldate{font-size:11px;color:var(--l-faint);}
+  #view-life .lhero-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
+  #view-life h1{font-size:29px;line-height:1.15;margin:0 0 5px;letter-spacing:-.035em;font-weight:800;}
+  #view-life .lsub{margin:0;font-size:12.5px;color:var(--l-muted);}
+  #view-life .lpill{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+    padding:6px 11px;border-radius:999px;margin-bottom:3px;white-space:nowrap;
+  }
+  #view-life .lpill.k-off{background:var(--off-bg);color:var(--off);}
+  #view-life .lpill.k-day{background:var(--day-bg);color:var(--day);}
+  #view-life .lpill.k-night{background:var(--night-bg);color:var(--night);}
+
+  /* ── 카드 공통 ── */
+  #view-life .lcard{
+    background:var(--l-card);border:1px solid var(--l-line);border-radius:18px;
+    padding:15px 14px;box-shadow:0 1px 2px rgba(16,24,40,.045);margin-bottom:12px;
+  }
+  #view-life .lch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;}
+  #view-life .lch b{font-size:13px;font-weight:800;letter-spacing:-.02em;}
+  #view-life .lch .lk{font-size:10.5px;font-weight:700;color:#A6ADB8;letter-spacing:-.01em;}
+
+  /* ── 오늘 근무 카드 ── */
+  #view-life .lshift{position:relative;overflow:hidden;padding:16px 15px 14px 18px;}
+  #view-life .lshift:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#D8DDE5;}
+  #view-life .lshift.s-off:before{background:linear-gradient(180deg,#4FD9A8,#0B8A62);}
+  #view-life .lshift.s-day:before{background:linear-gradient(180deg,#6FA8FF,#1B62DB);}
+  #view-life .lshift.s-night:before{background:linear-gradient(180deg,#9689F5,#5B43D6);}
+  #view-life .lshift-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  #view-life .lshift-name{font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1.2;}
+  #view-life .lshift-hours{font-size:12.5px;font-weight:700;color:var(--l-muted);letter-spacing:-.01em;}
+  #view-life .lnext{
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+    margin-top:11px;padding-top:11px;border-top:1px dashed #E9EBF0;
+    font-size:11.5px;color:#8A909B;font-weight:700;
+  }
+  #view-life .lnext b{color:#2B3038;font-weight:800;}
+  #view-life .lnext .lsp{color:#D9DDE3;font-weight:600;}
+  #view-life .lmini{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-.01em;}
+  #view-life .lmini.t-off{background:var(--off-bg);color:var(--off);}
+  #view-life .lmini.t-day{background:var(--day-bg);color:var(--day);}
+  #view-life .lmini.t-night{background:var(--night-bg);color:var(--night);}
+  #view-life .lnext-off{margin-top:7px;font-size:11px;color:#9AA1AB;font-weight:700;}
+  #view-life .lnext-off b{color:#4F8A73;font-weight:800;}
+  #view-life .lcycle-head{display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#B0B6C0;}
+  #view-life .lcycle{display:flex;gap:3px;margin-top:5px;}
+  #view-life .lcycle i{flex:1;height:7px;border-radius:3px;background:#EDEFF3;display:block;}
+  #view-life .lcycle i.t-off{background:#A9E7CD;}
+  #view-life .lcycle i.t-day{background:#A6C8FF;}
+  #view-life .lcycle i.t-night{background:#BFB4F7;}
+  #view-life .lcycle i.on{box-shadow:0 0 0 1.5px #fff,0 0 0 3px #1C2438;}
+
+  /* ── 달력 ── */
+  #view-life .lcal-nav{display:flex;align-items:center;gap:6px;margin-bottom:9px;}
+  #view-life .lmon{flex:1;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.035em;}
+  #view-life .lnav{
+    width:30px;height:30px;flex:0 0 30px;border-radius:10px;border:1px solid var(--l-line);
+    background:#fff;color:#5B6270;font-size:10px;display:grid;place-items:center;cursor:pointer;padding:0;
+  }
+  #view-life .lnav:active{background:#F4F6F9;}
+  #view-life .ltoday-btn{
+    height:30px;flex:0 0 auto;padding:0 10px;border-radius:10px;border:1px solid var(--l-line);
+    background:#fff;font-size:11px;font-weight:800;color:#3A4250;cursor:pointer;letter-spacing:-.02em;
+  }
+  #view-life .ltoday-btn:active{background:#F4F6F9;}
+  #view-life .lweek{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px;}
+  #view-life .lweek span{text-align:center;font-size:10px;font-weight:800;color:#A6ADB8;padding:2px 0;}
+  #view-life .lweek span:first-child{color:#D4837B;}
+  #view-life .lweek span:last-child{color:#8AA3CC;}
+  #view-life .lgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  #view-life .lday{
+    position:relative;border:none;background:transparent;border-radius:11px;
+    padding:5px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    cursor:pointer;min-height:47px;-webkit-appearance:none;
+  }
+  #view-life .lday.blank{pointer-events:none;}
+  #view-life .lday .ldn{font-size:12.5px;font-weight:800;color:#2B3038;letter-spacing:-.03em;line-height:1.2;}
+  #view-life .lday .lb{font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px;line-height:1.45;letter-spacing:0;}
+  #view-life .lday.t-off .lb{background:var(--off-bg);color:var(--off);}
+  #view-life .lday.t-day .lb{background:var(--day-bg);color:var(--day);}
+  #view-life .lday.t-night .lb{background:var(--night-bg);color:var(--night);}
+  #view-life .lday .ldot{
+    position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;
+    border-radius:50%;background:#F0A43C;display:none;
+  }
+  #view-life .lday.has .ldot{display:block;}
+  #view-life .lday.today{box-shadow:inset 0 0 0 1.6px #1C2438;}
+  #view-life .lday.sel{background:linear-gradient(180deg,#2C3752,#1C2438);box-shadow:0 4px 12px rgba(28,36,56,.22);}
+  #view-life .lday.sel .ldn{color:#fff;}
+  #view-life .lday.sel .lb{background:rgba(255,255,255,.2) !important;color:#fff !important;}
+  #view-life .lday.sel .ldot{background:#FFD166;}
+  #view-life .llegend{display:flex;align-items:center;gap:11px;margin-top:10px;padding-top:10px;border-top:1px solid var(--l-line2);}
+  #view-life .llegend span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#8F97A3;letter-spacing:-.01em;}
+  #view-life .llegend i{width:8px;height:8px;border-radius:3px;display:block;}
+  #view-life .llegend i.t-off{background:#8FE0BE;}
+  #view-life .llegend i.t-day{background:#8FB8FF;}
+  #view-life .llegend i.t-night{background:#AC9FF3;}
+
+  /* ── 선택한 날 상세 ── */
+  #view-life #lfDet{padding:15px 14px 13px;}
+  #view-life .ldet-date{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  #view-life .ldet-date b{font-size:15px;font-weight:800;letter-spacing:-.035em;}
+  #view-life .ldet-hours{margin-top:5px;font-size:11.5px;font-weight:700;color:#8A909B;letter-spacing:-.01em;}
+  #view-life .ldet-ev{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+  #view-life .lev{
+    display:flex;align-items:center;gap:8px;padding:9px 10px;
+    background:#FAFBFC;border:1px solid #EFF1F5;border-radius:11px;
+    font-size:12.5px;font-weight:700;color:#242832;letter-spacing:-.02em;
+  }
+  #view-life .lev .lt{flex:1;min-width:0;}
+  #view-life .lev .lx{border:none;background:transparent;color:#C2C8D2;font-size:15px;line-height:1;cursor:pointer;padding:2px 0 2px 6px;}
+  #view-life .lnone{margin-top:9px;font-size:11.5px;color:#A6ADB8;font-weight:700;}
+  #view-life .lmore{
+    margin-top:11px;width:100%;border:1px dashed #DCE0E7;background:#FBFCFE;border-radius:11px;
+    padding:9px 0;font-size:11.5px;font-weight:800;color:#5E6675;cursor:pointer;letter-spacing:-.02em;
+  }
+  #view-life .lmore:active{background:#F3F5F9;}
+  #view-life .lform{display:none;gap:6px;margin-top:8px;}
+  #view-life .lform.on{display:flex;}
+  #view-life .lform input{
+    height:38px;border:1px solid #E4E7ED;background:#FAFBFC;border-radius:11px;
+    padding:0 10px;font-size:16px;color:var(--l-ink);outline:none;min-width:0;
+  }
+  #view-life .lform input:focus{border-color:#9AA9C9;background:#fff;}
+  #view-life .lform input[type=date]{flex:0 0 128px;font-size:13px;font-weight:700;color:#3A4250;}
+  #view-life .lform input[type=text]{flex:1 1 90px;}
+  #view-life .lform button{
+    flex:0 0 auto;height:38px;padding:0 13px;border:none;border-radius:11px;
+    background:#1C2438;color:#fff;font-size:12px;font-weight:800;cursor:pointer;
+  }
+
+  /* ── 루틴 ── */
+  #view-life .lcnt{font-size:11.5px;font-weight:800;color:#1C2438;letter-spacing:-.02em;}
+  #view-life .lcnt span{color:#A6ADB8;font-weight:700;}
+  #view-life .lbar{height:8px;border-radius:99px;background:#EDEFF3;overflow:hidden;}
+  #view-life .lbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4F6BE0,#1C2438);transition:width .35s ease;}
+  #view-life .litems{margin-top:6px;}
+  #view-life .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--l-line2);}
+  #view-life .li:first-child{border-top:none;}
+  #view-life .lchk{
+    width:23px;height:23px;flex:0 0 23px;border-radius:50%;border:1.6px solid #D4D9E2;background:#fff;
+    display:grid;place-items:center;cursor:pointer;padding:0;transition:background .18s ease,border-color .18s ease;
+  }
+  #view-life .lchk svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.2;opacity:0;stroke-linecap:round;stroke-linejoin:round;}
+  #view-life .li.on .lchk{background:linear-gradient(180deg,#2FBE8B,#0B8A62);border-color:transparent;box-shadow:0 2px 8px rgba(11,138,98,.28);}
+  #view-life .li.on .lchk svg{opacity:1;}
+  #view-life .llab{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#242832;letter-spacing:-.025em;}
+  #view-life .li.on .llab{color:#98A0AD;text-decoration:line-through;text-decoration-color:#C6CBD4;}
+  #view-life .ldel{border:none;background:transparent;color:#CDD2DA;font-size:15px;cursor:pointer;padding:2px 0 2px 4px;line-height:1;}
+  #view-life .ldel:active{color:#98A0AD;}
+  #view-life .ladd{display:flex;gap:7px;margin-top:7px;}
+  #view-life .ladd input{
+    flex:1;min-width:0;height:38px;border:1px solid #E4E7ED;background:#FAFBFC;border-radius:11px;
+    padding:0 12px;font-size:16px;color:var(--l-ink);outline:none;
+  }
+  #view-life .ladd input:focus{border-color:#9AA9C9;background:#fff;}
+  #view-life .ladd button{
+    flex:0 0 auto;height:38px;padding:0 14px;border:none;border-radius:11px;
+    background:#1C2438;color:#fff;font-size:12px;font-weight:800;cursor:pointer;
+  }
+  #view-life .lweek7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:13px;padding-top:12px;border-top:1px dashed #E9EBF0;}
+  #view-life .lw7{display:flex;flex-direction:column;align-items:center;gap:5px;}
+  #view-life .lw7 .d{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;position:relative;background:#EDEFF3;}
+  #view-life .lw7 .d:after{content:"";position:absolute;inset:3.4px;border-radius:50%;background:#fff;}
+  #view-life .lw7 .d b{position:relative;z-index:1;font-size:9px;font-weight:800;color:#8A909B;line-height:1;}
+  #view-life .lw7.t .d b{color:#191C22;}
+  #view-life .lw7 span{font-size:9.5px;font-weight:800;color:#A6ADB8;letter-spacing:-.01em;}
+  #view-life .lw7.t span{color:#4A5160;}
+
+  /* ── D-day ── */
+  #view-life #lfDDAdd{
+    border:1px solid var(--l-line);background:#fff;border-radius:9px;padding:4px 8px;
+    font-size:10.5px;font-weight:800;color:#5E6675;cursor:pointer;letter-spacing:-.02em;
+  }
+  #view-life .lexam{
+    border-radius:14px;padding:13px 14px 12px;margin-bottom:11px;
+    background:linear-gradient(135deg,#2C3752 0%,#1C2438 62%,#243055 100%);
+    box-shadow:0 6px 18px rgba(28,36,56,.2);color:#fff;
+  }
+  #view-life .lexam-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  #view-life .lexam-k{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#B9C4DC;}
+  #view-life .lexam-dd{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1;color:#FFFFFF;}
+  #view-life .lexam-meta{margin-top:7px;font-size:11.5px;font-weight:700;color:#DDE3EF;letter-spacing:-.01em;}
+  #view-life .lexam-sub{margin-top:4px;font-size:10px;font-weight:700;color:#93A0BB;letter-spacing:-.01em;}
+  #view-life .ltag{
+    display:inline-block;vertical-align:1px;margin-left:5px;padding:1px 5px;border-radius:5px;
+    font-size:8.5px;font-weight:800;letter-spacing:0;background:#EFF1F5;color:#7C8492;
+  }
+  #view-life .ltag.main{background:#E7ECF7;color:#3D4E79;}
+  #view-life .ldrow.main .ldtitle{color:#111B33;}
+  #view-life .ldrow.main .ldday.dd-far{background:#2C3752;color:#fff;}
+  #view-life .ldd{display:flex;flex-direction:column;}
+  #view-life .ldrow{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--l-line2);}
+  #view-life .ldrow:first-child{border-top:none;padding-top:2px;}
+  #view-life .ldday{flex:0 0 50px;text-align:center;border-radius:9px;padding:5px 0;font-size:10.5px;font-weight:800;letter-spacing:-.02em;}
+  #view-life .ldday.dd-soon{background:#FDEBEF;color:#C2415A;}
+  #view-life .ldday.dd-far{background:#F1F3F7;color:#5A6272;}
+  #view-life .ldday.dd-today{background:#1C2438;color:#fff;}
+  #view-life .ldday.dd-past{background:#F6F7F9;color:#B6BCC6;}
+  #view-life .ldbody{flex:1;min-width:0;}
+  #view-life .ldtitle{font-size:13px;font-weight:800;color:#1E222A;letter-spacing:-.025em;line-height:1.35;}
+  #view-life .ldmeta{font-size:10.5px;color:#8F97A3;font-weight:700;margin-top:2px;letter-spacing:-.01em;}
+  #view-life .ldrow.past .ldtitle{color:#AEB4BE;}
+  #view-life .ldrow.past .ldmeta{color:#C6CBD3;}
+
+  #view-life .lfoot{text-align:center;font-size:10px;font-weight:700;color:#B0B6C0;padding:4px 0 6px;letter-spacing:-.01em;}
+  #view-life .ltoast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,10px);background:rgba(24,28,36,.94);color:#fff;
+    font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90;
+  }
+  #view-life .ltoast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ══════════════ 🎨 통합 테마 — 3탭 색감 통일 ══════════════
+     크림 화이트 베이스 + 화이트 카드 + 차분한 차콜 텍스트
+     • 운동: 라이트 피트니스 대시보드 (코랄·그린·시안 포인트)
+     • 공부: 기존 크림/옐로우 톤을 베이스에 연결
+     • 일상: 코랄·블루·민트 포인트 */
+  :root{
+    --dk-bg:#F6F5F0;
+    --dk-card:#FFFFFF;
+    --dk-line:#E8E6DF;
+    --dk-ink:#1E2022;
+    --dk-muted:#6E7278;
+    --dk-faint:#9298A1;
+    --dk-soft:#F2F0E9;
+    --dk-coral:#F4536F;
+    --dk-blue:#2F6FD0;
+    --dk-mint:#22A06B;
+  }
+
+  /* ── 배경·기본 글자 ── */
+  body.mode-workout,body.mode-study,body.mode-life{background:var(--dk-bg);}
+  body.mode-workout{color:var(--dk-ink);}
+  body.mode-study{color:#1E2022;}
+
+  /* ── 창 전환 바: 세 탭 공통 ── */
+  body.mode-workout .modesw,body.mode-study .modesw,body.mode-life .modesw{
+    background:rgba(246,245,240,.92);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid var(--dk-line);
+  }
+  body.mode-workout .modesw-in,body.mode-study .modesw-in,body.mode-life .modesw-in{
+    background:#ECE9E1;box-shadow:inset 0 0 0 1px #E1DCD1;
+  }
+  body.mode-workout .msb,body.mode-study .msb,body.mode-life .msb{color:#83868C;}
+  body.mode-workout .msb.on,body.mode-study .msb.on,body.mode-life .msb.on{
+    background:#FFFFFF;color:#1E2022;
+    box-shadow:0 1px 3px rgba(46,38,18,.16),0 0 0 1px rgba(46,38,18,.03);
+  }
+
+  /* ══════ ① 운동 탭 — 라이트 피트니스 ══════ */
+  body.mode-workout{
+    --bg:#F6F5F0;
+    --card:#FFFFFF;
+    --sub:#F2F0E9;
+    --line:#EAE7DE;
+    --white:#1E2022;   /* (기존 변수명) 본문 텍스트 */
+    --muted:#66696F;
+    --faint:#8C9099;
+    --dim:#B3B7BE;
+    --pink:#F4536F;    /* 코랄 */
+    --pink2:#E23C5B;
+    --green:#4FAF46;   /* 라임 → 잎사귀 그린 */
+    --green2:#3E9B37;
+    --green-txt:#3A9440;
+    --cyan:#12A0CE;
+    --blue:#2F6FD0;
+  }
+  #view-workout .card{
+    background:var(--dk-card);border:1px solid var(--dk-line);border-radius:22px;
+    box-shadow:0 1px 2px rgba(52,44,20,.045),0 8px 20px -14px rgba(52,44,20,.10);
+  }
+  #view-workout .tile{
+    background:var(--dk-card);border:1px solid var(--dk-line);
+    box-shadow:0 1px 2px rgba(52,44,20,.04);
+  }
+  #view-workout .chip{background:var(--sub);}
+  #view-workout .vtrack,#view-workout .ttrack,#view-workout .g-track{background:var(--sub);}
+  #view-workout .g-empty .g-track{background:#FBF9F4;border:1px dashed #DCD8CD;}
+  #view-workout .g-empty .g-val{color:#C6C3B8;}
+  #view-workout .g-empty .g-day{color:var(--faint);}
+  #view-workout .g-val{color:#2F6FD0;}
+  #view-workout .g-note{
+    background:#F3F6FC;border:1px solid #E4EAF4;color:#47607C;border-radius:14px;
+  }
+  #view-workout .g-note b{color:#2F6FD0;}
+  #view-workout .n4{background:rgba(47,111,208,.12);color:#2F6FD0;}
+  #view-workout .n1{background:rgba(244,83,111,.12);}
+  #view-workout .n2{background:rgba(79,175,70,.13);}
+  #view-workout .n3{background:rgba(18,160,206,.12);}
+  #view-workout .p2{color:#3A9440;}
+  #view-workout .p3{color:#0F8CB4;}
+  #view-workout .c3{color:#0F8CB4;}
+  /* 네온 글로우 → 은은한 그림자 */
+  #view-workout .r1{filter:drop-shadow(0 2px 4px rgba(244,83,111,.30));}
+  #view-workout .r2{filter:drop-shadow(0 2px 4px rgba(79,175,70,.28));}
+  #view-workout .r3{filter:drop-shadow(0 2px 4px rgba(18,160,206,.28));}
+  #view-workout .ringmid b{color:#1E2022;}
+  #view-workout .d1{box-shadow:0 0 0 3px rgba(244,83,111,.14);}
+  #view-workout .d2{box-shadow:0 0 0 3px rgba(79,175,70,.14);}
+  #view-workout .d3{box-shadow:0 0 0 3px rgba(18,160,206,.14);}
+  #view-workout .f1{box-shadow:0 1px 4px rgba(244,83,111,.28);}
+  #view-workout .f2{box-shadow:0 1px 4px rgba(79,175,70,.26);}
+  #view-workout .f3{box-shadow:0 1px 4px rgba(18,160,206,.26);}
+  #view-workout .g1{box-shadow:0 1px 4px rgba(244,83,111,.28);}
+  #view-workout .g2{box-shadow:0 1px 4px rgba(79,175,70,.26);}
+  #view-workout .g3{box-shadow:0 1px 4px rgba(18,160,206,.26);}
+  #view-workout .g-fill{box-shadow:0 1px 4px rgba(47,111,208,.26);}
+  #view-workout .pill{background:rgba(244,83,111,.10);border-color:rgba(244,83,111,.26);}
+  #view-workout .eyebrow{color:#E0536C;}
+
+  /* ══════ ② 공부 탭 — 크림/옐로우를 베이스에 연결 ══════ */
+  body.mode-study{
+    --cream:#F6F5F0;
+    --cream-2:#EFEBE0;
+    --card:#FFFFFF;
+    --ink:#1E2022;
+    --ink-2:#3C3E42;
+    --muted:#73766F;
+    --faint:#A7ABA3;
+    --line:#ECE9DF;
+    --line-2:#E2DED1;
+    --yellow:#EDB92B;
+    --yellow-l:#F7CD45;
+    --yellow-soft:#FDF3D2;
+    --yellow-line:#F1E1A6;
+    --yellow-ink:#7A5F06;
+    --shadow:0 1px 2px rgba(74,62,24,.05),0 8px 20px -14px rgba(74,62,24,.12);
+  }
+  #view-study .card{border-color:var(--dk-line);}
+  #view-study .wrap{background:transparent;}
+
+  /* ══════ ③ 일상 탭 — 같은 베이스 위에 코랄·블루·민트 ══════ */
+  body.mode-life{background:var(--dk-bg);color:var(--dk-ink);}
+  #view-life{
+    --l-ink:#1E2022;--l-muted:#6E7278;--l-faint:#9298A1;
+    --l-card:#FFFFFF;--l-line:#ECE9E0;--l-line2:#F3F1EA;--l-accent:#2C3A5A;
+    --off-bg:#E2F2E9;--off:#167A55;
+    --day-bg:#E8EFFB;--day:#2A62C4;
+    --night-bg:#EDEAFA;--night:#5B4BC4;
+  }
+  #view-life .lcard{border-color:var(--dk-line);box-shadow:0 1px 2px rgba(52,44,20,.045),0 8px 20px -14px rgba(52,44,20,.10);}
+  #view-life .lexam{
+    background:linear-gradient(135deg,#33415F 0%,#25304A 58%,#2C3A5A 100%);
+    box-shadow:0 6px 18px -8px rgba(37,48,74,.42);
+  }
+  #view-life .lexam-dd{color:#FFFFFF;}
+  #view-life .eyebrow{color:#8A8D93;}
+  #view-life .lday.sel{background:linear-gradient(180deg,#2C3A5A,#212B42);box-shadow:0 4px 12px rgba(33,43,66,.22);}
+  #view-life .lbar i{background:linear-gradient(90deg,#F0657C,#2F6FD0);}
+  #view-life .li.on .lchk{background:linear-gradient(180deg,#2FBE8B,#12805E);}
 </style>
 </head>
 <body class="mode-workout">
@@ -755,11 +1145,11 @@ html{overflow-x:hidden;}
 (function(){
   try{
     var m = localStorage.getItem("dk_view_mode_v1");
-    if (m === "study"){
+    if (m === "study" || m === "life"){
       document.body.classList.remove("mode-workout");
-      document.body.classList.add("mode-study");
+      document.body.classList.add("mode-" + m);
       var t = document.querySelector('meta[name="theme-color"]');
-      if (t) t.setAttribute("content", "#FAF8EE");
+      if (t) t.setAttribute("content", m === "study" ? "#F6F5F0" : "#F6F5F0");
     }
   }catch(e){}
 })();
@@ -769,6 +1159,7 @@ html{overflow-x:hidden;}
   <div class="modesw-in" role="tablist">
     <button class="msb on" type="button" data-mode="workout" role="tab" aria-selected="true" aria-controls="view-workout"><span class="e">💪</span>운동</button>
     <button class="msb" type="button" data-mode="study" role="tab" aria-selected="false" aria-controls="view-study"><span class="e">⚡</span>공부</button>
+    <button class="msb" type="button" data-mode="life" role="tab" aria-selected="false" aria-controls="view-life"><span class="e">📅</span>일상</button>
   </div>
 </nav>
 
@@ -776,7 +1167,7 @@ html{overflow-x:hidden;}
 <section id="view-workout" role="tabpanel" aria-label="운동">
 <main class="wrap">
 <noscript>
-  <div style="margin:0 0 14px;padding:10px 14px;background:rgba(255,55,95,.12);border:1px solid rgba(255,55,95,.28);border-radius:14px;color:#FF93A6;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center;">
+  <div style="margin:0 0 14px;padding:10px 14px;background:rgba(244,83,111,.10);border:1px solid rgba(244,83,111,.26);border-radius:14px;color:#C2415A;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center;">
     ⚡ 공부 창 전환은 JavaScript가 켜진 브라우저(iPhone Safari · 홈 화면 앱)에서 동작합니다.
   </div>
 </noscript>
@@ -807,12 +1198,12 @@ html{overflow-x:hidden;}
     <div class="ringwrap">
       <svg class="rings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 85%, 세트 83%, 총 횟수 91% 달성">
         <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round" stroke-width="11">
-          <circle cx="70" cy="70" r="60" stroke="rgba(255,55,95,.20)"/>
-          <circle cx="70" cy="70" r="44" stroke="rgba(164,255,0,.16)"/>
-          <circle cx="70" cy="70" r="28" stroke="rgba(0,212,255,.18)"/>
-          <circle class="r1" cx="70" cy="70" r="60" stroke="#FF375F" stroke-dasharray="376.99" stroke-dashoffset="56.55"/>
-          <circle class="r2" cx="70" cy="70" r="44" stroke="#A4FF00" stroke-dasharray="276.46" stroke-dashoffset="46.08"/>
-          <circle class="r3" cx="70" cy="70" r="28" stroke="#00D4FF" stroke-dasharray="175.93" stroke-dashoffset="16.13"/>
+          <circle cx="70" cy="70" r="60" stroke="rgba(244,83,111,.18)"/>
+          <circle cx="70" cy="70" r="44" stroke="rgba(79,175,70,.16)"/>
+          <circle cx="70" cy="70" r="28" stroke="rgba(18,160,206,.16)"/>
+          <circle class="r1" cx="70" cy="70" r="60" stroke="#F4536F" stroke-dasharray="376.99" stroke-dashoffset="56.55"/>
+          <circle class="r2" cx="70" cy="70" r="44" stroke="#4FAF46" stroke-dasharray="276.46" stroke-dashoffset="46.08"/>
+          <circle class="r3" cx="70" cy="70" r="28" stroke="#12A0CE" stroke-dasharray="175.93" stroke-dashoffset="16.13"/>
         </g>
       </svg>
       <div class="ringmid"><b>5,095</b><small>kg 총 볼륨</small></div>
@@ -1014,8 +1405,8 @@ html{overflow-x:hidden;}
 
       <div class="pills">
         <span class="pill"><span class="dot"></span>전기기사 · 필기</span>
-        <span class="pill dday" id="pillExam">D-76 (2/12 계획)</span>
-        <span class="pill dday-2" id="pillEnd">D-94 (3/2 시험)</span>
+        <span class="pill dday" id="pillExam">D-76 (2/12 시험일)</span>
+        <span class="pill dday-2" id="pillEnd">D-94 (3/2 예비)</span>
       </div>
 
       <div class="card hero" id="heroCard">
@@ -1282,6 +1673,107 @@ html{overflow-x:hidden;}
 <div class="toast" id="toast"></div>
 </section>
 
+<!-- ══════════════ ③ 일상 화면 ══════════════ -->
+<section id="view-life" role="tabpanel" aria-label="일상">
+<main class="wrap">
+
+  <!-- 헤더 -->
+  <header class="lhero">
+    <div class="lhero-top">
+      <span class="eyebrow">DAILY LIFE</span>
+      <span class="ldate" id="lfDate">2026.11.29 (일)</span>
+    </div>
+    <div class="lhero-title">
+      <div>
+        <h1>일상</h1>
+        <p class="lsub">교대 근무 · 루틴 · D-day</p>
+      </div>
+      <span class="lpill k-night" id="lfPill">야간 3일차</span>
+    </div>
+  </header>
+
+  <!-- ① 오늘 근무 -->
+  <div class="lcard lshift s-night" id="lfShiftCard">
+    <div class="lshift-main">
+      <span class="lshift-name" id="lfShiftName">야간 3일차</span>
+      <span class="lshift-hours" id="lfShiftHours">19:00 ~ 09:00</span>
+    </div>
+    <div class="lnext" id="lfNext"></div>
+    <div class="lnext-off" id="lfNextOff"></div>
+    <div class="lcycle-head"><span>12일 사이클</span><span id="lfCycleMeta">11일째</span></div>
+    <div class="lcycle" id="lfCycle"></div>
+  </div>
+
+  <!-- ② 교대근무 달력 -->
+  <div class="lcard">
+    <div class="lch"><b>교대근무 달력</b><span class="lk">날짜를 탭하면 상세</span></div>
+    <div class="lcal-nav">
+      <button class="lnav" type="button" id="lfPrev" aria-label="이전 달">◀</button>
+      <span class="lmon" id="lfMon">2026년 11월</span>
+      <button class="lnav" type="button" id="lfNext" aria-label="다음 달">▶</button>
+      <button class="ltoday-btn" type="button" id="lfTodayBtn">오늘</button>
+    </div>
+    <div class="lweek"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="lgrid" id="lfGrid"></div>
+    <div class="llegend">
+      <span><i class="t-off"></i>휴무</span>
+      <span><i class="t-day"></i>주간 07–21</span>
+      <span><i class="t-night"></i>야간 19–09</span>
+    </div>
+  </div>
+
+  <!-- ③ 선택한 날 상세 -->
+  <div class="lcard" id="lfDet">
+    <div class="ldet-date">
+      <b id="lfDetDate">11월 29일 (일)</b>
+      <span class="lmini t-night" id="lfDetShift">야간 3일차</span>
+      <span class="lmini t-day" id="lfDetToday" style="display:none">오늘</span>
+    </div>
+    <div class="ldet-hours" id="lfDetHours">19:00 ~ 09:00</div>
+    <div class="ldet-ev" id="lfDetEvents"></div>
+    <button class="lmore" type="button" id="lfDetAddBtn">＋ 이 날 일정 추가</button>
+    <div class="lform" id="lfDetForm">
+      <input type="date" id="lfDetDateInput" aria-label="날짜">
+      <input type="text" id="lfDetTitleInput" placeholder="일정 이름" aria-label="일정 이름">
+      <button type="button" id="lfDetSave">추가</button>
+    </div>
+  </div>
+
+  <!-- ④ 오늘의 루틴 -->
+  <div class="lcard">
+    <div class="lch">
+      <b>오늘의 루틴</b>
+      <span class="lcnt" id="lfRtCount">0 / 4 완료</span>
+    </div>
+    <div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lfBarWrap"><i id="lfBar"></i></div>
+    <div class="litems" id="lfItems"></div>
+    <div class="ladd">
+      <input type="text" id="lfAddInput" placeholder="루틴 추가 (예: 📖 독서 30분)" aria-label="루틴 추가">
+      <button type="button" id="lfAddBtn">추가</button>
+    </div>
+    <div class="lweek7" id="lfWeek7"></div>
+  </div>
+
+  <!-- ⑤ D-day · 일정 -->
+  <div class="lcard">
+    <div class="lch">
+      <b>D-day · 일정</b>
+      <button type="button" id="lfDDAdd">＋ 일정 추가</button>
+    </div>
+    <div class="lexam" id="lfExam"></div>
+    <div class="ldd" id="lfDDays"></div>
+    <div class="lform" id="lfDDForm">
+      <input type="date" id="lfDDDate" aria-label="날짜">
+      <input type="text" id="lfDDTitle" placeholder="일정 이름" aria-label="일정 이름">
+      <button type="button" id="lfDDSave">추가</button>
+    </div>
+  </div>
+
+  <div class="lfoot">2조 2교대 12일 주기 · 기준일 2026-11-19 휴무 1일차</div>
+  <div class="ltoast" id="lfToast"></div>
+</main>
+</section>
+
 <script>
 const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01-18","applyB":"2027-01-21","result":"2027-03-10","practical":"2027-04-18","planEnd":"2027-02-11"},"cycles":[{"id":1,"start":"2026-11-19","end":"2026-11-30","rows":[{"d":"2026-11-19","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 01","title":"옴의 법칙·키르히호프·저항 직병렬·휘스톤","s":4,"e":6},{"t":"page","book":"회로이론","part":"PART 02","title":"정현파 교류 표현·실효값·평균값","s":7,"e":11},{"t":"page","book":"회로이론","part":"PART 03","title":"R-L-C 직병렬·교류 전력·인덕턴스","s":12,"e":18}]},{"d":"2026-11-20","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 04","title":"전원변환·중첩·테브난·밀만","s":19,"e":27},{"t":"page","book":"회로이론","part":"PART 05","title":"평형 3상·Y-Δ·V결선","s":28,"e":34},{"t":"page","book":"회로이론","part":"PART 06","title":"부하 Y-Δ 변환·2전력계법","s":35,"e":40}]},{"d":"2026-11-21","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 07","title":"대칭좌표법·불평형률","s":41,"e":43},{"t":"page","book":"회로이론","part":"PART 08","title":"비정현파의 푸리에 급수","s":44,"e":50}]},{"d":"2026-11-22","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 09","title":"2단자망","s":51,"e":54},{"t":"page","book":"회로이론","part":"PART 10","title":"4단자정수 I·II","s":55,"e":58}]},{"d":"2026-11-23","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 11","title":"4단자정수 III·분포정수회로","s":59,"e":62},{"t":"page","book":"회로이론","part":"PART 12","title":"기본함수의 라플라스 변환","s":63,"e":64}]},{"d":"2026-11-24","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"회로이론","part":"PART 13","title":"시간·복소추이·초기값·최종값 정리","s":65,"e":70}]},{"d":"2026-11-25","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"회로이론","part":"PART 14","title":"과도현상·전기회로의 전달함수","s":71,"e":77},{"t":"page","book":"제어공학","part":"PART 01","title":"제어계 구성·자동제어계 분류","s":78,"e":80},{"t":"page","book":"제어공학","part":"PART 02","title":"블록선도·신호흐름선도","s":81,"e":88},{"t":"page","book":"제어공학","part":"PART 03","title":"루스 안정도 판별법","s":89,"e":93}]},{"d":"2026-11-26","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"제어공학","part":"PART 04","title":"2차 지연 제어계","s":94,"e":95},{"t":"page","book":"제어공학","part":"PART 05","title":"과도응답·정상 편차","s":96,"e":98},{"t":"page","book":"제어공학","part":"PART 06","title":"주파수 전달함수·나이퀴스트·보드선도","s":99,"e":102},{"t":"page","book":"제어공학","part":"PART 07","title":"근궤적 I~III","s":103,"e":105},{"t":"page","book":"제어공학","part":"PART 08","title":"상태공간법 I~III","s":106,"e":109},{"t":"page","book":"제어공학","part":"PART 09","title":"시퀀스제어·논리 연산","s":110,"e":117}]},{"d":"2026-11-27","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"회로 PART 01~05 공식 눈으로 (옴·전력·3상)"}]},{"d":"2026-11-28","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"회로 PART 06~09 공식 눈으로 (2전력계법·2단자망)"}]},{"d":"2026-11-29","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"제어 PART 01~05 블록선도·루스 안정도 눈으로"}]},{"d":"2026-11-30","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 틀린 예제 표시한 것만 다시 보기"}]}]},{"id":2,"start":"2026-12-01","end":"2026-12-12","rows":[{"d":"2026-12-01","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 01","title":"벡터·쿨롱의 힘·전계·전기력선·전위","s":118,"e":128},{"t":"page","book":"전기자기학","part":"PART 02","title":"도체의 성질·가우스 정리·전속","s":129,"e":132},{"t":"page","book":"전기자기학","part":"PART 03","title":"가우스 법칙·전기쌍극자","s":133,"e":139}]},{"d":"2026-12-02","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 04","title":"정전용량·콘덴서 연결·도체계 에너지","s":140,"e":148},{"t":"page","book":"전기자기학","part":"PART 05","title":"유전체 경계조건·맥스웰 응력·복합유전체·영상법","s":149,"e":161}]},{"d":"2026-12-03","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 06","title":"전도전류·변위전류·저항","s":162,"e":166},{"t":"page","book":"전기자기학","part":"PART 07","title":"자하에 의한 자계·앙페르의 법칙","s":167,"e":174}]},{"d":"2026-12-04","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 08","title":"전자력·로렌츠의 힘","s":175,"e":179},{"t":"page","book":"전기자기학","part":"PART 09","title":"자성체·히스테리시스 곡선","s":180,"e":184}]},{"d":"2026-12-05","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기자기학","part":"PART 10","title":"자기회로","s":185,"e":187},{"t":"page","book":"전기자기학","part":"PART 11","title":"패러데이 법칙·표피효과","s":188,"e":192}]},{"d":"2026-12-06","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 벡터·전계·정전용량"}]},{"d":"2026-12-07","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기자기학","part":"PART 12","title":"자기인덕턴스·상호인덕턴스","s":193,"e":199},{"t":"page","book":"전기자기학","part":"PART 13","title":"전자계·맥스웰 전자 방정식","s":200,"e":204},{"t":"page","book":"전기자기학","part":"PART 14","title":"전계·자계 특수현상","s":205,"e":206},{"t":"page","book":"전기자기학","part":"부록","title":"공식모음","s":207,"e":207},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 자계·인덕턴스"}]},{"d":"2026-12-08","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"기출 맛보기 — 전기자기학 20문항 + 해설"},{"t":"extra","kind":"정리","text":"1사이클 회로·제어 공식 카드 복습"}]},{"d":"2026-12-09","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 01~05 공식 눈으로 (전계·정전용량)"}]},{"d":"2026-12-10","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 06~09 공식 눈으로 (전류·자계·자성체)"}]},{"d":"2026-12-11","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"자기학 PART 10~14 공식 눈으로 (자기회로·인덕턴스)"}]},{"d":"2026-12-12","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 틀린 예제 표시한 것만 다시 보기"}]}]},{"id":3,"start":"2026-12-13","end":"2026-12-24","rows":[{"d":"2026-12-13","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 01","title":"직류기 구조·원리·전기자 권선법·반작용","s":210,"e":217},{"t":"page","book":"전기기기","part":"PART 02","title":"직류기 종류","s":218,"e":222},{"t":"page","book":"전기기기","part":"PART 03","title":"직류 전동기 토크·속도제어·효율","s":223,"e":227}]},{"d":"2026-12-14","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 04","title":"동기기 구조·권선법·발전기 출력","s":228,"e":231},{"t":"page","book":"전기기기","part":"PART 05","title":"동기 임피던스·단락·전압변동률","s":232,"e":235},{"t":"page","book":"전기기기","part":"PART 06","title":"동기기 병렬운전·V곡선","s":236,"e":240},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 직류기·동기기"}]},{"d":"2026-12-15","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 07","title":"변압기 구조·등가회로·무부하/단락시험","s":241,"e":247},{"t":"extra","kind":"복습","text":"2사이클 전기자기학 약점 PART 재확인 (표시해 둔 곳)"}]},{"d":"2026-12-16","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 08","title":"변압기 전압변동률·%임피던스","s":248,"e":252},{"t":"page","book":"전기기기","part":"PART 09","title":"변압기 3상 결선·병렬운전","s":253,"e":258}]},{"d":"2026-12-17","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 10","title":"변압기 손실·효율·단권변압기·보호계전기","s":259,"e":265}]},{"d":"2026-12-18","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전기기기","part":"PART 11","title":"유도기 구조·등가회로·전력변환","s":266,"e":273}]},{"d":"2026-12-19","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 12","title":"유도기 토크 특성·기동방법","s":274,"e":276},{"t":"page","book":"전기기기","part":"PART 13","title":"유도기 속도제어·단상 유도전동기","s":277,"e":279},{"t":"extra","kind":"예제","text":"책 예제 다시 풀기 — 변압기·유도기"}]},{"d":"2026-12-20","sh":"휴무","h":"4~5시간","ln":[{"t":"page","book":"전기기기","part":"PART 14","title":"정류기·다이오드·SCR","s":280,"e":287},{"t":"page","book":"전기기기","part":"PART 15","title":"정류자 전동기·서보·스텝·고주파","s":288,"e":294},{"t":"extra","kind":"기출","text":"기출 맛보기 — 전기기기 20문항 + 해설"}]},{"d":"2026-12-21","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"직류기·동기기 공식 카드 만들기"}]},{"d":"2026-12-22","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"변압기 등가회로·%임피던스 눈으로"}]},{"d":"2026-12-23","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"유도기·정류기 공식 훑기"}]},{"d":"2026-12-24","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"이번 사이클 오답·예제 다시 보기"}]}]},{"id":4,"start":"2026-12-25","end":"2027-01-05","rows":[{"d":"2026-12-25","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전력공학","part":"PART 01","title":"전선로 구성·전선 길이·복도체·코로나","s":296,"e":301},{"t":"page","book":"전력공학","part":"PART 02","title":"선로정수·충전전류·충전용량","s":302,"e":307},{"t":"page","book":"전력공학","part":"PART 03","title":"단거리·중거리·장거리 송전선로","s":308,"e":313}]},{"d":"2026-12-26","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전력공학","part":"PART 04","title":"역률·조상설비·콘덴서·리액터","s":314,"e":321},{"t":"page","book":"전력공학","part":"PART 05","title":"고장·단락사고","s":322,"e":325},{"t":"page","book":"전력공학","part":"PART 06","title":"1선지락·접지방식 I~III","s":326,"e":331}]},{"d":"2026-12-27","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 07","title":"안정도·이상전압·피뢰기·가공지선","s":332,"e":340}]},{"d":"2026-12-28","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 08","title":"보호계전방식 I~IV","s":341,"e":345},{"t":"page","book":"전력공학","part":"PART 09","title":"차단기·단로기·배전방식","s":346,"e":350}]},{"d":"2026-12-29","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 10","title":"공급방식·선로의 전력손실","s":351,"e":356},{"t":"page","book":"전력공학","part":"PART 11","title":"부하특성","s":357,"e":360}]},{"d":"2026-12-30","sh":"주간","h":"1.5~2시간","ln":[{"t":"page","book":"전력공학","part":"PART 12","title":"수력·화력발전·타과목 치트키","s":361,"e":369}]},{"d":"2026-12-31","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 01","title":"총칙·가공전선 높이·고압 안전율","s":370,"e":375},{"t":"page","book":"전기설비기술기준","part":"PART 02","title":"병가공·이격거리·유도장해·조가용선","s":376,"e":385}]},{"d":"2027-01-01","sh":"휴무","h":"5시간","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 03","title":"보안공사·풍압하중·지지물·지중전선로","s":386,"e":398},{"t":"page","book":"전기설비기술기준","part":"PART 04","title":"저압 옥내공사 I~III·시설 방법","s":399,"e":406}]},{"d":"2027-01-02","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 05","title":"대지전압 제한·절연내력시험","s":407,"e":411},{"t":"night","text":"조문 읽기 — 대지전압·절연내력 숫자만, 외우지 말고 눈으로"}]},{"d":"2027-01-03","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 06","title":"과전류 차단기·보호장치·누전차단기","s":412,"e":416},{"t":"night","text":"조문 읽기 — 과전류 차단기·누전차단기 표 눈으로"}]},{"d":"2027-01-04","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 07","title":"조상설비·발전소 계측·태양광·울타리","s":417,"e":424},{"t":"night","text":"조문 읽기 — 태양광·조상설비 숫자만"}]},{"d":"2027-01-05","sh":"야간","h":"30~40분","ln":[{"t":"page","book":"전기설비기술기준","part":"PART 08","title":"센서등·전기울타리","s":425,"e":427},{"t":"page","book":"전기설비기술기준","part":"PART 09","title":"전력보안통신·도체 단면적·전기철도","s":428,"e":430},{"t":"night","text":"전기철도·통신 조문 마지막 훑기 — 교재 1회독 끝"}]}]},{"id":5,"start":"2027-01-06","end":"2027-01-17","rows":[{"d":"2027-01-06","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2026년 3회 전 과목 100문항 — 실전처럼 150분"},{"t":"extra","kind":"정리","text":"채점 후 과목별 점수 적기, 틀린 문제 표시"}]},{"d":"2027-01-07","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2026년 3회 오답 해설 읽기 (틀린 문제만)"},{"t":"extra","kind":"정리","text":"틀린 문제의 교재 PART 표시 → 약점 파트 목록 만들기"}]},{"d":"2027-01-08","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 회로이론·제어공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-09","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전기기기 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-10","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전력공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-11","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 전기자기학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제만 다시 계산"}]},{"d":"2027-01-12","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2026년 2회 KEC 20문항 + 2026년 1회 100문항 실전"},{"t":"extra","kind":"정리","text":"2026년 1회는 150분 재고 채점까지 (합쳐 3시간 반)"}]},{"d":"2027-01-13","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2026년 1회 오답 해설 읽기"},{"t":"extra","kind":"중요","text":"★ 원서접수 1/18(월)~1/21(목) — 큐넷 로그인·접수 준비, 시험일 2/12(금)"},{"t":"extra","kind":"정리","text":"접수 기간 1/18~21·시험일 2/12를 이 계획서 2쪽에 적기"}]},{"d":"2027-01-14","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 1회독 눈으로 — 2026년 3회 계산 실수"}]},{"d":"2027-01-15","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"부록 공식모음 p.207 훑기 (자기학·회로)"}]},{"d":"2027-01-16","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 숫자·조문 카드 훑기 (높이·이격거리)"}]},{"d":"2027-01-17","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"약점 파트 3개 정하고 6사이클 계획 확인"}]}]},{"id":6,"start":"2027-01-18","end":"2027-01-29","rows":[{"d":"2027-01-18","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2025년 3회 전 과목 100문항 — 실전 150분 + 채점"},{"t":"extra","kind":"중요","text":"★ 원서접수 시작 — 큐넷에서 2/12(금) 시험일로 접수 (1/21 마감)"},{"t":"extra","kind":"정리","text":"1회독 점수와 비교, 오늘부터 2회독"}]},{"d":"2027-01-19","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2025년 3회 오답 해설 읽기"},{"t":"extra","kind":"기출","text":"2025년 2회 회로이론·제어공학 20문항"}]},{"d":"2027-01-20","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전기기기 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"}]},{"d":"2027-01-21","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전력공학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"},{"t":"extra","kind":"중요","text":"★ 원서접수 마감일 — 접수 완료 화면 확인 (18시까지)"}]},{"d":"2027-01-22","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 전기자기학 20문항"},{"t":"extra","kind":"정리","text":"해설 읽고 틀린 문제 표시"}]},{"d":"2027-01-23","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"기출","text":"2025년 2회 KEC 20문항"},{"t":"extra","kind":"기출","text":"2026년 3회 틀린 문제만 다시 풀기 (2회독)"}]},{"d":"2027-01-24","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"모의고사","text":"CBT 실전 모의고사 ① — 100문항 150분"},{"t":"extra","kind":"정리","text":"채점 → 과목별 점수와 과락 여부 확인"}]},{"d":"2027-01-25","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"모의고사 ① 오답 정리"},{"t":"extra","kind":"기출","text":"3회독 — 2026년 3회·2025년 3회 틀린 문제만"}]},{"d":"2027-01-26","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 눈으로 — 계산 실수 유형만"}]},{"d":"2027-01-27","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"부록 공식모음 p.207 통째로 눈으로"}]},{"d":"2027-01-28","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 조문·숫자 카드 마지막 훑기"}]},{"d":"2027-01-29","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"6사이클 마무리 — 오답노트 최종 정리 · 여유 기간(1/30~2/11) 계획 확인, 밀린 PART 체크"}]}]},{"id":7,"start":"2027-01-30","end":"2027-02-11","rows":[{"d":"2027-01-30","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"기출","text":"2024년 3회 전 과목 100문항 — 실전 150분 + 채점"},{"t":"extra","kind":"정리","text":"6사이클 점수와 비교, 과락 과목 표시"}]},{"d":"2027-01-31","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"2024년 3회 오답 해설 읽기"},{"t":"extra","kind":"정리","text":"약점 PART 3개 목록 다시 정리"}]},{"d":"2027-02-01","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 1 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-02","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 2 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-03","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"약점 PART 3 — 교재 다시 읽고 예제 풀기"}]},{"d":"2027-02-04","sh":"주간","h":"1.5~2시간","ln":[{"t":"extra","kind":"복습","text":"오답노트 2회독 — 계산 실수 태그만"}]},{"d":"2027-02-05","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"모의고사","text":"CBT 실전 모의고사 ② — 100문항 150분"},{"t":"extra","kind":"정리","text":"채점 → 40점 미만 과목 확인"}]},{"d":"2027-02-06","sh":"휴무","h":"4~5시간","ln":[{"t":"extra","kind":"오답","text":"모의고사 ② 오답 정리"},{"t":"extra","kind":"복습","text":"부록 공식모음 p.207 훑기"}]},{"d":"2027-02-07","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"공식 카드 눈으로 — 자기학·회로"}]},{"d":"2027-02-08","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"KEC 조문·숫자 카드 훑기"}]},{"d":"2027-02-09","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"오답노트 눈으로 — 틀린 문제만"}]},{"d":"2027-02-10","sh":"야간","h":"30~40분","ln":[{"t":"night","text":"시험 전 최종 카드 — 계산기 초기화 순서까지"}]},{"d":"2027-02-11","sh":"휴무","h":"2시간","ln":[{"t":"extra","kind":"중요","text":"시험 전날 — 오답노트 마지막 1회"},{"t":"extra","kind":"중요","text":"준비물·시험장·이동 시간 확인, 23시 전 취침"}]}]}]};
 </script>
@@ -1422,10 +1914,10 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
     $("#todayLabel").textContent = md(iso) + " (" + weekday(iso) + ")";
 
     const de = dday(PLAN.meta.exam), dend = dday(EXAM_END);
-    $("#pillExam").textContent = "D-" + Math.max(0,de) + " (2/12 계획)";
-    $("#pillEnd").textContent = "D-" + Math.max(0,dend) + " (3/2 시험)";
-    if (de < 0) $("#pillExam").textContent = "D+" + Math.abs(de) + " (2/12 계획)";
-    if (dend < 0) $("#pillEnd").textContent = "D+" + Math.abs(dend) + " (3/2 시험)";
+    $("#pillExam").textContent = "D-" + Math.max(0,de) + " (2/12 시험일)";
+    $("#pillEnd").textContent = "D-" + Math.max(0,dend) + " (3/2 예비)";
+    if (de < 0) $("#pillExam").textContent = "D+" + Math.abs(de) + " (2/12 시험일)";
+    if (dend < 0) $("#pillEnd").textContent = "D+" + Math.abs(dend) + " (3/2 예비)";
 
     if (!row){
       $("#heroTitle").textContent = "계획 기간이 끝났어요";
@@ -1978,25 +2470,420 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
 <script>
 (function(){
   "use strict";
+
+  var WD = ["일","월","화","수","목","금","토"];
+  var BASE = "2026-11-19";          /* 기준일 = 휴무 1일차 */
+  var EXAM_MAIN = "2027-02-12";     /* 전기기사 필기 기준일 (85일 계획 마감) */
+  var SHIFTS = [
+    {k:"off",  s:"휴1", n:"휴무 1일차", h:""},
+    {k:"off",  s:"휴2", n:"휴무 2일차", h:""},
+    {k:"day",  s:"주1", n:"주간 1일차", h:"07:00 ~ 21:00"},
+    {k:"day",  s:"주2", n:"주간 2일차", h:"07:00 ~ 21:00"},
+    {k:"day",  s:"주3", n:"주간 3일차", h:"07:00 ~ 21:00"},
+    {k:"day",  s:"주4", n:"주간 4일차", h:"07:00 ~ 21:00"},
+    {k:"off",  s:"휴1", n:"휴무 1일차", h:""},
+    {k:"off",  s:"휴2", n:"휴무 2일차", h:""},
+    {k:"night",s:"야1", n:"야간 1일차", h:"19:00 ~ 09:00"},
+    {k:"night",s:"야2", n:"야간 2일차", h:"19:00 ~ 09:00"},
+    {k:"night",s:"야3", n:"야간 3일차", h:"19:00 ~ 09:00"},
+    {k:"night",s:"야4", n:"야간 4일차", h:"19:00 ~ 09:00"}
+  ];
+  var KR = "dk_life_routines_v1", KC = "dk_life_checks_v1", KE = "dk_life_events_v1";
+  var DEF_R = [
+    {id:"r1", label:"💪 운동 1시간"},
+    {id:"r2", label:"⚡ 전기기사 공부 1시간"},
+    {id:"r3", label:"💧 물 충분히 마시기"},
+    {id:"r4", label:"💊 영양제 챙겨 먹기"}
+  ];
+  var DEF_E = [
+    {id:"d1", date:"2026-12-05", title:"혁태 연차 · 장인어른 칠순"},
+    {id:"d2", date:"2026-12-14", title:"건우 병원"},
+    {id:"d3", date:"2027-01-18", title:"전기기사 필기 원서접수 · 10:00 큐넷"},
+    {id:"d4", date:"2027-02-12", title:"전기기사 필기 기준일 · 85일 계획 마감"},
+    {id:"d5", date:"2027-03-02", title:"(예비) 실제 응시 목표일 1순위 · 필기 시험"}
+  ];
+
+  /* ---------- 날짜·교대 계산 (로컬 YYYY-MM-DD 정수 일수 차이) ---------- */
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function dstr(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function dayNum(s){ var p = s.split("-"); return Math.floor(Date.UTC(+p[0], +p[1]-1, +p[2]) / 86400000); }
+  function fromStr(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function addDays(s, n){ var d = fromStr(s); d.setDate(d.getDate() + n); return dstr(d); }
+  function idxOf(s){ var n = dayNum(s) - dayNum(BASE); return ((n % 12) + 12) % 12; }
+  function shiftOf(s){ return SHIFTS[idxOf(s)]; }
+  function md(s){ var d = fromStr(s); return (d.getMonth()+1) + "/" + d.getDate() + "(" + WD[d.getDay()] + ")"; }
+  function esc(v){
+    return String(v).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function uid(){ return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- 저장 (localStorage, 실패 시 메모리) ---------- */
+  var MEM = {};
+  function load(k, def){
+    try{ var v = localStorage.getItem(k); return (v === null) ? def : JSON.parse(v); }
+    catch(e){ return (k in MEM) ? MEM[k] : def; }
+  }
+  function save(k, v){
+    MEM[k] = v;
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  }
+
+  var nowDate = new Date();
+  var TODAY = dstr(nowDate);
+  var viewY = nowDate.getFullYear(), viewM = nowDate.getMonth();
+  var selDate = TODAY;
+
+  var routines = load(KR, null);
+  if (!Array.isArray(routines)){
+    routines = DEF_R.map(function(r){ return {id:r.id, label:r.label}; });
+    save(KR, routines);
+  }
+  var events = load(KE, null);
+  if (!Array.isArray(events)){
+    events = DEF_E.map(function(e){ return {id:e.id, date:e.date, title:e.title}; });
+    save(KE, events);
+  } else {
+    /* 기본 D-day 문구가 바뀐 경우 한 번 맞춰 준다 (사용자가 추가한 일정은 그대로) */
+    DEF_E.forEach(function(def){
+      events.forEach(function(e){
+        if (e.id === def.id && e.date === def.date && e.title !== def.title) e.title = def.title;
+      });
+    });
+    save(KE, events);
+  }
+  var checks = load(KC, null);
+  if (!checks || typeof checks !== "object"){ checks = {}; save(KC, checks); }
+
+  /* ---------- 토스트 ---------- */
+  var toastT = 0;
+  function toast(msg){
+    var t = $("lfToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove("on"); }, 1700);
+  }
+
+  /* ---------- 오늘 근무 ---------- */
+  function renderHero(){
+    var td = fromStr(TODAY), s = shiftOf(TODAY), i = idxOf(TODAY);
+    $("lfDate").textContent = td.getFullYear() + "." + pad(td.getMonth()+1) + "." + pad(td.getDate()) + " (" + WD[td.getDay()] + ")";
+    var p = $("lfPill");
+    p.textContent = s.n;
+    p.className = "lpill k-" + s.k;
+    $("lfShiftCard").className = "lcard lshift s-" + s.k;
+    $("lfShiftName").textContent = s.n;
+    $("lfShiftHours").textContent = s.h ? s.h : "쉬는 날";
+
+    var tm = shiftOf(addDays(TODAY, 1));
+    $("lfNext").innerHTML = "내일 <b>" + tm.n + "</b>" + (tm.h ? " · " + tm.h : " · 쉬는 날");
+
+    var off = "";
+    if (s.k !== "off"){
+      for (var n = 1; n <= 12; n++){
+        var ds = addDays(TODAY, n);
+        if (shiftOf(ds).k === "off"){
+          var a = ds, b = (shiftOf(addDays(ds, 1)).k === "off") ? addDays(ds, 1) : null;
+          off = "다음 휴무 <b>" + md(a) + (b ? " ~ " + md(b) : "") + "</b> · D-" + n;
+          break;
+        }
+      }
+    }
+    $("lfNextOff").innerHTML = off;
+    $("lfNextOff").style.display = off ? "" : "none";
+
+    var h = "";
+    for (var j = 0; j < 12; j++){
+      h += `<i class="t-${SHIFTS[j].k}${j === i ? " on" : ""}"></i>`;
+    }
+    $("lfCycle").innerHTML = h;
+    $("lfCycleMeta").textContent = (i + 1) + "일째 · " + s.s;
+  }
+
+  /* ---------- 달력 ---------- */
+  function hasEv(ds){
+    for (var i = 0; i < events.length; i++) if (events[i].date === ds) return true;
+    return false;
+  }
+  function renderCal(){
+    $("lfMon").textContent = viewY + "년 " + (viewM + 1) + "월";
+    var lead = new Date(viewY, viewM, 1).getDay();
+    var last = new Date(viewY, viewM + 1, 0).getDate();
+    var h = "";
+    for (var b = 0; b < lead; b++) h += `<div class="lday blank"></div>`;
+    for (var d = 1; d <= last; d++){
+      var ds = viewY + "-" + pad(viewM + 1) + "-" + pad(d);
+      var s = shiftOf(ds);
+      var cls = "lday t-" + s.k;
+      if (ds === TODAY) cls += " today";
+      if (ds === selDate) cls += " sel";
+      if (hasEv(ds)) cls += " has";
+      h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${viewM + 1}월 ${d}일 ${s.n}">`
+         + `<span class="ldn">${d}</span><span class="lb">${s.s}</span><span class="ldot"></span></button>`;
+    }
+    $("lfGrid").innerHTML = h;
+  }
+
+  /* ---------- 선택한 날 상세 ---------- */
+  function renderDetail(){
+    var box = $("lfDet");
+    if (!selDate){ box.style.display = "none"; return; }
+    box.style.display = "";
+    var d = fromStr(selDate), s = shiftOf(selDate);
+    $("lfDetDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+    var chip = $("lfDetShift");
+    chip.textContent = s.n;
+    chip.className = "lmini t-" + s.k;
+    $("lfDetToday").style.display = (selDate === TODAY) ? "" : "none";
+    $("lfDetHours").textContent = s.h ? s.h + " 근무" : "쉬는 날 · 근무 없음";
+
+    var list = events.filter(function(e){ return e.date === selDate; });
+    if (list.length){
+      var h = "";
+      for (var i = 0; i < list.length; i++){
+        h += `<div class="lev"><span class="lt">${esc(list[i].title)}</span>`
+           + `<button type="button" class="lx" data-del="${list[i].id}" aria-label="삭제">✕</button></div>`;
+      }
+      $("lfDetEvents").innerHTML = h;
+    } else {
+      $("lfDetEvents").innerHTML = `<div class="lnone">이 날은 등록된 일정이 없어요.</div>`;
+    }
+    $("lfDetDateInput").value = selDate;
+  }
+
+  /* ---------- 루틴 ---------- */
+  function doneCount(ds){
+    var m = checks[ds] || {}, n = 0;
+    for (var i = 0; i < routines.length; i++) if (m[routines[i].id]) n++;
+    return n;
+  }
+  function isDone(ds, id){ return !!(checks[ds] && checks[ds][id]); }
+  function renderRoutine(){
+    var total = routines.length, done = doneCount(TODAY);
+    $("lfRtCount").innerHTML = done + ` <span>/ ${total} 완료</span>`;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    $("lfBar").style.width = pct + "%";
+    $("lfBarWrap").setAttribute("aria-valuenow", String(pct));
+
+    var h = "";
+    for (var i = 0; i < total; i++){
+      var r = routines[i], on = isDone(TODAY, r.id);
+      h += `<div class="li${on ? " on" : ""}" data-id="${r.id}">`
+         + `<button type="button" class="lchk" role="checkbox" aria-checked="${on ? "true" : "false"}" aria-label="${esc(r.label)}">`
+         + `<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>`
+         + `<span class="llab">${esc(r.label)}</span>`
+         + `<button type="button" class="ldel" data-del="${r.id}" aria-label="삭제">✕</button>`
+         + `</div>`;
+    }
+    $("lfItems").innerHTML = h;
+
+    var w = "";
+    for (var k = 6; k >= 0; k--){
+      var ds = addDays(TODAY, -k), dd = fromStr(ds);
+      var cnt = doneCount(ds), ratio = total ? cnt / total : 0;
+      var deg = Math.round(ratio * 360);
+      var col = ratio >= 1 ? "#0B8A62" : (ratio > 0 ? "#4F63C9" : "#E9ECF1");
+      w += `<div class="lw7${k === 0 ? " t" : ""}">`
+         + `<div class="d" style="background:conic-gradient(${col} ${deg}deg,#EDEFF3 ${deg}deg)"><b>${dd.getDate()}</b></div>`
+         + `<span>${WD[dd.getDay()]}</span></div>`;
+    }
+    $("lfWeek7").innerHTML = w;
+  }
+
+  /* ---------- 시험 D-day 배너 (2/12 기준) ---------- */
+  function ddLabel(n){ return n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : "D+" + (-n)); }
+  function renderExam(){
+    var n = dayNum(EXAM_MAIN) - dayNum(TODAY);
+    var d = fromStr(EXAM_MAIN), s = shiftOf(EXAM_MAIN);
+    $("lfExam").innerHTML =
+        `<div class="lexam-top"><span class="lexam-k">전기기사 필기 · 시험일 기준</span>`
+      + `<b class="lexam-dd">${ddLabel(n)}</b></div>`
+      + `<div class="lexam-meta">${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} (${WD[d.getDay()]}) · ${s.n} · 85일 계획 마감</div>`
+      + `<div class="lexam-sub">남은 일수는 이 날짜(2/12) 기준입니다 · 실제 응시 목표일(예비) 2027.03.02 (화) 1순위</div>`;
+  }
+
+  /* ---------- D-day 목록 ---------- */
+  function renderDDay(){
+    var list = events.slice().sort(function(a, b){
+      var da = dayNum(a.date) - dayNum(TODAY), db = dayNum(b.date) - dayNum(TODAY);
+      var pa = da < 0, pb = db < 0;
+      if (pa !== pb) return pa ? 1 : -1;
+      return pa ? (db - da) : (da - db);
+    });
+    var h = "";
+    for (var i = 0; i < list.length; i++){
+      var e = list[i], n = dayNum(e.date) - dayNum(TODAY), d = fromStr(e.date), s = shiftOf(e.date);
+      var isMain = (e.date === EXAM_MAIN);
+      var cls = n === 0 ? "dd-today" : (n > 0 ? (n <= 7 ? "dd-soon" : "dd-far") : "dd-past");
+      var tag = e.title.indexOf("(예비)") === 0 ? `<span class="ltag">예비</span>` : (isMain ? `<span class="ltag main">기준</span>` : "");
+      h += `<div class="ldrow${n < 0 ? " past" : ""}${isMain ? " main" : ""}">`
+         + `<div class="ldday ${cls}">${ddLabel(n)}</div>`
+         + `<div class="ldbody"><div class="ldtitle">${esc(e.title)}${tag}</div>`
+         + `<div class="ldmeta">${md(e.date)} · ${s.n}</div></div>`
+         + `<button type="button" class="ldel" data-del="${e.id}" aria-label="삭제">✕</button>`
+         + `</div>`;
+    }
+    if (!list.length) h = `<div class="lnone">등록된 일정이 없어요.</div>`;
+    $("lfDDays").innerHTML = h;
+  }
+
+  function renderAll(){ renderHero(); renderCal(); renderDetail(); renderRoutine(); renderExam(); renderDDay(); }
+
+  /* ---------- 동작 ---------- */
+  function moveMonth(delta){
+    viewM += delta;
+    if (viewM < 0){ viewM = 11; viewY--; }
+    if (viewM > 11){ viewM = 0; viewY++; }
+    var sd = selDate ? fromStr(selDate) : null;
+    if (!sd || sd.getFullYear() !== viewY || sd.getMonth() !== viewM) selDate = null;
+    renderCal(); renderDetail();
+  }
+  function addEvent(date, title){
+    title = String(title || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")){ toast("날짜를 골라 주세요"); return; }
+    if (!title){ toast("일정 이름을 적어 주세요"); return; }
+    events.push({ id: uid(), date: date, title: title });
+    save(KE, events);
+    selDate = date;
+    var d = fromStr(date);
+    viewY = d.getFullYear(); viewM = d.getMonth();
+    $("lfDetTitleInput").value = "";
+    $("lfDDTitle").value = "";
+    $("lfDetForm").classList.remove("on");
+    $("lfDDForm").classList.remove("on");
+    renderAll();
+    toast("일정을 추가했어요");
+  }
+  function addRoutine(){
+    var v = String($("lfAddInput").value || "").trim();
+    if (!v){ toast("루틴 이름을 적어 주세요"); return; }
+    routines.push({ id: uid(), label: v });
+    save(KR, routines);
+    $("lfAddInput").value = "";
+    renderRoutine();
+    toast("루틴을 추가했어요");
+  }
+  function toggleRoutine(id){
+    if (!checks[TODAY]) checks[TODAY] = {};
+    if (checks[TODAY][id]) delete checks[TODAY][id];
+    else checks[TODAY][id] = 1;
+    save(KC, checks);
+    renderRoutine();
+  }
+  function onEvClick(ev){
+    var del = ev.target.closest ? ev.target.closest("[data-del]") : null;
+    if (!del) return;
+    var id = del.getAttribute("data-del");
+    events = events.filter(function(e){ return e.id !== id; });
+    save(KE, events);
+    renderAll();
+    toast("일정을 삭제했어요");
+  }
+
+  $("lfPrev").addEventListener("click", function(){ moveMonth(-1); });
+  $("lfNext").addEventListener("click", function(){ moveMonth(1); });
+  $("lfTodayBtn").addEventListener("click", function(){
+    var n = new Date();
+    viewY = n.getFullYear(); viewM = n.getMonth();
+    selDate = TODAY;
+    renderCal(); renderDetail();
+  });
+  $("lfGrid").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".lday") : null;
+    if (!b || !b.getAttribute("data-d")) return;
+    selDate = b.getAttribute("data-d");
+    renderCal(); renderDetail();
+  });
+  $("lfDetAddBtn").addEventListener("click", function(){
+    var f = $("lfDetForm");
+    f.classList.toggle("on");
+    if (f.classList.contains("on")){
+      $("lfDetDateInput").value = selDate || TODAY;
+      $("lfDetTitleInput").focus();
+    }
+  });
+  $("lfDetSave").addEventListener("click", function(){ addEvent($("lfDetDateInput").value, $("lfDetTitleInput").value); });
+  $("lfDetEvents").addEventListener("click", onEvClick);
+  $("lfDDays").addEventListener("click", onEvClick);
+  $("lfDDAdd").addEventListener("click", function(){
+    var f = $("lfDDForm");
+    f.classList.toggle("on");
+    if (f.classList.contains("on")){
+      if (!$("lfDDDate").value) $("lfDDDate").value = selDate || TODAY;
+      $("lfDDTitle").focus();
+    }
+  });
+  $("lfDDSave").addEventListener("click", function(){ addEvent($("lfDDDate").value, $("lfDDTitle").value); });
+  $("lfItems").addEventListener("click", function(ev){
+    var t = ev.target;
+    var del = t.closest ? t.closest(".ldel") : null;
+    if (del){
+      var id = del.getAttribute("data-del");
+      routines = routines.filter(function(r){ return r.id !== id; });
+      save(KR, routines);
+      renderRoutine();
+      toast("루틴을 삭제했어요");
+      return;
+    }
+    var row = t.closest ? t.closest(".li") : null;
+    if (row) toggleRoutine(row.getAttribute("data-id"));
+  });
+  $("lfAddBtn").addEventListener("click", addRoutine);
+  $("lfAddInput").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); addRoutine(); } });
+  $("lfDDTitle").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){ ev.preventDefault(); addEvent($("lfDDDate").value, $("lfDDTitle").value); }
+  });
+  $("lfDetTitleInput").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){ ev.preventDefault(); addEvent($("lfDetDateInput").value, $("lfDetTitleInput").value); }
+  });
+
+  var lifeBtn = document.querySelector('.msb[data-mode="life"]');
+  if (lifeBtn) lifeBtn.addEventListener("click", function(){ renderAll(); });
+
+  renderAll();
+
+  /* 날짜가 바뀌면 새로 그리기 */
+  setInterval(function(){
+    var t = dstr(new Date());
+    if (t !== TODAY){
+      TODAY = t;
+      selDate = t;
+      var n = new Date();
+      viewY = n.getFullYear(); viewM = n.getMonth();
+      renderAll();
+    }
+  }, 60000);
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
   var KEY = "dk_view_mode_v1";
   var body = document.body;
   var btns = Array.prototype.slice.call(document.querySelectorAll(".msb"));
   var tc = document.querySelector('meta[name="theme-color"]');
+  var THEME = { workout:"#F6F5F0", study:"#F6F5F0", life:"#F6F5F0" };
   function setMode(m, persist){
-    m = (m === "study") ? "study" : "workout";
-    body.classList.remove("mode-workout", "mode-study");
+    if (!THEME[m]) m = "workout";
+    body.classList.remove("mode-workout", "mode-study", "mode-life");
     body.classList.add("mode-" + m);
     btns.forEach(function(b){
       var on = b.getAttribute("data-mode") === m;
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    if (tc) tc.setAttribute("content", m === "study" ? "#FAF8EE" : "#000000");
+    if (tc) tc.setAttribute("content", THEME[m]);
     if (persist){ try { localStorage.setItem(KEY, m); } catch(e){} }
     if (persist) window.scrollTo({top:0, behavior:"auto"});
   }
   var saved = "workout";
   try { saved = localStorage.getItem(KEY) || "workout"; } catch(e){}
+  if (!THEME[saved]) saved = "workout";
   setMode(saved, false);
   btns.forEach(function(b){
     b.addEventListener("click", function(){
