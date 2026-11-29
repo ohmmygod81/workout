@@ -990,6 +990,90 @@ html{overflow-x:hidden;}
   #view-life .ldrow.past .ldtitle{color:#AEB4BE;}
   #view-life .ldrow.past .ldmeta{color:#C6CBD3;}
 
+  /* ── 📔 다이어리 ── */
+  #view-life .lday .ldia{
+    position:absolute;right:6px;top:5px;width:5px;height:5px;border-radius:2px;
+    background:#1FA97A;display:none;
+  }
+  #view-life .lday.dia .ldia{display:block;}
+  #view-life .lday.sel .ldia{background:#8CF0C8;}
+  #view-life .lday.sel .ldn{color:#fff;}
+  #view-life .llegend i.dia{background:#1FA97A;border-radius:2px;}
+
+  #view-life .ldiary{margin-top:13px;padding-top:12px;border-top:1px dashed #E9EBF0;}
+  #view-life .ldh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+  #view-life .ldh b{font-size:13px;font-weight:800;letter-spacing:-.02em;}
+  #view-life .ldstate{font-size:10.5px;font-weight:700;color:#A6ADB8;letter-spacing:-.01em;}
+  #view-life .dmoods{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  #view-life .dmood{
+    height:31px;padding:0 10px;border-radius:999px;border:1px solid #E4E7ED;background:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:#5E6675;letter-spacing:-.02em;
+    display:inline-flex;align-items:center;gap:3px;cursor:pointer;-webkit-appearance:none;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  #view-life .dmood:active{transform:translateY(.5px);}
+  #view-life .dinput{
+    width:100%;border:1px solid #E4E7ED;background:#FAFBFC;border-radius:11px;
+    padding:0 11px;height:38px;font-size:16px;color:var(--l-ink);outline:none;
+    font-family:inherit;-webkit-appearance:none;
+  }
+  #view-life .dinput:focus{border-color:#9AA9C9;background:#fff;}
+  #view-life .dta{
+    height:auto;min-height:104px;padding:10px 11px;line-height:1.6;resize:vertical;
+    margin-top:7px;display:block;
+  }
+  #view-life .dacts{display:flex;gap:6px;margin-top:9px;}
+  #view-life .dbtn{
+    height:38px;padding:0 14px;border-radius:11px;border:1px solid transparent;
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+  }
+  #view-life .dbtn.pri{flex:1;background:#1C2438;color:#fff;}
+  #view-life .dbtn.gho{flex:1;background:#F2F4F7;color:#4A5160;border-color:#E4E7ED;}
+  #view-life .dbtn.dan{flex:0 0 auto;background:#FDF0F2;color:#C2415A;border-color:#F6D6DC;}
+  #view-life .dview{background:#FBFCFE;border:1px solid #EEF0F4;border-radius:12px;padding:11px 12px;}
+  #view-life .dvmood{font-size:10.5px;font-weight:800;letter-spacing:-.01em;}
+  #view-life .dvtitle{font-size:13px;font-weight:800;color:#1E222A;letter-spacing:-.025em;margin-top:5px;}
+  #view-life .dvbody{margin-top:5px;font-size:12.5px;font-weight:600;color:#3A4250;line-height:1.65;white-space:pre-wrap;word-break:break-word;}
+  #view-life .dsearch{position:relative;display:flex;gap:6px;margin-bottom:8px;}
+  #view-life .dsearch .dinput{padding-right:34px;}
+  #view-life .dsearch input[type=search]{-webkit-appearance:none;appearance:none;}
+  #view-life .dsearch input[type=search]::-webkit-search-cancel-button,
+  #view-life .dsearch input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+  #view-life .dclear{
+    position:absolute;right:5px;top:4px;width:30px;height:30px;border:none;border-radius:50%;
+    background:#EEF0F4;color:#767E8B;font-size:11px;font-weight:800;cursor:pointer;
+  }
+  #view-life .dfilters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+  #view-life .dfilter{
+    flex:0 0 auto;height:28px;padding:0 10px;border-radius:999px;border:1px solid #E7E9EE;background:#fff;
+    font-family:inherit;font-size:11px;font-weight:800;color:#6B7280;white-space:nowrap;cursor:pointer;
+    letter-spacing:-.02em;
+  }
+  #view-life .dfilter.on{background:#1C2438;border-color:#1C2438;color:#fff;}
+  #view-life .dlist{display:flex;flex-direction:column;gap:7px;}
+  #view-life .ditem{
+    display:block;width:100%;text-align:left;background:#FBFCFE;border:1px solid #EEF0F4;border-radius:13px;
+    padding:11px 12px;font-family:inherit;cursor:pointer;-webkit-appearance:none;
+  }
+  #view-life .ditem:active{background:#F2F5F9;}
+  #view-life .ditop{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  #view-life .didate{font-size:10.5px;font-weight:800;color:#97A0AD;letter-spacing:-.01em;}
+  #view-life .dimood{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-.01em;white-space:nowrap;}
+  #view-life .dititle{display:block;margin-top:4px;font-size:13px;font-weight:800;color:#1E222A;letter-spacing:-.025em;}
+  #view-life .dibody{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    margin-top:3px;font-size:11.5px;font-weight:600;color:#5E6675;line-height:1.55;
+  }
+  #view-life .dempty{text-align:center;font-size:11.5px;font-weight:700;color:#A6ADB8;line-height:1.6;padding:12px 4px;}
+  #view-life .dbackup{display:flex;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed #E9EBF0;}
+  #view-life .dbackup button{
+    flex:1;height:34px;border-radius:10px;border:1px solid #E4E7ED;background:#fff;
+    font-family:inherit;font-size:11px;font-weight:800;color:#5E6675;letter-spacing:-.02em;cursor:pointer;
+  }
+  #view-life .dbackup button:active{background:#F4F6F9;}
+  #view-life #lfDet.flash{animation:dflash 1.2s ease;}
+  @keyframes dflash{0%{box-shadow:0 0 0 2px rgba(31,169,122,.55);}100%{box-shadow:0 1px 2px rgba(16,24,40,.045);}}
+
   #view-life .lfoot{text-align:center;font-size:10px;font-weight:700;color:#B0B6C0;padding:4px 0 6px;letter-spacing:-.01em;}
   #view-life .ltoast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
@@ -1688,7 +1772,7 @@ html{overflow-x:hidden;}
     <div class="lhero-title">
       <div>
         <h1>일상</h1>
-        <p class="lsub">교대 근무 · 루틴 · D-day</p>
+        <p class="lsub">교대 근무 · 루틴 · D-day · 일기</p>
       </div>
       <span class="lpill k-night" id="lfPill">야간 3일차</span>
     </div>
@@ -1721,6 +1805,7 @@ html{overflow-x:hidden;}
       <span><i class="t-off"></i>휴무</span>
       <span><i class="t-day"></i>주간 07–21</span>
       <span><i class="t-night"></i>야간 19–09</span>
+      <span><i class="dia"></i>일기</span>
     </div>
   </div>
 
@@ -1738,6 +1823,31 @@ html{overflow-x:hidden;}
       <input type="date" id="lfDetDateInput" aria-label="날짜">
       <input type="text" id="lfDetTitleInput" placeholder="일정 이름" aria-label="일정 이름">
       <button type="button" id="lfDetSave">추가</button>
+    </div>
+
+    <!-- 📔 그날의 일기 -->
+    <div class="ldiary" id="lfDiary">
+      <div class="ldh"><b>📔 그날의 일기</b><span class="ldstate" id="lfDiaryState">아직 없음</span></div>
+      <div id="lfDiaryView" style="display:none">
+        <div class="dview">
+          <div class="dvmood" id="lfDiaryVmood"></div>
+          <div class="dvtitle" id="lfDiaryVtitle"></div>
+          <div class="dvbody" id="lfDiaryVbody"></div>
+        </div>
+        <div class="dacts">
+          <button type="button" class="dbtn gho" id="lfDiaryEdit">✎ 수정</button>
+          <button type="button" class="dbtn dan" id="lfDiaryDel">삭제</button>
+        </div>
+      </div>
+      <div id="lfDiaryForm">
+        <div class="dmoods" id="lfMoods" role="group" aria-label="그날 기분"></div>
+        <input type="text" class="dinput" id="lfDiaryTitle" placeholder="제목 (선택)" aria-label="일기 제목" maxlength="80" autocomplete="off">
+        <textarea class="dinput dta" id="lfDiaryBody" rows="5" placeholder="오늘 하루는 어땠나요? 편하게 적어 보세요." aria-label="일기 내용"></textarea>
+        <div class="dacts">
+          <button type="button" class="dbtn pri" id="lfDiarySave">저장</button>
+          <button type="button" class="dbtn gho" id="lfDiaryCancel">취소</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1768,6 +1878,22 @@ html{overflow-x:hidden;}
       <input type="date" id="lfDDDate" aria-label="날짜">
       <input type="text" id="lfDDTitle" placeholder="일정 이름" aria-label="일정 이름">
       <button type="button" id="lfDDSave">추가</button>
+    </div>
+  </div>
+
+  <!-- ⑥ 📔 내 다이어리 기록 -->
+  <div class="lcard" id="lfDiaryFeed">
+    <div class="lch"><b>📔 내 다이어리 기록</b><span class="lk" id="lfDiaryCount">0편</span></div>
+    <div class="dsearch">
+      <input type="search" class="dinput" id="lfDiarySearch" placeholder="키워드 검색 (제목 · 내용)" aria-label="일기 검색" autocomplete="off">
+      <button type="button" class="dclear" id="lfDiaryClear" aria-label="검색어 지우기" style="display:none">✕</button>
+    </div>
+    <div class="dfilters" id="lfDiaryFilters"></div>
+    <div class="dlist" id="lfDiaryList"></div>
+    <div class="dbackup">
+      <button type="button" id="lfDiaryExport">↧ 백업 내보내기</button>
+      <button type="button" id="lfDiaryImport">↥ 백업 불러오기</button>
+      <input type="file" id="lfDiaryImportFile" accept="application/json,.json" hidden>
     </div>
   </div>
 
@@ -2624,14 +2750,16 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
       if (ds === TODAY) cls += " today";
       if (ds === selDate) cls += " sel";
       if (hasEv(ds)) cls += " has";
+      if (hasDiary(ds)) cls += " dia";
       h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${viewM + 1}월 ${d}일 ${s.n}">`
-         + `<span class="ldn">${d}</span><span class="lb">${s.s}</span><span class="ldot"></span></button>`;
+         + `<span class="ldn">${d}</span><span class="lb">${s.s}</span><span class="ldot"></span><span class="ldia"></span></button>`;
     }
     $("lfGrid").innerHTML = h;
   }
 
   /* ---------- 선택한 날 상세 ---------- */
   function renderDetail(){
+    renderDiary();
     var box = $("lfDet");
     box.style.display = "";
     if (!selDate){
@@ -2750,7 +2878,224 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
     $("lfDDays").innerHTML = h;
   }
 
-  function renderAll(){ renderHero(); renderCal(); renderDetail(); renderRoutine(); renderExam(); renderDDay(); }
+  /* ══════════════ 📔 다이어리 (그날의 일기 · 모아보기) ══════════════ */
+  var KD = "diary_entries_v1";        /* 새 키 — 기존 일정·루틴·오답노트 키는 그대로 둔다 */
+  var MOODS = [
+    {k:"great", e:"😊", n:"좋음", c:"#0B8A62", bg:"#E2F5EC"},
+    {k:"calm",  e:"😌", n:"평온", c:"#1B62DB", bg:"#E4EEFF"},
+    {k:"fire",  e:"🔥", n:"열정", c:"#D3462C", bg:"#FDE9E4"},
+    {k:"tired", e:"😴", n:"피곤", c:"#5B43D6", bg:"#EDEAFB"},
+    {k:"drink", e:"🍺", n:"한잔", c:"#9A6A0B", bg:"#FBF0DC"},
+    {k:"heavy", e:"😤", n:"답답", c:"#565E6B", bg:"#F0F1F4"}
+  ];
+  var diaries = load(KD, null);
+  if (!Array.isArray(diaries)) diaries = [];
+  diaries = diaries.filter(function(e){ return e && typeof e === "object" && /^\d{4}-\d{2}-\d{2}$/.test(e.date || ""); });
+  var dEditing = false, dMood = "", dQuery = "", dFilter = "all", dFillDate = null;
+
+  function moodDef(k){
+    for (var i = 0; i < MOODS.length; i++) if (MOODS[i].k === k) return MOODS[i];
+    return null;
+  }
+  function hasDiary(ds){
+    for (var i = 0; i < diaries.length; i++) if (diaries[i].date === ds) return true;
+    return false;
+  }
+  function diaryOf(ds){
+    for (var i = 0; i < diaries.length; i++) if (diaries[i].date === ds) return diaries[i];
+    return null;
+  }
+  function saveDiaries(){ save(KD, diaries); }
+  function stamp(){ return new Date().toISOString(); }
+
+  function buildMoods(){
+    var h = "";
+    for (var i = 0; i < MOODS.length; i++){
+      var m = MOODS[i];
+      h += `<button type="button" class="dmood" data-m="${m.k}" aria-pressed="false">${m.e} ${m.n}</button>`;
+    }
+    $("lfMoods").innerHTML = h;
+  }
+  function paintMoods(){
+    var bs = $("lfMoods").querySelectorAll(".dmood");
+    for (var i = 0; i < bs.length; i++){
+      var on = bs[i].getAttribute("data-m") === dMood;
+      bs[i].classList.toggle("on", on);
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on){
+        var m = moodDef(bs[i].getAttribute("data-m"));
+        bs[i].style.background = m ? m.c : "#1C2438";
+        bs[i].style.borderColor = m ? m.c : "#1C2438";
+        bs[i].style.color = "#fff";
+      } else {
+        bs[i].style.background = "";
+        bs[i].style.borderColor = "";
+        bs[i].style.color = "";
+      }
+    }
+  }
+
+  /* 선택한 날 카드 안의 일기 영역 */
+  function renderDiary(force){
+    var sec = $("lfDiary");
+    if (!sec) return;
+    if (!selDate){ sec.style.display = "none"; return; }
+    sec.style.display = "";
+    var e = diaryOf(selDate);
+    var showForm = !e || dEditing;
+    $("lfDiaryForm").style.display = showForm ? "" : "none";
+    $("lfDiaryView").style.display = showForm ? "none" : "";
+    $("lfDiaryState").textContent = showForm ? (dEditing ? "수정 중" : "아직 없음") : "저장됨";
+    $("lfDiarySave").style.display = "";
+    $("lfDiaryCancel").style.display = (showForm && e) ? "" : "none";
+
+    if (!showForm){
+      var m = moodDef(e.mood);
+      var vm = $("lfDiaryVmood");
+      vm.textContent = m ? (m.e + " " + m.n) : "";
+      vm.style.color = m ? m.c : "#A6ADB8";
+      vm.style.display = m ? "" : "none";
+      $("lfDiaryVtitle").textContent = e.title || "";
+      $("lfDiaryVtitle").style.display = e.title ? "" : "none";
+      $("lfDiaryVbody").textContent = e.body || "";
+      return;
+    }
+    /* 입력 중인 글은 건드리지 않는다 (같은 날짜면 그대로 둠) */
+    if (!(force || dFillDate !== selDate)){ paintMoods(); return; }
+    $("lfDiaryTitle").value = e ? (e.title || "") : "";
+    $("lfDiaryBody").value = e ? (e.body || "") : "";
+    dMood = e ? (e.mood || "") : "";
+    dFillDate = selDate;
+    paintMoods();
+  }
+
+  /* 모아보기 (검색 · 기분 필터) */
+  function renderFeed(){
+    var q = String(dQuery || "").trim().toLowerCase();
+    var list = diaries.filter(function(e){
+      if (dFilter !== "all" && (e.mood || "") !== dFilter) return false;
+      if (!q) return true;
+      return (((e.title || "") + " " + (e.body || "")).toLowerCase()).indexOf(q) >= 0;
+    }).sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+
+    var f = `<button type="button" class="dfilter${dFilter === "all" ? " on" : ""}" data-f="all">전체 ${diaries.length}</button>`;
+    for (var i = 0; i < MOODS.length; i++){
+      var m = MOODS[i], n = 0;
+      for (var j = 0; j < diaries.length; j++) if ((diaries[j].mood || "") === m.k) n++;
+      if (!n) continue;
+      f += `<button type="button" class="dfilter${dFilter === m.k ? " on" : ""}" data-f="${m.k}">${m.e} ${m.n} ${n}</button>`;
+    }
+    $("lfDiaryFilters").innerHTML = f;
+
+    var h = "";
+    for (var k = 0; k < list.length; k++){
+      var e = list[k], d = fromStr(e.date), mm = moodDef(e.mood);
+      var body = String(e.body || "").replace(/\s+/g, " ").trim();
+      h += `<button type="button" class="ditem" data-d="${e.date}">`
+         + `<span class="ditop"><span class="didate">${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})</span>`
+         + (mm ? `<span class="dimood" style="color:${mm.c};background:${mm.bg}">${mm.e} ${mm.n}</span>` : "")
+         + `</span>`
+         + (e.title ? `<span class="dititle">${esc(e.title)}</span>` : "")
+         + (body ? `<span class="dibody">${esc(body)}</span>` : "")
+         + `</button>`;
+    }
+    if (!list.length){
+      h = `<div class="dempty">` + (diaries.length
+            ? "조건에 맞는 일기가 없어요. 검색어나 기분을 바꿔 보세요."
+            : "아직 적은 일기가 없어요.<br>날짜를 골라 첫 일기를 남겨 보세요.") + `</div>`;
+    }
+    $("lfDiaryList").innerHTML = h;
+    $("lfDiaryCount").textContent = (q || dFilter !== "all")
+      ? list.length + " / " + diaries.length + "편" : diaries.length + "편";
+    $("lfDiaryClear").style.display = dQuery ? "" : "none";
+  }
+
+  function saveDiary(){
+    if (!selDate) return;
+    var title = String($("lfDiaryTitle").value || "").trim();
+    var body = String($("lfDiaryBody").value || "").trim();
+    if (!title && !body){ toast("일기 내용을 적어 주세요"); return; }
+    var e = diaryOf(selDate);
+    if (e){
+      e.title = title; e.body = body; e.mood = dMood; e.updatedAt = stamp();
+    } else {
+      diaries.push({ date: selDate, mood: dMood, title: title, body: body, updatedAt: stamp() });
+    }
+    saveDiaries();
+    dEditing = false; dFillDate = null;
+    renderCal(); renderDetail(); renderFeed();
+    toast(e ? "일기를 수정했어요" : "일기를 저장했어요");
+  }
+  function delDiary(){
+    if (!selDate) return;
+    if (!confirm("이 날 일기를 지울까요? 되돌릴 수 없어요.")) return;
+    diaries = diaries.filter(function(x){ return x.date !== selDate; });
+    saveDiaries();
+    dEditing = false; dFillDate = null;
+    renderCal(); renderDetail(); renderFeed();
+    toast("일기를 삭제했어요");
+  }
+  function jumpToDate(ds){
+    if (!ds) return;
+    selDate = ds; dEditing = false; dFillDate = null;
+    var d = fromStr(ds); viewY = d.getFullYear(); viewM = d.getMonth();
+    renderCal(); renderDetail();
+    var card = $("lfDet");
+    card.classList.add("flash");
+    setTimeout(function(){ card.classList.remove("flash"); }, 1300);
+    try { card.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    catch(err){ card.scrollIntoView(); }
+  }
+
+  /* 백업 */
+  function exportDiary(){
+    if (!diaries.length){ toast("내보낼 일기가 없어요"); return; }
+    var payload = { app:"dashboard-diary", version:1, exportedAt: stamp(), entries: diaries };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "다이어리_백업_" + TODAY + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast("백업 파일을 만들었어요");
+  }
+  function importDiary(file){
+    var r = new FileReader();
+    r.onload = function(){
+      var added = 0, upd = 0;
+      try{
+        var d = JSON.parse(String(r.result));
+        var arr = Array.isArray(d) ? d : (d && Array.isArray(d.entries) ? d.entries : null);
+        if (!arr) throw new Error("bad");
+        for (var i = 0; i < arr.length; i++){
+          var it = arr[i];
+          if (!it || typeof it !== "object") continue;
+          var ds = String(it.date || "").slice(0, 10);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) continue;
+          var cur = diaryOf(ds);
+          var ta = String(it.updatedAt || ""), tc = cur ? String(cur.updatedAt || "") : "";
+          if (!cur){
+            diaries.push({ date: ds, mood: String(it.mood || ""), title: String(it.title || ""),
+                           body: String(it.body || ""), updatedAt: ta || stamp() });
+            added++;
+          } else if (ta && ta > tc){
+            cur.mood = String(it.mood || ""); cur.title = String(it.title || "");
+            cur.body = String(it.body || ""); cur.updatedAt = ta;
+            upd++;
+          }
+        }
+      } catch(err){ toast("백업 파일을 읽지 못했어요"); return; }
+      saveDiaries();
+      dFillDate = null;
+      renderCal(); renderDetail(); renderFeed();
+      toast((added || upd) ? ("백업에서 " + added + "편 추가" + (upd ? " · " + upd + "편 갱신" : ""))
+                           : "새로 불러올 일기가 없어요");
+    };
+    r.readAsText(file);
+  }
+
+  function renderAll(){ renderHero(); renderCal(); renderDetail(); renderRoutine(); renderExam(); renderDDay(); renderFeed(); }
+
 
   /* ---------- 동작 ---------- */
   function moveMonth(delta){
@@ -2759,6 +3104,7 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
     if (viewM > 11){ viewM = 0; viewY++; }
     var sd = selDate ? fromStr(selDate) : null;
     if (!sd || sd.getFullYear() !== viewY || sd.getMonth() !== viewM) selDate = null;
+    dEditing = false; dFillDate = null;
     renderCal(); renderDetail();
   }
   function addEvent(date, title){
@@ -2809,12 +3155,14 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
     var n = new Date();
     viewY = n.getFullYear(); viewM = n.getMonth();
     selDate = TODAY;
+    dEditing = false; dFillDate = null;
     renderCal(); renderDetail();
   });
   $("lfGrid").addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".lday") : null;
     if (!b || !b.getAttribute("data-d")) return;
     selDate = b.getAttribute("data-d");
+    dEditing = false; dFillDate = null;
     renderCal(); renderDetail();
   });
   $("lfDetAddBtn").addEventListener("click", function(){
@@ -2859,6 +3207,59 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
   $("lfDetTitleInput").addEventListener("keydown", function(ev){
     if (ev.key === "Enter"){ ev.preventDefault(); addEvent($("lfDetDateInput").value, $("lfDetTitleInput").value); }
   });
+
+  /* ---------- 📔 다이어리 이벤트 ---------- */
+  $("lfMoods").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".dmood") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-m");
+    dMood = (dMood === k) ? "" : k;
+    paintMoods();
+  });
+  $("lfDiarySave").addEventListener("click", saveDiary);
+  $("lfDiaryCancel").addEventListener("click", function(){
+    dEditing = false; dFillDate = null;
+    renderDetail();
+  });
+  $("lfDiaryEdit").addEventListener("click", function(){
+    dEditing = true; dFillDate = null;
+    renderDetail();
+    var t = $("lfDiaryBody");
+    if (t){ try { t.focus(); } catch(e){} }
+  });
+  $("lfDiaryDel").addEventListener("click", delDiary);
+  $("lfDiaryTitle").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){ ev.preventDefault(); saveDiary(); }
+  });
+  $("lfDiarySearch").addEventListener("input", function(){
+    dQuery = $("lfDiarySearch").value || "";
+    renderFeed();
+  });
+  $("lfDiaryClear").addEventListener("click", function(){
+    $("lfDiarySearch").value = "";
+    dQuery = "";
+    renderFeed();
+    try { $("lfDiarySearch").focus(); } catch(e){}
+  });
+  $("lfDiaryFilters").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".dfilter") : null;
+    if (!b) return;
+    dFilter = b.getAttribute("data-f") || "all";
+    renderFeed();
+  });
+  $("lfDiaryList").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".ditem") : null;
+    if (!b) return;
+    jumpToDate(b.getAttribute("data-d"));
+  });
+  $("lfDiaryExport").addEventListener("click", exportDiary);
+  $("lfDiaryImport").addEventListener("click", function(){ $("lfDiaryImportFile").click(); });
+  $("lfDiaryImportFile").addEventListener("change", function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if (f) importDiary(f);
+    ev.target.value = "";
+  });
+  buildMoods();
 
   var lifeBtn = document.querySelector('.msb[data-mode="life"]');
   if (lifeBtn) lifeBtn.addEventListener("click", function(){ renderAll(); });
