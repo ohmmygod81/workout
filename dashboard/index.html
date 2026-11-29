@@ -886,6 +886,8 @@ html{overflow-x:hidden;}
   #view-life .ldet-date{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   #view-life .ldet-date b{font-size:15px;font-weight:800;letter-spacing:-.035em;}
   #view-life .ldet-hours{margin-top:5px;font-size:11.5px;font-weight:700;color:#8A909B;letter-spacing:-.01em;}
+  #view-life #lfDet.empty .ldet-date b{color:#9AA1AD;font-weight:800;}
+  #view-life #lfDet.empty .ldet-hours{color:#AEB5C0;}
   #view-life .ldet-ev{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
   #view-life .lev{
     display:flex;align-items:center;gap:8px;padding:9px 10px;
@@ -1698,7 +1700,7 @@ html{overflow-x:hidden;}
       <span class="lshift-name" id="lfShiftName">야간 3일차</span>
       <span class="lshift-hours" id="lfShiftHours">19:00 ~ 09:00</span>
     </div>
-    <div class="lnext" id="lfNext"></div>
+    <div class="lnext" id="lfNextDay"></div>
     <div class="lnext-off" id="lfNextOff"></div>
     <div class="lcycle-head"><span>12일 사이클</span><span id="lfCycleMeta">11일째</span></div>
     <div class="lcycle" id="lfCycle"></div>
@@ -2580,7 +2582,7 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
     $("lfShiftHours").textContent = s.h ? s.h : "쉬는 날";
 
     var tm = shiftOf(addDays(TODAY, 1));
-    $("lfNext").innerHTML = "내일 <b>" + tm.n + "</b>" + (tm.h ? " · " + tm.h : " · 쉬는 날");
+    $("lfNextDay").innerHTML = "내일 <b>" + tm.n + "</b>" + (tm.h ? " · " + tm.h : " · 쉬는 날");
 
     var off = "";
     if (s.k !== "off"){
@@ -2631,8 +2633,25 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
   /* ---------- 선택한 날 상세 ---------- */
   function renderDetail(){
     var box = $("lfDet");
-    if (!selDate){ box.style.display = "none"; return; }
     box.style.display = "";
+    if (!selDate){
+      /* 다른 달로 넘기면 선택이 풀린다 — 카드는 남겨 두고 안내만 보여 준다 */
+      box.classList.add("empty");
+      $("lfDetDate").textContent = "날짜를 골라 주세요";
+      var c0 = $("lfDetShift");
+      c0.textContent = "";
+      c0.className = "lmini";
+      c0.style.display = "none";
+      $("lfDetToday").style.display = "none";
+      $("lfDetHours").textContent = "달력에서 날짜를 탭하면 그날 근무와 일정이 보여요";
+      $("lfDetEvents").innerHTML = "";
+      $("lfDetAddBtn").style.display = "none";
+      $("lfDetForm").classList.remove("on");
+      return;
+    }
+    box.classList.remove("empty");
+    $("lfDetShift").style.display = "";
+    $("lfDetAddBtn").style.display = "";
     var d = fromStr(selDate), s = shiftOf(selDate);
     $("lfDetDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
     var chip = $("lfDetShift");
