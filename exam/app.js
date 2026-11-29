@@ -366,7 +366,7 @@
     var vact = qEl.querySelector('.vact');
     if (vact) vact.hidden = !(i === ans && inWl(sid, no));
     updateChrome();
-    save();
+    saveNow();
     syPush();
   }
 
@@ -381,7 +381,7 @@
     if (S.wf) applyFilters(S.sid);
     updateChrome();
     syncWrongView();
-    save();
+    saveNow();
     syPush();
     if (!silent) toast('오답 목록에서 뺐어요 · 다시 틀리면 또 담겨요');
   }
@@ -406,7 +406,7 @@
     if (r === rndOf(sid)) return;
     S.rnd[sid] = r;
     updateChrome();
-    save();
+    saveNow();
     syPush();
     toast('회독 수를 ' + r + '회독으로 조정했어요');
   }
