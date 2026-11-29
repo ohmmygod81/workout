@@ -372,6 +372,7 @@
     if (vact) vact.hidden = !(i === ans && inWl(sid, no));
     updateChrome();
     save();
+    syPush();
   }
 
   function clearWrong(sid, no, qEl, silent) {
@@ -386,6 +387,7 @@
     updateChrome();
     syncWrongView();
     save();
+    syPush();
     if (!silent) toast('오답 목록에서 뺐어요 · 다시 틀리면 또 담겨요');
   }
 
@@ -410,6 +412,7 @@
     S.rnd[sid] = r;
     updateChrome();
     save();
+    syPush();
     toast('회독 수를 ' + r + '회독으로 조정했어요');
   }
 
@@ -428,6 +431,7 @@
     for (var i = 0; i < qs.length; i++) paint(qs[i], 0);
     updateChrome();
     saveNow();
+    syPush();
     toast((r + 1) + '회독을 시작했어요 · 오답 ' + pg.wrong + '개는 그대로 유지');
     var head = book.querySelector('.pagehead');
     if (head) window.scrollTo({ top: Math.max(0, head.getBoundingClientRect().top + window.pageYOffset), behavior: 'smooth' });
@@ -697,6 +701,236 @@
     });
   }
 
+  /* ══════════════════════════════════════════════════════════
+     실시간 동기화 — Firebase Realtime Database REST
+     경로: exam_sync_v1/choi_exam  (코팅반 데이터와 완전히 분리된 경로만 사용)
+     아이폰·아이패드 두 기기가 같은 진행 기록(rnd·ans·tries·wcnt·wl)을 공유한다.
+       · 열기/포커스/온라인 복귀 → 원격 최신본 GET, updatedAt 비교 후 반영
+       · EventSource(.json 스트리밍) → 다른 기기 변경을 1~2초 내 자동 반영
+       · 상태 변경 → localStorage 즉시 + 420ms 디바운스 PUT
+     ══════════════════════════════════════════════════════════ */
+  var SYURL = 'https://hoho-a270e-default-rtdb.firebaseio.com/exam_sync_v1/choi_exam';
+  var SYKEYS = ['rnd', 'ans', 'tries', 'wcnt', 'wl'];
+  var SYQK = { ans: 1, tries: 1, wcnt: 1, wl: 1 };   /* 문항번호 키를 쓰는 맵만 'q' 접두어로 감싼다 */
+  var SYLK = LSKEY + '.sync';
+  var SY = {
+    upd: 0, dev: '', ready: false, es: null, badge: null, state: '',
+    pushT: 0, lastPut: 0, pending: 0, applying: false, lastPull: 0
+  };
+  try { window.__examsync = SY; } catch (e) { }   /* 상태 점검용(읽기 전용 디버그 훅) */
+
+  function syLoad() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SYLK) || '{}');
+      SY.upd = +o.upd || 0;
+      SY.dev = o.dev || '';
+    } catch (e) { /* 저장값이 깨졌으면 새 기기로 시작 */ }
+    if (!SY.dev) SY.dev = 'd' + Math.random().toString(36).slice(2, 8);
+    syMeta();
+  }
+  function syMeta() {
+    try { localStorage.setItem(SYLK, JSON.stringify({ upd: SY.upd, dev: SY.dev })); } catch (e) { }
+  }
+
+  /* ── 상태 배지(상단 브랜드 줄 오른쪽) ── */
+  function syBuildBadge() {
+    var host = document.querySelector('.brand') || document.querySelector('.sbrand') || document.body;
+    var b = document.createElement('div');
+    b.id = 'syncbadge';
+    b.className = 'syncbadge conn';
+    b.setAttribute('role', 'status');
+    b.setAttribute('aria-live', 'polite');
+    b.title = '아이폰·아이패드 진행 기록 실시간 동기화';
+    b.innerHTML = '<i></i><span class="t">연결 중…</span>';
+    host.appendChild(b);
+    SY.badge = b;
+    SY.state = 'conn';
+  }
+  function syBadge(st) {
+    if (st === SY.state || !SY.badge) return;
+    SY.state = st;
+    var lbl = { saved: '동기화됨', saving: '저장 중…', off: '오프라인', conn: '연결 중…' };
+    SY.badge.className = 'syncbadge ' + st;
+    SY.badge.querySelector('.t').textContent = lbl[st] || st;
+  }
+
+  /* ── 주고받을 상태 ── */
+  function syHasAny() {
+    for (var i = 0; i < SYKEYS.length; i++) {
+      var o = S[SYKEYS[i]];
+      if (!o || typeof o !== 'object') continue;
+      for (var k in o) { if (o[k] !== undefined && o[k] !== null) return true; }
+    }
+    return false;
+  }
+  /* 문항 번호 키는 Firebase가 배열로 바꿔 버리므로 'q' 접두어로 감싼다 */
+  function syEnc(m) {
+    var o = {};
+    if (!m || typeof m !== 'object') return o;
+    for (var k in m) { if (m[k] !== undefined && m[k] !== null) o['q' + k] = m[k]; }
+    return o;
+  }
+  function syDec(m) {
+    var o = {};
+    if (!m || typeof m !== 'object') return o;
+    for (var k in m) {
+      var v = m[k];
+      if (v === undefined || v === null) continue;
+      o[String(k).replace(/^q/, '')] = v;
+    }
+    return o;
+  }
+  function syPayload() {
+    var o = { v: 1, updatedAt: SY.upd, deviceId: SY.dev };
+    for (var i = 0; i < SYKEYS.length; i++) {
+      var k = SYKEYS[i], src = S[k] || {}, dst = {};
+      if (SYQK[k]) { for (var sid in src) dst[sid] = syEnc(src[sid]); }
+      else { for (var s2 in src) { if (src[s2] !== undefined && src[s2] !== null) dst[s2] = src[s2]; } }
+      o[k] = dst;
+    }
+    return o;
+  }
+
+  /* 원격이 더 최신일 때만 반영(같거나 오래된 값은 무시 → 루프 방지) */
+  function syApply(r) {
+    if (!r || typeof r !== 'object') return false;
+    var up = +r.updatedAt || 0;
+    if (!up || up <= SY.upd) return false;
+    SY.applying = true;
+    for (var i = 0; i < SYKEYS.length; i++) {
+      var k = SYKEYS[i], src = (r[k] && typeof r[k] === 'object') ? r[k] : {}, dst = {};
+      if (SYQK[k]) { for (var sid in src) dst[sid] = syDec(src[sid]); }
+      else { for (var s2 in src) { if (src[s2] !== undefined && src[s2] !== null) dst[s2] = src[s2]; } }
+      S[k] = dst;
+    }
+    S.mig = 1;                     // 원격 기록은 이미 마이그레이션된 상태
+    SY.upd = up;
+    syMeta();
+    saveNow();
+    clearTimeout(SY.pushT);        // 밀어둔 저장 취소(이미 원격 상태로 맞춰짐)
+    SY.pending = 0;
+    SY.applying = false;
+    syRepaint();
+    syBadge('saved');
+    return true;
+  }
+
+  /* 원격 반영 후 화면 다시 그리기 */
+  function syRepaintQ(sid) {
+    var book = root.querySelector('.book[data-sid="' + sid + '"]');
+    if (!book) return;
+    var map = S.ans[sid] || {};
+    var qs = book.querySelectorAll('.q');
+    for (var i = 0; i < qs.length; i++) {
+      var v = map[qs[i].dataset.no];
+      paint(qs[i], v ? +v : 0);
+      paintMeta(qs[i]);
+    }
+  }
+  function syRepaint() {
+    if (!ready) return;
+    for (var i = 0; i < SUBJ.length; i++) {
+      syRepaintQ(SUBJ[i].id);
+      updatePartHeads(SUBJ[i].id);
+    }
+    if (S.wr) renderWrongView();
+    updateChrome();
+    applyFilters(S.sid);
+  }
+
+  /* ── 저장(디바운스 PUT) ── */
+  function syPush() {
+    if (!SY.ready || SY.applying) return;
+    SY.upd = Math.max(Date.now(), SY.upd + 1);
+    syMeta();
+    SY.pending = 1;
+    syBadge('saving');
+    clearTimeout(SY.pushT);
+    SY.pushT = setTimeout(syFlush, 420);
+  }
+  function syFlush() {
+    clearTimeout(SY.pushT);
+    if (!navigator.onLine) { SY.pending = 1; syBadge('off'); return; }
+    var up = SY.upd, body = JSON.stringify(syPayload());
+    SY.lastPut = up;
+    fetch(SYURL + '.json', {
+      method: 'PUT', cache: 'no-store', keepalive: true,
+      headers: { 'Content-Type': 'application/json' }, body: body
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function () {
+      if (SY.upd === up) { SY.pending = 0; syBadge('saved'); }
+    }).catch(function () {
+      SY.pending = 1; syBadge('off');
+    });
+  }
+
+  /* ── 원격 최신본 받아오기 ── */
+  function syPull(force) {
+    if (!navigator.onLine) { SY.ready = true; syBadge('off'); return; }
+    var t = Date.now();
+    if (!force && t - SY.lastPull < 4000) return;
+    SY.lastPull = t;
+    fetch(SYURL + '.json', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (r) {
+        SY.ready = true;
+        if (r && typeof r === 'object') {
+          if (!syApply(r) && SY.upd > (+r.updatedAt || 0)) { clearTimeout(SY.pushT); syFlush(); }
+          else syBadge('saved');
+        } else if (syHasAny()) {
+          clearTimeout(SY.pushT); syFlush();       // 원격이 비어 있고 로컬에 기록이 있으면 올린다
+        } else {
+          syBadge('saved');
+        }
+        syConnect();
+      })
+      .catch(function () {
+        SY.ready = true; syBadge('off'); syConnect();
+      });
+  }
+
+  /* ── 실시간 수신(REST Streaming) ── */
+  function syConnect() {
+    if (SY.es || !window.EventSource || !navigator.onLine) return;
+    try {
+      var es = new EventSource(SYURL + '.json');
+      es.addEventListener('put', function (ev) {
+        var p;
+        try { p = JSON.parse(ev.data); } catch (e) { return; }
+        if (!p || p.path !== '/' || !p.data || typeof p.data !== 'object') return;
+        if (p.data.deviceId === SY.dev) return;    // 내가 보낸 이벤트는 무시
+        syApply(p.data);
+      });
+      es.addEventListener('error', function () { /* EventSource가 자동 재연결 */ });
+      SY.es = es;
+    } catch (e) { }
+  }
+
+  function syBind() {
+    window.addEventListener('online', function () { syBadge('conn'); syPull(1); });
+    window.addEventListener('offline', function () { syBadge('off'); });
+    window.addEventListener('focus', function () { syPull(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') syPull();
+    });
+    window.addEventListener('pagehide', function () {
+      if (SY.pending && SY.ready) { clearTimeout(SY.pushT); syFlush(); }
+    });
+  }
+
+  function syStart() {
+    syLoad();
+    syBuildBadge();
+    syBind();
+    if (!navigator.onLine) syBadge('off');
+    syPull(true);
+  }
+
   function fail(err) {
     root.innerHTML = '<div class="lderr"><b>문제 데이터를 불러오지 못했습니다.</b><br>' +
       '인터넷 연결을 확인한 뒤 새로 고쳐 주세요.<br><span style="color:#9a9a9a">' + esc(err && err.message || err) + '</span></div>';
@@ -755,6 +989,6 @@
         });
       }));
     })
-    .then(init)
+    .then(function () { init(); syStart(); })
     .catch(fail);
 })();
