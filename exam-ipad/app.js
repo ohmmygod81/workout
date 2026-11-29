@@ -1,30 +1,36 @@
 /* 전기기사 핵심기출 통합 앱 — 아이패드 가로모드 SPA
-   subjects.json + data/{id}.json 만 늘리면 과목이 자동으로 추가된다. */
+   subjects.json + data/{id}.json 만 늘리면 과목이 자동으로 추가된다.
+   v2: 과목별 회독수 체크 · 문제별 누적 풀이/오답 배지 · 틀린문제 모아보기 */
 (function () {
   'use strict';
 
   var MARK = ['①', '②', '③', '④'];
   var LSKEY = 'exam.ipad.v1';
-  var root = document.getElementById('books');
-  var ssubj = document.getElementById('ssubj');
-  var snav = document.getElementById('snparts');
-  var sall = document.getElementById('sall');
-  var sallcnt = document.getElementById('sallcnt');
-  var chiprow = document.getElementById('chiprow');
-  var cntEl = document.getElementById('hcnt');
+  function $(id) { return document.getElementById(id); }
+  var root = $('books'), wview = $('wview');
+  var ssubj = $('ssubj'), snav = $('snparts'), sall = $('sall'), sallp = $('sallp');
+  var chiprow = $('chiprow'), cntEl = $('hcnt');
+  var rnorm = $('rnorm'), rwrong = $('rwrong');
+  var rnumEl = $('rnum2'), rprogEl = $('rprog'), pbarEl = $('pbarfill'), fwcntEl = $('fwcnt');
+  var rwcntEl = $('rwcnt'), ntEl = $('nt'), wnEl = $('wn');
+  var toastEl = $('toast');
 
-  var SUBJ = [];
-  var DATA = {};
-  var S = { sid: null, part: {}, ans: {}, y: {}, no: {} };
-  var ready = false;
-  var saveT = 0;
+  var SUBJ = [], DATA = {}, IDX = {};
+  var S = {
+    sid: null, part: {}, ans: {}, y: {}, no: {},
+    rnd: {}, tries: {}, wcnt: {}, wl: {}, wf: 0, wr: 0, mig: 0
+  };
+  var ready = false, saveT = 0, toastT = 0;
 
+  /* ── 저장 ── */
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(LSKEY) || '{}');
       if (o && typeof o === 'object') {
         S.sid = o.sid || null; S.part = o.part || {}; S.ans = o.ans || {};
         S.y = o.y || {}; S.no = o.no || {};
+        S.rnd = o.rnd || {}; S.tries = o.tries || {}; S.wcnt = o.wcnt || {};
+        S.wl = o.wl || {}; S.wf = 0; S.mig = o.mig ? 1 : 0;
       }
     } catch (e) { }
   }
@@ -33,6 +39,10 @@
     saveT = setTimeout(function () {
       try { localStorage.setItem(LSKEY, JSON.stringify(S)); } catch (e) { }
     }, 250);
+  }
+  function saveNow() {
+    clearTimeout(saveT);
+    try { localStorage.setItem(LSKEY, JSON.stringify(S)); } catch (e) { }
   }
 
   function pad3(n) { return ('00' + n).slice(-3); }
@@ -45,6 +55,45 @@
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
     });
+  }
+
+  /* ── 회독·오답 상태 ── */
+  function rndOf(sid) { var r = S.rnd[sid]; return (r && r > 0) ? r : 1; }
+  function triesOf(sid, no) { return (S.tries[sid] || {})[no] || 0; }
+  function wcntOf(sid, no) { return (S.wcnt[sid] || {})[no] || 0; }
+  function inWl(sid, no) { return !!((S.wl[sid] || {})[no]); }
+  function wrongCount(sid) {
+    var m = S.wl[sid] || {}, n = 0;
+    for (var k in m) if (m[k]) n++;
+    return n;
+  }
+  function totalWrong() {
+    var n = 0;
+    for (var i = 0; i < SUBJ.length; i++) n += wrongCount(SUBJ[i].id);
+    return n;
+  }
+  function progOf(sid) {
+    var qs = DATA[sid] || [], map = S.ans[sid] || {}, wl = S.wl[sid] || {};
+    var done = 0, wrong = 0;
+    for (var i = 0; i < qs.length; i++) {
+      if (map[qs[i].no]) done++;
+      if (wl[qs[i].no]) wrong++;
+    }
+    return { done: done, total: qs.length, wrong: wrong };
+  }
+  function partProg(sid, k) {
+    var qs = (DATA[sid] || []).filter(function (q) { return q.part === k; });
+    var map = S.ans[sid] || {}, wl = S.wl[sid] || {}, done = 0, wrong = 0;
+    for (var i = 0; i < qs.length; i++) { if (map[qs[i].no]) done++; if (wl[qs[i].no]) wrong++; }
+    return { done: done, total: qs.length, wrong: wrong };
+  }
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
   }
 
   function chsClass(q) {
@@ -72,15 +121,24 @@
     return h.join('');
   }
 
-  function qHTML(sid, q) {
-    var n = pad3(q.no);
+  function metaHTML(sid, no) {
+    var t = triesOf(sid, no), w = wcntOf(sid, no), inw = inWl(sid, no), h = '';
+    if (t) h += '<b class="mb tb" title="이 문제를 푼 횟수">' + t + '회독</b>';
+    if (w) h += '<b class="mb wb" title="지금까지 틀린 횟수">오답 ' + w + '</b>';
+    if (inw) h += '<button type="button" class="wclr" title="오답 목록에서 빼기">오답 해제</button>';
+    return h;
+  }
+
+  function qHTML(sid, q, pre) {
+    var n = pad3(q.no), p = pre || '';
     var h = [];
-    h.push('<article class="q" id="' + sid + '-q' + n + '" data-no="' + q.no + '" data-ans="' + q.ans + '">');
+    h.push('<article class="q" id="' + p + sid + '-q' + n + '" data-sid="' + sid + '" data-no="' + q.no + '" data-ans="' + q.ans + '">');
     /* 좌: 문제 */
     h.push('<div class="qmain">');
     h.push('<div class="qhead"><span class="pnum"><span class="z">' + n.slice(0, 2) +
       '</span><span class="r">' + n.slice(2) + '</span></span>' +
-      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') + '</div>');
+      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') +
+      '<span class="qmeta"></span></div>');
     h.push('<div class="qtext">' + q.qtext + '</div>');
     if (q.fig) {
       var dim = (q.dw && q.dh) ? ' width="' + q.dw + '" height="' + q.dh + '"' : '';
@@ -95,7 +153,9 @@
     });
     h.push('</div>');
     h.push('<div class="vd" aria-live="polite"><span class="y">정답입니다 ✓</span>' +
-      '<span class="n">다시 확인해 보세요 ✕</span><span class="hint">오른쪽 <b>해설 보기</b>에서 풀이를 확인하세요</span></div>');
+      '<span class="n">다시 확인해 보세요 ✕</span><span class="hint">오른쪽 <b>해설 보기</b>에서 풀이를 확인하세요</span>' +
+      '<span class="vact" hidden><span class="vt2">오답 목록에서 뺄까요?</span>' +
+      '<button type="button" class="vclr">해제</button><button type="button" class="vkeep">유지</button></span></div>');
     h.push('</div>');
     /* 우: 해설 카드 */
     h.push('<div class="qside"><details class="sol"><summary>' +
@@ -120,18 +180,22 @@
     var head = '<header class="pagehead">' +
       '<div class="pkick">전기기사 필기 · ' + esc(s.name) + ' · 아이패드 가로모드</div>' +
       '<h1>' + esc(s.name) + ' 핵심 기출<em>' + s.count + '문제</em></h1>' +
-      '<p class="pmeta">PART 1–' + s.parts.length + ' · 도표 ' + s.figs + '장 · 전 범위</p>' +
+      '<p class="pmeta"><span class="pmlive" data-sid="' + s.id + '">1회독 0/' + s.count + '</span> · PART 1–' +
+      s.parts.length + ' · 도표 ' + s.figs + '장 · 전 범위</p>' +
       '<p class="phint">보기 ①~④를 탭하면 바로 채점되고, <b>해설 보기</b>를 누르면 오른쪽 칸에 정답과 단계별 풀이가 펼쳐집니다. ' +
       '왼쪽에서 과목을 고르고, PART·문항 번호로 바로 이동할 수 있습니다.</p></header>';
     var parts = s.parts.map(function (p) {
       var qs = DATA[s.id].filter(function (q) { return q.part === p.k; });
       return '<section class="part" id="' + s.id + '-p' + p.k + '" data-k="' + p.k + '">' +
         '<div class="parthead"><span class="pk">PART ' + p.k + '</span><span class="pt">' + p.title + '</span>' +
-        '<span class="pr">' + pad3(p.frm) + '–' + pad3(p.to) + ' · ' + p.count + '문제</span></div>' +
+        '<span class="pr">' + pad3(p.frm) + '–' + pad3(p.to) + ' · ' + p.count + '문제' +
+        '<span class="pp" data-pk="' + p.k + '"></span></span></div>' +
         (p.sub ? '<div class="psub">' + p.sub + '</div>' : '') +
         qs.map(function (q) { return qHTML(s.id, q); }).join('') + '</section>';
     }).join('');
-    return '<div class="book" data-sid="' + s.id + '" data-count="' + s.count + '">' + head + parts + '</div>';
+    return '<div class="book" data-sid="' + s.id + '" data-count="' + s.count + '">' + head +
+      '<div class="wempty" hidden>이 과목엔 아직 틀린 문제가 없어요. 문제를 풀어 틀리면 자동으로 모아 둘게요.</div>' +
+      parts + '</div>';
   }
 
   function subjectOf(sid) {
@@ -153,52 +217,106 @@
 
   function buildNav(s) {
     var cur = activePart(s.id);
-    sallcnt.textContent = s.count;
     sall.classList.toggle('on', cur === 'all');
+    if (sallp) sallp.textContent = progOf(s.id).done + '/' + s.count;
     snav.innerHTML = s.parts.map(function (p) {
       var qs = DATA[s.id].filter(function (q) { return q.part === p.k; });
       var chips = qs.map(function (q) {
         return '<a class="sq" href="#" data-no="' + q.no + '">' + q.no + '</a>';
       }).join('');
       return '<div class="sp"><a class="srow' + (cur === p.k ? ' on' : '') + '" href="#" data-k="' + p.k + '">' +
-        '<span class="sk">PART ' + p.k + '</span><span class="sr">' + pad3(p.frm) + '–' + pad3(p.to) + '</span>' +
+        '<span class="sk">PART ' + p.k + '</span><span class="sr">' + pad3(p.frm) + '–' + pad3(p.to) +
+        '<span class="sw" data-k="' + p.k + '"></span></span>' +
         '<span class="stt">' + p.title + '</span></a><div class="sqs">' + chips + '</div></div>';
     }).join('');
     chiprow.innerHTML = '<span class="chiplbl">PART</span>' +
       '<a href="#" data-k="all"' + (cur === 'all' ? ' class="on"' : '') + '>전체</a>' +
       s.parts.map(function (p) {
         return '<a href="#" data-k="' + p.k + '"' + (cur === p.k ? ' class="on"' : '') + '>' + p.k + '</a>';
-      }).join('');
-    markChips(s.id);
+      }).join('');    markChips(s.id);
+    markParts(s.id);
   }
 
   function markChips(sid) {
-    var book = root.querySelector('.book[data-sid="' + sid + '"]');
-    if (!book) return;
-    var map = S.ans[sid] || {};
+    var map = S.ans[sid] || {}, wl = S.wl[sid] || {};
     var chips = snav.querySelectorAll('.sq');
     for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.toggle('done', !!map[chips[i].dataset.no]);
+      var no = chips[i].dataset.no;
+      chips[i].classList.toggle('done', !!map[no]);
+      chips[i].classList.toggle('bad', !!wl[no]);
+    }
+  }
+
+  function markParts(sid) {
+    var sws = snav.querySelectorAll('.sw');
+    for (var i = 0; i < sws.length; i++) {
+      var pg = partProg(sid, +sws[i].dataset.k);
+      sws[i].textContent = '· ' + pg.done + '/' + pg.total + (pg.wrong ? '\u00a0✕' + pg.wrong : '');
+      sws[i].classList.toggle('done', pg.total > 0 && pg.done >= pg.total);
+      sws[i].classList.toggle('bad', pg.wrong > 0);
+    }
+  }
+
+  function updatePartHeads(sid) {
+    var book = root.querySelector('.book[data-sid="' + sid + '"]');
+    if (!book) return;
+    var pps = book.querySelectorAll('.pp');
+    for (var i = 0; i < pps.length; i++) {
+      var pg = partProg(sid, +pps[i].dataset.pk);
+      pps[i].textContent = pg.done + '/' + pg.total;
+      pps[i].classList.toggle('done', pg.total > 0 && pg.done >= pg.total);
+      pps[i].classList.toggle('bad', pg.wrong > 0);
+    }
+    var live = book.querySelector('.pmlive');
+    if (live) {
+      var p = progOf(sid);
+      live.textContent = rndOf(sid) + '회독 ' + p.done + '/' + p.total + (p.wrong ? ' · 오답 ' + p.wrong : '');
     }
   }
 
   /* ── 필터 ── */
-  function applyPart(sid, k, scroll) {
-    S.part[sid] = k;
+  function applyFilters(sid) {
     var book = root.querySelector('.book[data-sid="' + sid + '"]');
     if (!book) return;
+    var k = activePart(sid), wf = (S.wf && sid === S.sid) ? 1 : 0;
     var secs = book.querySelectorAll('.part');
     for (var i = 0; i < secs.length; i++) {
-      secs[i].classList.toggle('hide', !(k === 'all' || +secs[i].dataset.k === k));
+      var sec = secs[i];
+      var showPart = (k === 'all' || +sec.dataset.k === k);
+      var qs = sec.querySelectorAll('.q'), any = 0;
+      for (var j = 0; j < qs.length; j++) {
+        var hide = wf && !inWl(sid, qs[j].dataset.no);
+        if (qs[j].classList.contains('hide') !== hide) qs[j].classList.toggle('hide', hide);
+        if (!hide) any = 1;
+      }
+      sec.classList.toggle('hide', !(showPart && (!wf || any)));
     }
+  }
+
+  function applyPart(sid, k, scroll) {
+    S.part[sid] = k;
+    applyFilters(sid);
     if (sid === S.sid) {
       buildNav(subjectOf(sid));
       if (scroll) {
+        var book = root.querySelector('.book[data-sid="' + sid + '"]');
         var target = k === 'all' ? book.querySelector('.pagehead') : book.querySelector('.part[data-k="' + k + '"]');
         if (target) target.scrollIntoView({ block: 'start' });
       }
     }
     save();
+  }
+
+  function setFilter(w) {
+    S.wf = w ? 1 : 0;
+    if (S.wr) exitWrongView(true);
+    applyFilters(S.sid);
+    updateChrome();
+    save();
+    if (S.wf) {
+      var pg = progOf(S.sid);
+      toast(pg.wrong ? ('틀린문제만 보는 중 · ' + pg.wrong + '문제') : '이 과목엔 아직 틀린 문제가 없어요');
+    }
   }
 
   /* ── 채점 ── */
@@ -220,17 +338,55 @@
     } else {
       vd.classList.remove('on', 'ok', 'no');
     }
+    var vact = qEl.querySelector('.vact');
+    if (vact) vact.hidden = true;
+  }
+
+  function paintMeta(qEl) {
+    var el = qEl.querySelector('.qmeta');
+    if (el) el.innerHTML = metaHTML(qEl.dataset.sid, qEl.dataset.no);
   }
 
   function pick(btn) {
-    var qEl = btn.closest('.q'), book = btn.closest('.book');
-    if (!qEl || !book) return;
-    var sid = book.dataset.sid, no = qEl.dataset.no, i = +btn.dataset.i;
+    var qEl = btn.closest('.q');
+    if (!qEl) return;
+    var sid = qEl.dataset.sid, no = qEl.dataset.no, i = +btn.dataset.i, ans = +qEl.dataset.ans;
     if (!S.ans[sid]) S.ans[sid] = {};
+    var first = !S.ans[sid][no];
     S.ans[sid][no] = i;
+    if (first) {
+      if (!S.tries[sid]) S.tries[sid] = {};
+      S.tries[sid][no] = (S.tries[sid][no] || 0) + 1;
+    }
+    if (i !== ans) {
+      if (first) {
+        if (!S.wcnt[sid]) S.wcnt[sid] = {};
+        S.wcnt[sid][no] = (S.wcnt[sid][no] || 0) + 1;
+      }
+      if (!S.wl[sid]) S.wl[sid] = {};
+      S.wl[sid][no] = 1;
+    }
     paint(qEl, i);
-    markChips(sid);
+    paintMeta(qEl);
+    var vact = qEl.querySelector('.vact');
+    if (vact) vact.hidden = !(i === ans && inWl(sid, no));
+    updateChrome();
     save();
+  }
+
+  function clearWrong(sid, no, qEl, silent) {
+    var m = S.wl[sid];
+    if (m) delete m[no];
+    if (qEl) {
+      paintMeta(qEl);
+      var vact = qEl.querySelector('.vact');
+      if (vact) vact.hidden = true;
+    }
+    if (S.wf) applyFilters(S.sid);
+    updateChrome();
+    syncWrongView();
+    save();
+    if (!silent) toast('오답 목록에서 뺐어요 · 다시 틀리면 또 담겨요');
   }
 
   function paintAll(sid) {
@@ -238,13 +394,156 @@
     if (!book) return;
     var map = S.ans[sid] || {};
     var qs = book.querySelectorAll('.q');
-    for (var i = 0; i < qs.length; i++) if (map[qs[i].dataset.no]) paint(qs[i], map[qs[i].dataset.no]);
+    for (var i = 0; i < qs.length; i++) {
+      var v = map[qs[i].dataset.no];
+      if (v) paint(qs[i], v);
+      paintMeta(qs[i]);
+    }
+  }
+
+  /* ── 회독 ── */
+  function adjRound(d) {
+    if (S.wr) return;
+    var sid = S.sid, r = rndOf(sid) + d;
+    if (r < 1) r = 1;
+    if (r === rndOf(sid)) return;
+    S.rnd[sid] = r;
+    updateChrome();
+    save();
+    toast('회독 수를 ' + r + '회독으로 조정했어요');
+  }
+
+  function nextRound() {
+    if (S.wr) return;
+    var sid = S.sid, s = subjectOf(sid), r = rndOf(sid), pg = progOf(sid);
+    var msg = '‘' + s.name + '’ ' + (r + 1) + '회독을 시작할까요?\n\n' +
+      '· 지금 회독(' + r + '회독) 풀이 ' + pg.done + '/' + pg.total + ' → 보기 선택만 초기화\n' +
+      '· 문제별 누적 풀이·오답 기록은 그대로 유지\n' +
+      '· 틀린문제 모아보기 ' + pg.wrong + '문제도 그대로 남아 있어요';
+    if (!window.confirm(msg)) return;
+    S.rnd[sid] = r + 1;
+    S.ans[sid] = {};
+    var book = root.querySelector('.book[data-sid="' + sid + '"]');
+    var qs = book.querySelectorAll('.q');
+    for (var i = 0; i < qs.length; i++) paint(qs[i], 0);
+    updateChrome();
+    saveNow();
+    toast((r + 1) + '회독을 시작했어요 · 오답 ' + pg.wrong + '개는 그대로 유지');
+    var head = book.querySelector('.pagehead');
+    if (head) window.scrollTo({ top: Math.max(0, head.getBoundingClientRect().top + window.pageYOffset), behavior: 'smooth' });
+  }
+
+  /* ── 틀린문제 모아보기 ── */
+  function emptyWrongHTML() {
+    return '<header class="whead"><div class="wkick">5과목 통합</div><h1>틀린문제 모아보기</h1></header>' +
+      '<div class="wempty wbig">아직 담긴 오답이 없어요.<br>' +
+      '문제를 풀어 <b>틀리면 자동으로</b> 이곳에 모입니다.<br>' +
+      '<button type="button" class="wgo">문제 풀러 가기</button></div>';
+  }
+
+  function renderWrongView() {
+    var groups = [], tot = 0;
+    SUBJ.forEach(function (s) {
+      var qs = (DATA[s.id] || []).filter(function (q) { return inWl(s.id, q.no); });
+      if (!qs.length) return;
+      tot += qs.length;
+      groups.push('<section class="wgroup" data-sid="' + s.id + '"><div class="wghead">' +
+        '<span class="wgk">' + esc(s.name) + '</span><span class="wgn">' + qs.length + '문제</span></div>' +
+        qs.map(function (q) { return qHTML(s.id, q, 'w-'); }).join('') + '</section>');
+    });
+    if (!tot) { wview.innerHTML = emptyWrongHTML(); return; }
+    wview.innerHTML = '<header class="whead"><div class="wkick">5과목 통합 · ' + tot + '문제</div>' +
+      '<h1>틀린문제 모아보기</h1>' +
+      '<p class="whint">틀렸던 문제만 모았습니다. 맞히면 <b>바로 뺄지</b> 물어보고, <b>오답 해제</b>를 누르면 목록에서 빠져요. ' +
+      '해제해도 누적 오답 횟수는 그대로 남습니다.</p></header>' + groups.join('');
+    var qs = wview.querySelectorAll('.q');
+    for (var i = 0; i < qs.length; i++) {
+      var v = (S.ans[qs[i].dataset.sid] || {})[qs[i].dataset.no];
+      if (v) paint(qs[i], v);
+      paintMeta(qs[i]);
+    }
+  }
+
+  function syncWrongView() {
+    if (!S.wr || !wview || wview.hidden) return;
+    var cards = wview.querySelectorAll('.q');
+    for (var i = 0; i < cards.length; i++) {
+      var q = cards[i];
+      if (inWl(q.dataset.sid, q.dataset.no)) continue;
+      var grp = q.closest('.wgroup');
+      q.parentNode.removeChild(q);
+      if (grp && !grp.querySelector('.q')) grp.parentNode.removeChild(grp);
+    }
+    var left = wview.querySelectorAll('.q').length;
+    if (!left) { wview.innerHTML = emptyWrongHTML(); return; }
+    var lk = wview.querySelector('.wkick');
+    if (lk) lk.textContent = '5과목 통합 · ' + left + '문제';
+  }
+
+  function openWrongView() {
+    S.wr = 1;
+    root.hidden = true;
+    wview.hidden = false;
+    renderWrongView();
+    updateChrome();
+    window.scrollTo(0, 0);
+    save();
+  }
+
+  function exitWrongView(keepScroll) {
+    if (!S.wr) return;
+    S.wr = 0;
+    wview.hidden = true;
+    root.hidden = false;
+    updateChrome();
+    applyFilters(S.sid);
+    if (!keepScroll) window.scrollTo(0, S.y[S.sid] || 0);
+    save();
+  }
+
+  /* ── 크롬 갱신 ── */
+  function updateChrome() {
+    if (!ready) return;
+    var sid = S.sid, s = subjectOf(sid), tot = totalWrong();
+    var btns = ssubj.querySelectorAll('.sb');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], n = wrongCount(b.dataset.sid), bd = b.querySelector('.wb');
+      if (n) {
+        if (!bd) { bd = document.createElement('i'); bd.className = 'wb'; b.appendChild(bd); }
+        bd.textContent = n;
+      } else if (bd) { b.removeChild(bd); }
+    }
+    if (wnEl) wnEl.textContent = tot;
+    var r = rndOf(sid), pg = progOf(sid);
+    if (rnumEl) rnumEl.textContent = r;
+    if (rprogEl) rprogEl.textContent = pg.done + '/' + pg.total;
+    if (pbarEl) pbarEl.style.width = pg.total ? (pg.done / pg.total * 100).toFixed(1) + '%' : '0%';
+    if (fwcntEl) fwcntEl.textContent = pg.wrong;
+    if (sallp) sallp.textContent = pg.done + '/' + pg.total;
     markChips(sid);
+    markParts(sid);
+    updatePartHeads(sid);
+    if (S.wr) {
+      rnorm.hidden = true; rwrong.hidden = false;
+      if (rwcntEl) rwcntEl.textContent = tot + '문제';
+      var pb0 = document.querySelector('.rpanel .pbar');
+      if (pb0) pb0.hidden = true;
+      if (chiprow) chiprow.hidden = true;
+      return;
+    }
+    rnorm.hidden = false; rwrong.hidden = true;
+    var pb1 = document.querySelector('.rpanel .pbar');
+    if (pb1) pb1.hidden = false;
+    if (chiprow) chiprow.hidden = false;
+    var fbs = rnorm.querySelectorAll('.fb');
+    for (var j = 0; j < fbs.length; j++) fbs[j].classList.toggle('on', (+fbs[j].dataset.w) === S.wf);
+    if (ntEl) ntEl.textContent = (r + 1) + '회독';
+    var emp = root.querySelector('.book[data-sid="' + sid + '"] .wempty');
+    if (emp) emp.hidden = !(S.wf && pg.wrong === 0);
   }
 
   /* ── 과목 전환 ── */
   function ensureTab(btn) {
-    // 좁은 화면에서 과목 세그먼트가 가로 스크롤될 때 선택한 탭을 보이게
     if (!btn || ssubj.scrollWidth <= ssubj.clientWidth + 1) return;
     var r = btn.getBoundingClientRect(), br = ssubj.getBoundingClientRect();
     if (r.left < br.left + 6) ssubj.scrollLeft += r.left - br.left - 6;
@@ -253,6 +552,7 @@
 
   function showSubject(sid, scroll) {
     if (!subjectOf(sid)) sid = SUBJ[0].id;
+    if (S.wr) { S.wr = 0; wview.hidden = true; root.hidden = false; }
     S.sid = sid;
     var books = root.querySelectorAll('.book');
     for (var i = 0; i < books.length; i++) books[i].classList.toggle('on', books[i].dataset.sid === sid);
@@ -264,8 +564,9 @@
     }
     ensureTab(cur);
     buildNav(subjectOf(sid));
+    applyFilters(sid);
+    updateChrome();
     if (scroll) window.scrollTo(0, S.y[sid] || 0);
-    save();
   }
 
   function gotoQ(no) {
@@ -280,6 +581,7 @@
     if (!ready || !S.sid) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     S.y[S.sid] = Math.round(y);
+    if (S.wr) return;
     var book = root.querySelector('.book.on');
     if (book) {
       var qs = book.querySelectorAll('.q'), best = null, bestD = 1e9;
@@ -300,13 +602,15 @@
   function bind() {
     ssubj.addEventListener('click', function (e) {
       var b = e.target.closest('.sb');
-      if (!b || b.dataset.sid === S.sid) return;
+      if (!b) return;
+      if (b.dataset.sid === S.sid && !S.wr) return;
       remember();
       showSubject(b.dataset.sid, true);
     });
 
     sall.addEventListener('click', function (e) {
       e.preventDefault();
+      if (S.wr) exitWrongView(true);
       applyPart(S.sid, 'all', true);
       remember();
     });
@@ -315,13 +619,13 @@
       var sq = e.target.closest('.sq');
       if (sq) {
         e.preventDefault();
-        var k = Math.floor(0);
-        // 문항이 속한 파트만 보이게 (필터가 다른 파트에 걸려 있어도 이동)
+        if (S.wr) exitWrongView(true);
         var s = subjectOf(S.sid);
         var no = +sq.dataset.no;
         var part = null;
         s.parts.forEach(function (p) { if (no >= p.frm && no <= p.to) part = p.k; });
         if (part !== null && activePart(S.sid) !== 'all' && activePart(S.sid) !== part) applyPart(S.sid, part, false);
+        if (S.wf && !inWl(S.sid, no)) { S.wf = 0; applyFilters(S.sid); }
         gotoQ(no);
         remember();
         return;
@@ -329,6 +633,7 @@
       var row = e.target.closest('.srow');
       if (row) {
         e.preventDefault();
+        if (S.wr) exitWrongView(true);
         applyPart(S.sid, +row.dataset.k, true);
         remember();
       }
@@ -338,13 +643,45 @@
       var a = e.target.closest('a');
       if (!a) return;
       e.preventDefault();
+      if (S.wr) exitWrongView(true);
       applyPart(S.sid, a.dataset.k === 'all' ? 'all' : +a.dataset.k, true);
       remember();
     });
 
-    root.addEventListener('click', function (e) {
-      var b = e.target.closest('.ch');
-      if (b) pick(b);
+    var rp = document.querySelector('.rpanel');
+    if (rp) rp.addEventListener('click', function (e) {
+      var st = e.target.closest('.rst');
+      if (st) { adjRound(+st.dataset.d); return; }
+      var fb = e.target.closest('.fb');
+      if (fb) { setFilter(+fb.dataset.w); return; }
+      if (e.target.closest('#nextbtn')) { nextRound(); return; }
+      if (e.target.closest('#wbtn')) { openWrongView(); return; }
+      if (e.target.closest('#rback')) { exitWrongView(false); }
+    });
+
+    document.addEventListener('click', function (e) {
+      var ch = e.target.closest('.ch');
+      if (ch) { pick(ch); return; }
+      var clr = e.target.closest('.wclr');
+      if (clr) {
+        var qEl = clr.closest('.q');
+        if (qEl) clearWrong(qEl.dataset.sid, qEl.dataset.no, qEl);
+        return;
+      }
+      var vc = e.target.closest('.vclr');
+      if (vc) {
+        var q2 = vc.closest('.q');
+        if (q2) clearWrong(q2.dataset.sid, q2.dataset.no, q2);
+        return;
+      }
+      var vk = e.target.closest('.vkeep');
+      if (vk) {
+        var va = vk.closest('.vact');
+        if (va) { va.hidden = true; toast('오답 목록에 그대로 두었어요'); }
+        return;
+      }
+      var go = e.target.closest('.wgo');
+      if (go) { exitWrongView(false); }
     });
 
     var st = 0;
@@ -353,7 +690,7 @@
       st = setTimeout(function () { st = 0; remember(); }, 300);
     }, { passive: true });
     window.addEventListener('pagehide', function () {
-      if (ready) { remember(); try { localStorage.setItem(LSKEY, JSON.stringify(S)); } catch (e) { } }
+      if (ready) { remember(); saveNow(); }
     });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') remember();
@@ -365,17 +702,41 @@
       '인터넷 연결을 확인한 뒤 새로 고쳐 주세요.<br><span style="color:#9a9a9a">' + esc(err && err.message || err) + '</span></div>';
   }
 
+  function migrate() {
+    if (S.mig) return;
+    SUBJ.forEach(function (s) {
+      var map = S.ans[s.id] || {}, byNo = {};
+      (DATA[s.id] || []).forEach(function (q) { byNo[q.no] = q; });
+      for (var no in map) {
+        var v = map[no], q = byNo[no];
+        if (!v || !q) continue;
+        if (!S.tries[s.id]) S.tries[s.id] = {};
+        if (!S.tries[s.id][no]) S.tries[s.id][no] = 1;
+        if (v !== q.ans) {
+          if (!S.wcnt[s.id]) S.wcnt[s.id] = {};
+          if (!S.wcnt[s.id][no]) S.wcnt[s.id][no] = 1;
+          if (!S.wl[s.id]) S.wl[s.id] = {};
+          S.wl[s.id][no] = 1;
+        }
+      }
+    });
+    S.mig = 1;
+    saveNow();
+  }
+
   function init() {
     buildSubjbar();
     root.innerHTML = SUBJ.map(bookHTML).join('');
     cntEl.textContent = SUBJ.reduce(function (a, s) { return a + s.count; }, 0);
     bind();
+    migrate();
     var sid = S.sid && subjectOf(S.sid) ? S.sid : SUBJ[0].id;
     SUBJ.forEach(function (s) { if (s.id !== sid) applyPart(s.id, activePart(s.id), false); });
     showSubject(sid, false);
-    applyPart(sid, activePart(sid), false);
     SUBJ.forEach(function (s) { paintAll(s.id); });
     ready = true;
+    updateChrome();
+    applyFilters(sid);
     var y = S.y[sid] || 0;
     if (y > 0) requestAnimationFrame(function () { window.scrollTo(0, y); });
   }
@@ -387,7 +748,11 @@
       SUBJ = meta.subjects || [];
       if (!SUBJ.length) throw new Error('과목 목록이 비어 있습니다');
       return Promise.all(SUBJ.map(function (s) {
-        return fetchJSON(s.file).then(function (d) { DATA[s.id] = d.qs || []; });
+        return fetchJSON(s.file).then(function (d) {
+          DATA[s.id] = d.qs || [];
+          IDX[s.id] = {};
+          DATA[s.id].forEach(function (q) { IDX[s.id][q.no] = q; });
+        });
       }));
     })
     .then(init)

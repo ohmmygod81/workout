@@ -25,21 +25,47 @@
     <p class="snote">아이패드 에어 가로모드판</p>
   </div>
   <nav class="ssubj" id="ssubj" aria-label="과목 선택"></nav>
+  <section class="rpanel" aria-label="회독 관리">
+    <div class="rnorm" id="rnorm">
+      <div class="rrow">
+        <span class="rctl">
+          <button type="button" class="rst" data-d="-1" aria-label="회독 수 줄이기">−</button>
+          <b class="rnum"><span id="rnum2">1</span>회독</b>
+          <button type="button" class="rst" data-d="1" aria-label="회독 수 늘리기">+</button>
+        </span>
+        <span class="rprog">이번 회독 <b id="rprog">0/0</b></span>
+      </div>
+      <div class="pbar"><i id="pbarfill"></i></div>
+      <div class="rfilt" role="group" aria-label="문제 필터">
+        <button type="button" class="fb on" data-w="0">전체</button>
+        <button type="button" class="fb w1" data-w="1">틀린 <b id="fwcnt">0</b></button>
+      </div>
+      <div class="tools">
+        <button type="button" class="tool main" id="nextbtn"><span class="tb">다음 회독 시작</span><b class="nt" id="nt">2회독</b></button>
+        <button type="button" class="tool alt" id="wbtn"><span class="tb">오답 모아보기</span><b class="wn" id="wn">0</b></button>
+      </div>
+    </div>
+    <div class="rwrong" id="rwrong" hidden>
+      <b>오답 모아보기</b><span id="rwcnt">0문제</span>
+      <button type="button" class="rback" id="rback">과목으로</button>
+    </div>
+  </section>
   <nav class="chiprow" id="chiprow" aria-label="PART 선택"></nav>
   <nav class="snav">
-    <a class="sall" id="sall" href="#"><span>전체 문제</span><span class="cnt" id="sallcnt">525</span></a>
+    <a class="sall" id="sall" href="#"><span>전체 문제</span><span class="cnt"><b id="sallp">0/0</b></span></a>
     <div class="slbl">PART 목차 · 문항 번호</div>
     <div id="snparts"></div>
   </nav>
   <div class="sfoot">회로이론 99 · 제어공학 51 · 전기자기학 130 · 전력공학 120 · 전기기기 125 · 도표 93장<br>「전기기사 필기 치트키」 복습 정리본</div>
 </aside>
 <main>
-<div class="wrap" id="books"><div class="loading">문제 데이터를 불러오는 중…</div></div>
+<div class="wrap"><div id="books"><div class="loading">문제 데이터를 불러오는 중…</div></div><div id="wview" hidden></div></div>
 </main>
 <footer class="foot">
   <span>전기기사 핵심기출 통합 · 아이패드 가로모드판</span>
   <span>배러데이 소현쌤 「전기기사 필기 치트키」 강의 기반 개인 복습 정리본</span>
 </footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>

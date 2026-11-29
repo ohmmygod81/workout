@@ -25,6 +25,25 @@
   </div>
   <nav class="subjbar" id="subjbar" aria-label="과목 선택"></nav>
   <div class="chips" id="chips"></div>
+  <div class="rbar" id="rbar">
+    <div class="rnorm" id="rnorm">
+      <span class="rctl">
+        <button type="button" class="rst" data-d="-1" aria-label="회독 수 줄이기">−</button>
+        <b class="rnum"><span id="rnum">1</span>회독</b>
+        <button type="button" class="rst" data-d="1" aria-label="회독 수 늘리기">+</button>
+      </span>
+      <span class="rprog">이번 회독 <b id="rprog">0/0</b></span>
+      <span class="rfilt" role="group" aria-label="문제 필터">
+        <button type="button" class="fb on" data-w="0">전체</button>
+        <button type="button" class="fb w1" data-w="1">틀린 <b id="fwcnt">0</b></button>
+      </span>
+    </div>
+    <div class="rwrong" id="rwrong" hidden>
+      <b>오답 모아보기</b><span id="rwcnt">0문제</span>
+      <button type="button" class="rback" id="rback">과목으로</button>
+    </div>
+    <div class="pbar"><i id="pbarfill"></i></div>
+  </div>
 </header>
 <main>
   <details class="toc">
@@ -32,12 +51,19 @@
     <div class="tocgrid" id="toc"></div>
   </details>
   <div class="lead" id="lead"></div>
+  <div class="tools" id="tools">
+    <button type="button" class="tool main" id="nextbtn"><span class="tb">다음 회독 시작</span><b class="nt" id="nt">2회독</b></button>
+    <button type="button" class="tool alt" id="wbtn"><span class="tb">오답 모아보기</span><b class="wn" id="wn">0</b></button>
+  </div>
+  <p class="tnote" id="tnote">‘다음 회독 시작’은 이번 회독의 보기 선택만 지우고, 문제별 누적 풀이·오답 기록은 그대로 남겨요.</p>
   <div id="books"><div class="loading">문제 데이터를 불러오는 중…</div></div>
+  <div id="wview" hidden></div>
 </main>
 <footer class="foot">
   <span>전기기사 필기 핵심기출 통합 · 회로이론 99 · 제어공학 51 · 전기자기학 130 · 전력공학 120 · 전기기기 125</span>
   <span>배러데이 소현쌤 「전기기사 필기 치트키」 강의 기반 개인 복습 정리본</span>
 </footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>
