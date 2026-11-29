@@ -369,20 +369,24 @@ th,td{border:1px solid #cfd8e3;padding:4px 8px;text-align:center;}
 /* 회독 단계 색: 1 블루 · 2 그린 · 3 앰버 · 4 레드 · 5 퍼플 */
 .rsteps{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;}
 .rsteps .rlab{font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--rc,var(--lgray));margin-right:1px;}
-.rsb{display:inline-flex;align-items:center;justify-content:center;
-  width:26px;height:26px;padding:0;border:1.5px solid #dcdcdc;border-radius:3px;background:#fff;
-  color:#b9b9b9;font-size:12px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
-  cursor:pointer;touch-action:manipulation;
-  transition:background .12s,border-color .12s,color .12s,transform .08s;}
-.rsb span{display:block;line-height:1;transform:translateY(-.5px);}
-.rsb:active{transform:scale(.93);}
+.rsb{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:21px;height:21px;padding:0;border:1.5px solid #dcdcdc;border-radius:5px;background:#fff;
+  color:#fff;line-height:1;cursor:pointer;touch-action:manipulation;
+  transition:background .12s,border-color .12s,transform .08s;}
+/* 시각 박스는 작게, 손가락이 닿는 범위는 세로로 넓게 */
+.rsb::after{content:'';position:absolute;inset:-8px -2px;}
+.rsb svg{display:block;width:12.5px;height:12.5px;opacity:0;transform:scale(.5);
+  transition:opacity .12s,transform .12s;}
+.rsb svg path{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;}
+.rsb.on svg{opacity:1;transform:scale(1);}
+.rsb:active{transform:scale(.9);}
 .rsteps[data-r="1"]{--rc:#2563EB;}
 .rsteps[data-r="2"]{--rc:#16A34A;}
 .rsteps[data-r="3"]{--rc:#D97706;}
 .rsteps[data-r="4"]{--rc:#DC2626;}
 .rsteps[data-r="5"]{--rc:#7C3AED;}
 .rsb.on{background:var(--rc,#2563EB);border-color:var(--rc,#2563EB);color:#fff;}
-.rsteps .rmax{display:none;font-size:12px;line-height:1;color:#C99700;margin-left:1px;}
+.rsteps .rmax{display:none;font-size:10.5px;line-height:1;color:#C99700;margin-left:1px;}
 .rsteps[data-r="5"] .rmax{display:inline;}
 
 /* 5회독 마스터 카드 */

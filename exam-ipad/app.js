@@ -134,14 +134,17 @@
     return h;
   }
 
-  /* ── 문제별 회독 체크(1~5 칸) ── */
+  /* ── 문제별 회독 체크(1~5 칸 · 빈 칸은 네모, 체크되면 단계 색 + 흰 V자) ── */
+  var CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M4.8 12.6l4.6 4.6L19.2 7.4"/></svg>';
+
   function stepsHTML(sid, no) {
     var r = rqOf(sid, no), h = ['<div class="rsteps" data-r="' + r + '" role="group" aria-label="문제 회독 표시·최대 5회독">',
       '<span class="rlab">회독</span>'];
     for (var i = 1; i <= RMAX; i++) {
       var on = i <= r;
       h.push('<button type="button" class="rsb' + (on ? ' on' : '') + '" data-r="' + i +
-        '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + i + '회독"><span>' + i + '</span></button>');
+        '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + i + '회독">' + CHK + '</button>');
     }
     h.push('<span class="rmax" aria-hidden="true">★</span></div>');
     return h.join('');
