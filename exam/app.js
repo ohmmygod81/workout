@@ -67,7 +67,13 @@
   }
 
   /* ── 회독·오답 상태 ── */
-  function rndOf(sid) { var r = S.rnd[sid]; return (r && r > 0) ? r : 1; }
+  var RMAX = 5;                       // 문제별·과목별 최대 회독
+  function rndOf(sid) { var r = +S.rnd[sid] || 0; return r < 1 ? 1 : (r > RMAX ? RMAX : r); }
+  /* 문제별 회독수(0~5) — S.tries[과목][문항] 에 그대로 담아 기존 동기화 경로로 함께 오간다 */
+  function rqOf(sid, no) {
+    var v = +((S.tries[sid] || {})[no]) || 0;
+    return v < 0 ? 0 : (v > RMAX ? RMAX : v);
+  }
   function triesOf(sid, no) { return (S.tries[sid] || {})[no] || 0; }
   function wcntOf(sid, no) { return (S.wcnt[sid] || {})[no] || 0; }
   function inWl(sid, no) { return !!((S.wl[sid] || {})[no]); }
@@ -132,21 +138,62 @@
   }
 
   function metaHTML(sid, no) {
-    var t = triesOf(sid, no), w = wcntOf(sid, no), inw = inWl(sid, no), h = '';
-    if (t) h += '<b class="mb tb" title="이 문제를 푼 횟수">' + t + '회독</b>';
+    var w = wcntOf(sid, no), inw = inWl(sid, no), h = '';
     if (w) h += '<b class="mb wb" title="지금까지 틀린 횟수">오답 ' + w + '</b>';
     if (inw) h += '<button type="button" class="wclr" title="오답 목록에서 빼기">오답 해제</button>';
     return h;
+  }
+
+  /* ── 문제별 회독 체크(1~5 칸) ── */
+  function stepsHTML(sid, no) {
+    var r = rqOf(sid, no), h = ['<div class="rsteps" data-r="' + r + '" role="group" aria-label="문제 회독 표시·최대 5회독">',
+      '<span class="rlab">회독</span>'];
+    for (var i = 1; i <= RMAX; i++) {
+      var on = i <= r;
+      h.push('<button type="button" class="rsb' + (on ? ' on' : '') + '" data-r="' + i +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + i + '회독"><span>' + i + '</span></button>');
+    }
+    h.push('<span class="rmax" aria-hidden="true">★</span></div>');
+    return h.join('');
+  }
+
+  function paintSteps(qEl) {
+    var box = qEl.querySelector('.rsteps');
+    if (!box) return;
+    var r = rqOf(qEl.dataset.sid, qEl.dataset.no);
+    box.dataset.r = r;
+    var bs = box.querySelectorAll('.rsb');
+    for (var i = 0; i < bs.length; i++) {
+      var on = (+bs[i].dataset.r) <= r;
+      if (bs[i].classList.contains('on') !== on) bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    qEl.classList.toggle('master', r >= RMAX);
+  }
+
+  /* 같은 문항 카드가 본문·오답 모아보기에 동시에 있을 수 있어 전부 다시 칠한다 */
+  function setRq(sid, no, val) {
+    if (!S.tries[sid]) S.tries[sid] = {};
+    val = Math.max(0, Math.min(RMAX, val | 0));
+    if (val) S.tries[sid][no] = val;
+    else delete S.tries[sid][no];
+    var cards = document.querySelectorAll('.q[data-sid="' + sid + '"][data-no="' + no + '"]');
+    for (var i = 0; i < cards.length; i++) paintSteps(cards[i]);
+    saveNow();
+    syPush();
+    return val;
   }
 
   function qHTML(sid, q, pre) {
     var n = pad3(q.no), p = pre || '';
     var h = [];
     h.push('<article class="q" id="' + p + sid + '-q' + n + '" data-sid="' + sid + '" data-no="' + q.no + '" data-ans="' + q.ans + '">');
-    h.push('<div class="qhead"><span class="pnum"><span class="z">' + n.slice(0, 2) +
+    h.push('<div class="qhead">');
+    h.push('<div class="qh1"><span class="pnum"><span class="z">' + n.slice(0, 2) +
       '</span><span class="r">' + n.slice(2) + '</span></span>' +
-      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') +
-      '<span class="qmeta"></span></div>');
+      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') + '</div>');
+    h.push('<div class="qh2">' + stepsHTML(sid, q.no) + '<span class="qmeta"></span></div>');
+    h.push('</div>');
     h.push('<div class="qtext">' + q.qtext + '</div>');
     if (q.fig) {
       var dim = (q.dw && q.dh) ? ' width="' + q.dw + '" height="' + q.dh + '"' : '';
@@ -340,6 +387,19 @@
   function paintMeta(qEl) {
     var el = qEl.querySelector('.qmeta');
     if (el) el.innerHTML = metaHTML(qEl.dataset.sid, qEl.dataset.no);
+    paintSteps(qEl);
+  }
+
+  /* 회독 칸 클릭: 누르면 그 회독수로, 같은 마지막 칸을 다시 누르면 한 칸 줄어든다 */
+  function stepClick(btn) {
+    var qEl = btn.closest('.q');
+    if (!qEl) return;
+    var sid = qEl.dataset.sid, no = qEl.dataset.no;
+    var cur = rqOf(sid, no), c = +btn.dataset.r;
+    var next = setRq(sid, no, (c === cur) ? c - 1 : c);
+    if (next >= RMAX) toast('★ 5회독 마스터 · 이 문제는 최대 회독을 채웠어요');
+    else if (next === 0) toast('회독 표시를 지웠어요');
+    else toast(next + '회독으로 표시했어요');
   }
 
   function pick(btn) {
@@ -350,8 +410,9 @@
     var first = !S.ans[sid][no];
     S.ans[sid][no] = i;
     if (first) {
+      /* 처음 풀면 최소 1회독을 자동으로 채운다(이미 2회독 이상 표시돼 있으면 그대로 둔다) */
       if (!S.tries[sid]) S.tries[sid] = {};
-      S.tries[sid][no] = (S.tries[sid][no] || 0) + 1;
+      if (!(S.tries[sid][no] > 0)) S.tries[sid][no] = 1;
     }
     if (i !== ans) {
       if (first) {
@@ -403,6 +464,7 @@
     if (S.wr) return;
     var sid = S.sid, r = rndOf(sid) + d;
     if (r < 1) r = 1;
+    if (r > RMAX) { toast('회독은 최대 5회독까지예요'); return; }
     if (r === rndOf(sid)) return;
     S.rnd[sid] = r;
     updateChrome();
@@ -414,6 +476,7 @@
   function nextRound() {
     if (S.wr) return;
     var sid = S.sid, s = subjectOf(sid), r = rndOf(sid), pg = progOf(sid);
+    if (r >= RMAX) { toast('5회독이 최대예요 · 더는 늘릴 수 없어요'); return; }
     var msg = '‘' + s.name + '’ ' + (r + 1) + '회독을 시작할까요?\n\n' +
       '· 지금 회독(' + r + '회독) 풀이 ' + pg.done + '/' + pg.total + ' → 보기 선택만 초기화\n' +
       '· 문제별 누적 풀이·오답 기록은 그대로 유지\n' +
@@ -533,14 +596,20 @@
     if (chipsEl) chipsEl.hidden = false;
     var pb1 = document.querySelector('.rbar .pbar');
     if (pb1) pb1.hidden = false;
-    var r = rndOf(sid), pg = progOf(sid);
+    var r = rndOf(sid), pg = progOf(sid), top = r >= RMAX;
     if (rnumEl) rnumEl.textContent = r;
+    var plusBtn = rnorm.querySelector('.rst[data-d="1"]');
+    if (plusBtn) { plusBtn.classList.toggle('off', top); plusBtn.setAttribute('aria-disabled', top ? 'true' : 'false'); }
+    var minusBtn = rnorm.querySelector('.rst[data-d="-1"]');
+    if (minusBtn) { minusBtn.classList.toggle('off', r <= 1); minusBtn.setAttribute('aria-disabled', r <= 1 ? 'true' : 'false'); }
+    var nbBtn = $('nextbtn');
+    if (nbBtn) { nbBtn.classList.toggle('off', top); nbBtn.setAttribute('aria-disabled', top ? 'true' : 'false'); }
     if (rprogEl) rprogEl.textContent = pg.done + '/' + pg.total;
     if (pbarEl) pbarEl.style.width = pg.total ? (pg.done / pg.total * 100).toFixed(1) + '%' : '0%';
     if (fwcntEl) fwcntEl.textContent = pg.wrong;
     var fbs = rnorm.querySelectorAll('.fb');
     for (var j = 0; j < fbs.length; j++) fbs[j].classList.toggle('on', (+fbs[j].dataset.w) === S.wf);
-    if (ntEl) ntEl.textContent = (r + 1) + '회독';
+    if (ntEl) ntEl.textContent = top ? '최대 5회독' : ((r + 1) + '회독');
     var lrnd = $('lrnd'), lpg = $('lpg'), lwe = $('lwe');
     if (lrnd) lrnd.textContent = r + '회독';
     if (lpg) lpg.textContent = pg.done + '/' + pg.total;
@@ -656,6 +725,8 @@
     if (wb) wb.addEventListener('click', function () { openWrongView(); });
 
     document.addEventListener('click', function (e) {
+      var rs = e.target.closest('.rsb');
+      if (rs) { stepClick(rs); return; }
       var ch = e.target.closest('.ch');
       if (ch) { pick(ch); return; }
       var clr = e.target.closest('.wclr');

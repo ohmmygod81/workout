@@ -358,3 +358,39 @@ th,td{border:1px solid #cfd8e3;padding:4px 8px;text-align:center;}
 @keyframes syblink{0%,100%{opacity:1}50%{opacity:.2}}
 .syncbadge.off{color:#9a9a9a; background:#f5f5f5;}
 .syncbadge.off i{background:#c9c9c9;}
+
+/* ══════════════════════════════════════════════════════════
+   v4 · 문제별 5회독 체크 (카드 헤더 2줄: 번호·제목 / 회독 칸·오답)
+   ══════════════════════════════════════════════════════════ */
+.qhead{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-bottom:10px;}
+.qh1{display:flex;align-items:center;gap:9px;min-width:0;}
+.qh2{display:flex;align-items:center;gap:8px;min-width:0;}
+
+/* 회독 단계 색: 1 블루 · 2 그린 · 3 앰버 · 4 레드 · 5 퍼플 */
+.rsteps{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;}
+.rsteps .rlab{font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--rc,var(--lgray));margin-right:1px;}
+.rsb{display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;padding:0;border:1.5px solid #dcdcdc;border-radius:3px;background:#fff;
+  color:#b9b9b9;font-size:12px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
+  cursor:pointer;touch-action:manipulation;
+  transition:background .12s,border-color .12s,color .12s,transform .08s;}
+.rsb span{display:block;line-height:1;transform:translateY(-.5px);}
+.rsb:active{transform:scale(.93);}
+.rsteps[data-r="1"]{--rc:#2563EB;}
+.rsteps[data-r="2"]{--rc:#16A34A;}
+.rsteps[data-r="3"]{--rc:#D97706;}
+.rsteps[data-r="4"]{--rc:#DC2626;}
+.rsteps[data-r="5"]{--rc:#7C3AED;}
+.rsb.on{background:var(--rc,#2563EB);border-color:var(--rc,#2563EB);color:#fff;}
+.rsteps .rmax{display:none;font-size:12px;line-height:1;color:#C99700;margin-left:1px;}
+.rsteps[data-r="5"] .rmax{display:inline;}
+
+/* 5회독 마스터 카드 */
+.q.master{background:linear-gradient(90deg,rgba(124,58,237,.055),rgba(124,58,237,0) 62%);}
+.q.master .pnum{border-color:#7C3AED;box-shadow:2px 2px 0 #ece3fb;}
+
+/* 5회독 상한에 닿았을 때 상단 컨트롤 흐리게 */
+.rctl .rst.off{color:#d2d2d2;cursor:default;}
+.rctl .rst.off:active{background:#fff;}
+.tools .tool.main.off{background:#8d8d8d;border-color:#8d8d8d;color:#f2f2f2;}
+.tools .tool.main.off .nt{background:#c2c2c2;color:#fff;}
