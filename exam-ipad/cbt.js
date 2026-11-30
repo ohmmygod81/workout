@@ -346,8 +346,8 @@
           if (!starOf(S.ex, q.no)) continue;              /* ★ 탭은 빼둔(Skip) 문제도 함께 보여 준다 */
         } else {
           if (S.filt === 1 && !S.wrong[key(S.ex, q.no)]) continue;
-          if (S.filt === 2 && !inSkip(S.ex, q.no)) continue;
-          if (inSkip(S.ex, q.no)) continue;   /* Skip한 문제는 전체·틀린 목록에서 숨김 */
+          if (S.filt === 2) { if (!inSkip(S.ex, q.no)) continue; }
+          else if (inSkip(S.ex, q.no)) continue;   /* Skip한 문제는 전체·틀린 목록에서 숨김 */
         }
         list.push(q);
       }

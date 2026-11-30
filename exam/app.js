@@ -475,8 +475,8 @@
         var no = qs[j].dataset.no;
         var hide;
         if (wf === 3) hide = !starOf(sid, no);              /* ★ 탭은 빼둔(Skip) 문제도 함께 보여 준다 */
-        else hide = (wf === 1 && !inWl(sid, no)) || (wf === 2 && !inSkip(sid, no)) ||
-                    inSkip(sid, no);      /* Skip한 문제는 전체·틀린에서 숨김 */
+        else hide = (wf === 1 && !inWl(sid, no)) ||
+                    (wf === 2 ? !inSkip(sid, no) : inSkip(sid, no));   /* Skip한 문제는 전체·틀린에서 숨김 */
         if (qs[j].classList.contains('hide') !== hide) qs[j].classList.toggle('hide', hide);
         if (!hide) any = 1;
       }
