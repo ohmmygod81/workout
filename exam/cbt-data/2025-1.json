@@ -1,0 +1,1410 @@
+{
+"id": "2025-1",
+"label": "25년 1회",
+"title": "[전기기사 필기] 25년 1회차",
+"year": 2025,
+"round": 1,
+"count": 100,
+"qs": [
+{
+"no": 1,
+"subj": "1 전기자기학",
+"q": "정전용량이 0.5[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>F], 1[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>F]인 콘덴서에 각각 2×10<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi /><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math>[C], 3×10<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi /><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math>[C]의 전하를 주고 극성을 같게 하여 병렬로 접속하였을 때, 콘덴서에 축적되는 에너지는 약 몇 [J]인가?",
+"ch": [
+"0.042",
+"0.126",
+"0.083",
+"0.063"
+],
+"ans": 3,
+"e": "<p>두 콘덴서를 <b>같은 극성으로 병렬 접속</b>하면 전체 전하는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>Q</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo>&#x0002B;</mo><mn>3</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo>&#x0003D;</mo><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo stretchy=\"false\">[</mo><mi>&#x00043;</mi><mo stretchy=\"false\">]</mo></mrow></math>, 합성 정전용량은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>0.5</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>1.5</mn><mo stretchy=\"false\">[</mo><mi>&#x003BC;</mi><mi>&#x00046;</mi><mo stretchy=\"false\">]</mo></mrow></math>이다.</p><p>축적 에너지는<br><b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>W</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msup><mi>Q</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>C</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>1.5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>0.083</mn><mo stretchy=\"false\">[</mo><mi>&#x0004A;</mi><mo stretchy=\"false\">]</mo></mrow></math></b><br>가 된다.</p>",
+"tip": "같은 극성 병렬이면 전하는 그대로 더하고 용량도 더해요 → Q=5×10⁻⁴C, C=1.5μF. 에너지는 W=Q²/2C=0.083J — ½CV²보다 Q²/2C가 빠를 때가 많아요."
+},
+{
+"no": 2,
+"subj": "1 전기자기학",
+"q": "지름이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>d</mi></mrow></math>[m]이고 권수가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>N</mi></mrow></math>[회]인 솔레노이드에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi></mrow></math>[A]의 전류가 흐를 때, 솔레노이드 내부 자계의 세기[AT/m]는?",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>d</mi></mrow><mrow><mi>N</mi><mi>I</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mn>4</mn><mi>&#x003C0;</mi><mi>d</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mi>&#x003C0;</mi><mi>d</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>d</mi></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 3,
+"e": "지름 d인 환상 솔레노이드의 평균 자로 길이는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>l</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mi>d</mi></mrow></math>이므로 내부 자계의 세기는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mi>l</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mi>&#x003C0;</mi><mi>d</mi></mrow></mfrac></mstyle></mrow></math>가 된다.",
+"tip": "솔레노이드 자로 길이는 '지름×π' — H=NI/(πd). 반지름 R로 줬다면 2πR이 되니 지름인지 반지름인지부터 확인하세요. 2πd로 쓰면 딱 2배 틀려요."
+},
+{
+"no": 3,
+"subj": "1 전기자기학",
+"q": "철심이 든 환상 솔레노이드의 권수는 500회, 평균 반지름은 10㎝, 철심의 단면적은 10cm<sup>2</sup>, 비투자율 4000이다. 이 환상 솔레노이드에 2A의 전류를 흘릴 때, 철심 내의 자속[Wb]은?",
+"ch": [
+"4×10<sup>-3</sup>",
+"8×10<sup>-4</sup>",
+"8×10<sup>-3</sup>",
+"4×10<sup>-4</sup>"
+],
+"ans": 3,
+"e": "<p>철심의 자기저항은 <b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>R</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>l</mi></mrow><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mi>A</mi></mrow></mfrac></mstyle></mrow></math></b>이며, 평균 자로길이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><mn>0.1</mn><mo>&#x02248;</mo><mn>0.628</mn><mo stretchy=\"false\">[</mo><mi>m</mi><mo stretchy=\"false\">]</mo></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mn>4</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup><mo>&#x000D7;</mo><mn>4000</mn><mo>&#x02248;</mo><mn>5.03</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo stretchy=\"false\">[</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow></math>를 대입하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>R</mi><mi>m</mi></msub><mo>&#x02248;</mo><mn>1.25</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>5</mn></msup></mrow></math>가 된다.</p><p>기자력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>N</mi><mi>I</mi><mo>&#x0003D;</mo><mn>500</mn><mo>&#x000D7;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>1000</mn><mo stretchy=\"false\">[</mo><mi>A</mi><mi>T</mi><mo stretchy=\"false\">]</mo></mrow></math>이므로 자속은<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003A6;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>8</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo stretchy=\"false\">[</mo><mi>W</mi><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math><br>가 되어, 철심 내의 자속은 <b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>8</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math></b>이다.</p>",
+"tip": "Φ=NI/Rm, Rm=l/(μ₀μrA) — l=2π×0.1=0.628m, A=10cm²=10⁻³m². 자속은 기자력을 자기저항으로 나눈 값이라는 자기회로 옴의 법칙 하나로 정리!"
+},
+{
+"no": 4,
+"subj": "1 전기자기학",
+"q": "그림처럼 서로 맞닿은 두 자성체의 경계를 얇게 감싸는 미소 폐곡면을 잡았다. 여기서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>B</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>라는 경계조건을 끌어내는 출발점이 되는 식은? <svg width=\"400\" height=\"400\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><ellipse cx=\"170.0\" cy=\"95.0\" rx=\"88.0\" ry=\"25.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M82.0,335.0 A88.0,25.0 0 0 0 258.0,335.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><line x1=\"82.0\" y1=\"95.0\" x2=\"82.0\" y2=\"335.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><line x1=\"258.0\" y1=\"95.0\" x2=\"258.0\" y2=\"335.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><ellipse cx=\"170.0\" cy=\"213.0\" rx=\"88.0\" ry=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.3\" fill=\"currentColor\" fill-opacity=\"0.15\"/><line x1=\"18.0\" y1=\"213.0\" x2=\"322.0\" y2=\"213.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-dasharray=\"14 4 3 4\"/><line x1=\"170.0\" y1=\"213.0\" x2=\"170.0\" y2=\"385.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-dasharray=\"14 4 3 4\"/><line x1=\"170.0\" y1=\"213.0\" x2=\"170.0\" y2=\"55.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-dasharray=\"14 4 3 4\"/><line x1=\"170.0\" y1=\"70.0\" x2=\"170.0\" y2=\"47.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M170.0,40.0 L174.6,51.0 L165.4,51.0 Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"148.0\" y=\"52.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">n</text><line x1=\"170.0\" y1=\"213.0\" x2=\"224.5\" y2=\"71.1\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><line x1=\"170.0\" y1=\"213.0\" x2=\"64.3\" y2=\"343.6\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M208.7,112.2 L208.3,100.2 L217.0,103.6 Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"230.5\" y=\"87.1\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">B<tspan font-size=\"10\" dy=\"4\">1</tspan></text><path d=\"M95.7,304.7 L99.1,293.2 L106.3,299.1 Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"103.7\" y=\"322.7\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">B<tspan font-size=\"10\" dy=\"4\">2</tspan></text><path d=\"M170.0,167.0 A46.0,46.0 0 0 1 186.5,170.1\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><text x=\"196.0\" y=\"167.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">&#952;<tspan font-size=\"10\" dy=\"4\">1</tspan></text><path d=\"M170.0,257.0 A44.0,44.0 0 0 1 142.3,247.2\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.3\"/><text x=\"126.0\" y=\"273.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">&#952;<tspan font-size=\"10\" dy=\"4\">2</tspan></text><text x=\"108.0\" y=\"217.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">ds</text><text x=\"330.0\" y=\"205.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">&#956;<tspan font-size=\"10\" dy=\"4\">s1</tspan></text><text x=\"330.0\" y=\"235.0\" fill=\"currentColor\" font-family=\"serif\" font-size=\"15\" font-style=\"italic\" text-anchor=\"start\">&#956;<tspan font-size=\"10\" dy=\"4\">s2</tspan></text></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mrow><mi>s</mi></mrow></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mrow><mi>s</mi></mrow></msub><mi>H</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mrow><mi>s</mi></mrow></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mi>tan</mi><mi>&#x003B8;</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mrow><mi>l</mi></mrow></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>l</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>"
+],
+"ans": 1,
+"e": "자속선은 어디서 끊기거나 새로 솟지 않으므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 늘 성립하고, 발산 정리를 대면 닫힌 면을 드나드는 자속의 합이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>s</mi></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>으로 정리된다. 그림처럼 두께가 거의 없는 원기둥을 경계에 걸쳐 두면 옆면 몫이 사라져 위·아래 면만 남고, 여기서 곧바로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>B</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>, 곧 법선 성분이 이어진다는 조건이 나온다.<br>②의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi></mrow></math>는 매질마다 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>B</mi><mi>n</mi></msub></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle></mrow></math>로 값이 달라져 합이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0</mn></mrow></math>이 되지 않고, ③처럼 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>tan</mi><mi>&#x003B8;</mi></mrow></math>를 끼우면 굴절의 법칙 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub></mrow><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>&#x003BC;</mi><mrow><mi>s</mi><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>&#x003BC;</mi><mrow><mi>s</mi><mn>2</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>을 얻는 다른 관계로 넘어간다. ④는 면이 아니라 선을 따라 도는 적분이라 폐곡면 출입량과 무관하다.",
+"tip": "B₁cosθ₁=B₂cosθ₂는 '닫힌 면을 드나드는 자속의 합이 0'에서 나와요 — ∮B·n ds=0. H가 나오는 식(∮H·dl=I)과 헷갈리지 마세요."
+},
+{
+"no": 5,
+"subj": "1 전기자기학",
+"q": "벡터 포텐샬 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><msub><mi>a</mi><mi>x</mi></msub><mo>&#x0002B;</mo><mn>2</mn><mi>x</mi><msub><mi>a</mi><mi>y</mi></msub><mo>&#x02212;</mo><msup><mi>z</mi><mn>3</mn></msup><msub><mi>a</mi><mi>z</mi></msub><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">W</mi><mi mathvariant=\"normal\">b</mi></mrow><mo>&#x0002F;</mo><mi>m</mi><mo stretchy=\"false\">]</mo></mrow></math>일 때의 자계의 세기 H[A/m]는? (단, μ는 투자율이라 한다.)",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>y</mi></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x02212;</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>y</mi></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x02212;</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>z</mi></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>z</mi></msub></mrow></math>"
+],
+"ans": 4,
+"e": "자계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>1</mn><mi>&#x003BC;</mi></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02207;</mo><mo>&#x000D7;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>로 구한다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000D7;</mo><mi>A</mi></mrow></math>의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>z</mi></mrow></math>성분은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><msub><mi>A</mi><mi>y</mi></msub></mrow><mrow><mo>&#x02202;</mo><mi>x</mi></mrow></mfrac></mstyle><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><msub><mi>A</mi><mi>x</mi></msub></mrow><mrow><mo>&#x02202;</mo><mi>y</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>이고 나머지 성분은 모두 0이 되므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>1</mn><mi>&#x003BC;</mi></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>z</mi></msub></mrow></math>이다.<br>정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac></mstyle><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><msub><mi>a</mi><mi>z</mi></msub></mrow></math>이다.",
+"tip": "H=(1/μ)∇×A — curl을 계산할 때 (∂Ay/∂x−∂Ax/∂y)가 z성분이에요. 결과가 a_z 방향인지 a_y인지가 승부처라 외적 성분 순서를 정확히!"
+},
+{
+"no": 6,
+"subj": "1 전기자기학",
+"q": "그림과 같이 유전속이 분포할 때 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>1</mn></msub></mrow></math>과 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>2</mn></msub></mrow></math>의 관계로 옳은 것은? <svg width=\"520\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 300\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><marker id=\"m14\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1.2 L9,5 L0,8.8 z\" fill=\"currentColor\" stroke=\"none\"/></marker></defs><path d=\"M15,156 L130,156 C178,156 182,156 225,156 L295,156 C338,156 342,156 390,156 L498,156\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,144 L130,144 C178,144 182,144 225,144 L295,144 C338,144 342,144 390,144 L498,144\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,172 L130,172 C178,172 182,166 225,166 L295,166 C338,166 342,172 390,172 L498,172\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,128 L130,128 C178,128 182,134 225,134 L295,134 C338,134 342,128 390,128 L498,128\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,194 L130,194 C178,194 182,180 225,180 L295,180 C338,180 342,194 390,194 L498,194\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,106 L130,106 C178,106 182,120 225,120 L295,120 C338,120 342,106 390,106 L498,106\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,218 L130,218 C178,218 182,194 225,194 L295,194 C338,194 342,218 390,218 L498,218\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,82 L130,82 C178,82 182,106 225,106 L295,106 C338,106 342,82 390,82 L498,82\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,242 L130,242 C178,242 182,207 225,207 L295,207 C338,207 342,242 390,242 L498,242\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,58 L130,58 C178,58 182,93 225,93 L295,93 C338,93 342,58 390,58 L498,58\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,266 L130,266 C178,266 182,219 225,219 L295,219 C338,219 342,266 390,266 L498,266\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,34 L130,34 C178,34 182,81 225,81 L295,81 C338,81 342,34 390,34 L498,34\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,288 L130,288 C178,288 182,230 225,230 L295,230 C338,230 342,288 390,288 L498,288\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><path d=\"M15,12 L130,12 C178,12 182,70 225,70 L295,70 C338,70 342,12 390,12 L498,12\" stroke-width=\"1\" marker-end=\"url(#m14)\"/><circle cx=\"260\" cy=\"150\" r=\"95\"/><text x=\"228\" y=\"160\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">ε<tspan font-size=\"11\" dy=\"4\">2</tspan></text><text x=\"372\" y=\"124\" font-size=\"19\" text-anchor=\"middle\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">ε<tspan font-size=\"11\" dy=\"4\">1</tspan></text></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>1</mn></msub><mo>&#x0003E;</mo><msub><mi>&#x003F5;</mi><mn>2</mn></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003F5;</mi><mn>2</mn></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>1</mn></msub><mo>&#x0003E;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>&#x003F5;</mi><mn>2</mn></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mn>2</mn></msub><mo>&#x0003E;</mo><msub><mi>&#x003F5;</mi><mn>1</mn></msub></mrow></math>"
+],
+"ans": 4,
+"e": "유전체 경계면에서는 전계의 접선성분과 전속밀도의 법선성분이 각각 연속이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>&#x003F5;</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>&#x003F5;</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math> 라는 굴절법칙이 성립하고, 그 결과 유전속(전속선)은 유전율이 큰 매질 쪽으로 휘어 들어가 밀도가 높아진다. 그림에서는 바깥 매질 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mrow><mn>1</mn></mrow></msub></mrow></math> 을 지나던 유전속이 원 안쪽 영역으로 모여들어 그 안에서 더 조밀해지므로, 안쪽 매질의 유전율이 더 크다는 뜻이다. 따라서 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mrow><mn>2</mn></mrow></msub><mo>&#x0003E;</mo><msub><mi>&#x003F5;</mi><mrow><mn>1</mn></mrow></msub></mrow></math> 이다. ① 은 대소가 반대이고, ② 라면 전속선이 휘지 않고 직선으로 지나가야 하며, ③ 은 유전율이 양수라는 당연한 사실일 뿐 두 유전율의 대소를 말해주지 않는다.",
+"tip": "유전체 경계에서 전속선은 유전율이 큰 쪽으로 휘어 밀도가 높아져요 → tanθ₁/tanθ₂=ε₁/ε₂. 그림에서 안쪽으로 꺾이면 그쪽 ε이 더 크다고 읽으면 돼요."
+},
+{
+"no": 7,
+"subj": "1 전기자기학",
+"q": "압전기 현상에서 분극이 응력과 같은 방향으로 발생하는 현상을 무슨 효과라 하는가?",
+"ch": [
+"횡효과",
+"역효과",
+"간접효과",
+"종효과"
+],
+"ans": 4,
+"e": "압전 효과에서 응력과 분극(전기 변형)이 같은 방향으로 나타나는 현상을 종효과라 하고, 응력과 수직 방향으로 분극이 나타나는 현상을 횡효과라 한다. 따라서 정답은 종효과이다.",
+"tip": "응력과 분극이 같은 방향 = 종효과, 수직 방향 = 횡효과. '종(세로)은 같은 방향'이라는 글자 뜻으로 바로 연결하세요."
+},
+{
+"no": 8,
+"subj": "1 전기자기학",
+"q": "자극의세기가 8×10<sup>-6</sup>Wb, 길이가 3[㎝]인 막대자석을 120[AT/m]의 평등 자계 내에 자력선과 30º의 각도로 놓으면 이 막대자석이 받는 회전력은 몇 [N·m]인가?",
+"ch": [
+"3.02×10<sup>-4</sup>[N·m]",
+"1.44×10<sup>-4</sup>[N·m]",
+"3.02×10<sup>-5</sup>[N·m]",
+"1.44×10<sup>-5</sup>[N·m]"
+],
+"ans": 4,
+"e": "막대자석의 자기모멘트는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>m</mi><mi>l</mi><mo>&#x0003D;</mo><mn>8</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo>&#x000D7;</mo><mn>0.03</mn><mo>&#x0003D;</mo><mn>2.4</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">W</mi><mi mathvariant=\"normal\">b</mi><mo>&#x000B7;</mo><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이다. 회전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mi>M</mi><mi>H</mi><mi>sin</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mn>2.4</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup><mo>&#x000D7;</mo><mn>120</mn><mo>&#x000D7;</mo><mi>sin</mi><msup><mn>30</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x0003D;</mo><mn>1.44</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">N</mi><mo>&#x000B7;</mo><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이므로 정답이다.",
+"tip": "막대자석 회전력 T=M·H·sinθ, M=자극의 세기×길이(m·l). 길이 3cm를 0.03m로 바꾸는 것과 sin30°=0.5를 잊지 않으면 1.44×10⁻⁵N·m."
+},
+{
+"no": 9,
+"subj": "1 전기자기학",
+"q": "와전류손에 관한 설명으로 틀린 것은?",
+"ch": [
+"단위 체적당 와류손의 단위는 [W/m³]이다.",
+"와전류손은 히스테리시스손과 더불어 철손에 해당한다.",
+"와전류손을 줄이기 위하여 성층결선을 사용한다.",
+"와전류는 교번자속의 주파수와 최대자속밀도에 비례하여 발생한다."
+],
+"ans": 4,
+"e": "와전류손은 교번자속의 주파수와 최대자속밀도 각각의 제곱에 비례하여 발생하므로, \"주파수와 최대자속밀도에 비례한다\"는 설명은 옳지 않다. 단위 체적당 와류손의 단위, 철손 구성, 성층철심을 통한 저감에 관한 나머지 지문은 모두 옳다.",
+"tip": "와전류손은 f와 B의 '제곱'에 비례 — 히스테리시스손과 함께 철손인데, 성층으로 줄이는 건 와전류 쪽이에요. '제곱'을 '비례'로 바꾼 보기가 정답!"
+},
+{
+"no": 10,
+"subj": "1 전기자기학",
+"q": "자유공간에서 점 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi></mrow></math>(5, -2, 4)가 도체면 위에 있고, 이 점에서 전계가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>E</mi><mo>&#x0003D;</mo><mn>6</mn><msub><mi>a</mi><mrow><mi>x</mi></mrow></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>y</mi></mrow></msub><mo>&#x0002B;</mo><mn>3</mn><msub><mi>a</mi><mrow><mi>z</mi></mrow></msub></mrow></math>[V/m]이다. 점 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi></mrow></math>에서의 면전하밀도 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003C1;</mi><mrow><mi>s</mi></mrow></msub></mrow></math>[C/m<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi /><mrow><mn>2</mn></mrow></msup></mrow></math>]는?",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>3</mn><msub><mi>&#x003F5;</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003F5;</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>4</mn><msub><mi>&#x003F5;</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>7</mn><msub><mi>&#x003F5;</mi><mrow><mn>0</mn></mrow></msub></mrow></math>"
+],
+"ans": 4,
+"e": "도체 표면의 전계는 표면에 수직이며 그 크기는 면전하밀도와 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003C1;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B5;</mi><mn>0</mn></msub><mi>E</mi></mrow></math>의 관계에 있다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>E</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003D;</mo><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><mn>49</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>7</mn></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003C1;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>7</mn><msub><mi>&#x003B5;</mi><mn>0</mn></msub></mrow></math>가 되어 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>7</mn><msub><mi>&#x003B5;</mi><mn>0</mn></msub></mrow></math>이다.",
+"tip": "도체 표면 면전하밀도 ρs=ε₀|E| — √(6²+2²+3²)=7이라 답이 7ε₀. 성분을 그냥 더해 11ε₀로 만들지 않도록 크기부터!"
+},
+{
+"no": 11,
+"subj": "1 전기자기학",
+"q": "비투자율 μ<sub>r</sub> = 800, 원형 단면적이 S = 10cm<sup>2</sup>, 평균 자로 길이 l = 16π × 10<sup>-2</sup>(m)의 환상 철심에 600회의 코일을 감고 이 코일에 1A의 전류를 흘리면 환상 철심 내부의 자속은 몇 Wb인가?",
+"ch": [
+"1.2 × 10<sup>-5</sup>",
+"2.4 × 10<sup>-3</sup>",
+"2.4 × 10<sup>-5</sup>",
+"1.2 × 10<sup>-3</sup>"
+],
+"ans": 4,
+"e": "<p>환상철심의 자속은 <b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003A6;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mi>N</mi><mi>I</mi><mi>S</mi></mrow><mrow><mi>l</mi></mrow></mfrac></mstyle></mrow></math></b>로 구한다.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mn>800</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo stretchy=\"false\">[</mo><mrow><msup><mi mathvariant=\"normal\">m</mi><mrow><mn>2</mn></mrow></msup></mrow><mo stretchy=\"false\">]</mo></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>600</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy=\"false\">[</mo><mi>&#x00041;</mi><mo stretchy=\"false\">]</mo></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>16</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup><mo stretchy=\"false\">[</mo><mi>&#x0006D;</mi><mo stretchy=\"false\">]</mo></mrow></math>를 대입하면<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003A6;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup><mo>&#x000D7;</mo><mn>800</mn><mo>&#x000D7;</mo><mn>600</mn><mo>&#x000D7;</mo><mn>1</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow><mrow><mn>16</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>1.2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">W</mi><mi mathvariant=\"normal\">b</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math><br>가 되어, 자속은 <b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1.2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math></b>이다.</p>",
+"tip": "Φ=μ₀μrNIS/l에 숫자를 그대로 — l=16π×10⁻²처럼 π가 들어 있으면 μ₀의 4π와 약분돼 계산이 확 쉬워져요. 약분부터 보는 습관!"
+},
+{
+"no": 12,
+"subj": "1 전기자기학",
+"q": "진공 중에서 점 P(1, 2, 3) 및 점 Q(2, 0, 5)에 각각 300μC, -100μC인 점전하가 놓여 있을 때 점전하 -100μC에 작용하는 힘은 몇 N인가?",
+"ch": [
+"10i + 20j - 20k",
+"-10i + 20j + 20k",
+"-10i + 20j - 20k",
+"10i – 20j + 20k"
+],
+"ans": 3,
+"e": "<p>P에서 Q로 향하는 거리 벡터는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>R</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width=\"0.167em\" /><mn>0</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mspace width=\"0.167em\" /><mn>5</mn><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">&#x0007C;</mo><mover><mrow><mi>R</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003D;</mo><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>4</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>3</mn></mrow></math>[m]이고 단위벡터는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mover accent=\"true\"><mrow><mi>a</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>R</mi></mrow></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle></mrow></math>이다.</p><p><b>쿨롱 법칙</b> <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mn>9</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>Q</mi><mrow><mn>1</mn></mrow></msub><msub><mi>Q</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msup><mi>R</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle><msub><mover accent=\"true\"><mrow><mi>a</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>R</mi></mrow></msub></mrow></math>에 대입하면<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>9</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>&#x000D7;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>300</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>100</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>30</mn></mrow></math>[N]<br>이므로<br><b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>F</mi></mrow><mo stretchy=\"true\">&#x02192;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>30</mn><mo>&#x000D7;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>10</mn><mover accent=\"true\"><mrow><mi>i</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002B;</mo><mn>20</mn><mover accent=\"true\"><mrow><mi>j</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mn>20</mn><mover accent=\"true\"><mrow><mi>k</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math></b>[N]<br>이다.</p><p>계수가 음(-)인 것은 두 전하의 극성이 반대여서 <b>흡인력</b>이 작용해 힘이 P를 향하기 때문이며, 10i − 20j + 20k 는 이 흡인 부호를 놓쳐 반발력 방향으로 계산한 값이다.</p>",
+"tip": "쿨롱 힘은 거리벡터 R=(1,−2,2)/3 방향. |R|=3이라 R²=9가 9×10⁹와 약분되는 게 포인트! 전하 부호(−)까지 넣어야 방향이 맞아요."
+},
+{
+"no": 13,
+"subj": "1 전기자기학",
+"q": "무한 평면에 일정한 전류가 표면에 한 방향으로 흐르고 있다. 평면으로부터 r만큼 떨어진 점과 2r만큼 떨어진 점과의 자계의 비는 얼마인가?",
+"ch": [
+"√2",
+"2",
+"4",
+"1"
+],
+"ans": 4,
+"e": "무한 평면에 전류가 흐를 때 발생하는 자계는 평면으로부터의 거리와 무관하게 일정한 크기를 갖는다. 따라서 r만큼 떨어진 점과 2r만큼 떨어진 점의 자계 세기는 같으므로 비는 1이다. 정답은 1이다.",
+"tip": "무한 평면 전류가 만드는 자계는 거리와 무관하게 일정 — 그래서 r과 2r의 비가 1. 직선 도선(1/r)과 헷갈리면 안 돼요!"
+},
+{
+"no": 14,
+"subj": "1 전기자기학",
+"q": "간격이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>d</mi><mo stretchy=\"false\">[</mo><mi>m</mi><mo stretchy=\"false\">]</mo></mrow></math>인 평행판 도체에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo stretchy=\"false\">[</mo><mi>k</mi><mi>V</mi><mo stretchy=\"false\">]</mo></mrow></math>의 전위차를 가하였을 때, 음극판에서 초속도 0으로 출발한 전자 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo stretchy=\"false\">[</mo><mi>C</mi><mo stretchy=\"false\">]</mo></mrow></math>이 양극판에 도달하는 순간의 속도는 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>m</mi><mo>&#x0002F;</mo><mi>s</mi><mo stretchy=\"false\">]</mo></mrow></math>인가? (단, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>m</mi><mo stretchy=\"false\">[</mo><mi>k</mi><mi>g</mi><mo stretchy=\"false\">]</mo></mrow></math>은 전자의 질량이다.)",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mfrac><mrow><mi>e</mi><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mfrac><mrow><mi>e</mi><mi>V</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mrow></msqrt></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><mi>e</mi><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>e</mi><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></mrow></math>"
+],
+"ans": 4,
+"e": "전자가 정지 상태에서 전위차 V에 의해 가속될 때 얻는 운동에너지는 전기장이 한 일과 같으므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>e</mi><mi>V</mi></mrow></math>가 성립한다. 이를 v에 대해 정리하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>v</mi><mo>&#x0003D;</mo><msqrt><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><mi>e</mi><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mstyle></mrow></msqrt></mrow></math>이므로 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><mi>e</mi><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mstyle></mrow></msqrt></mrow></math>이다.",
+"tip": "가속된 전자 속도 v=√(2eV/m) — ½mv²=eV에서 2가 올라갑니다. 2를 빼먹은 √(eV/m)가 대표적 함정이에요."
+},
+{
+"no": 15,
+"subj": "1 전기자기학",
+"q": "단면적 4cm<sup>2</sup>의 철심에 6×10<sup>-4</sup>Wb의 자속을 통하게 하려면 2800AT/m의 자계가 필요하다. 이 철심의 비투자율은 약 얼마인가?",
+"ch": [
+"407",
+"426",
+"375",
+"346"
+],
+"ans": 2,
+"e": "자속밀도는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>B</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>&#x003A6;</mi></mrow><mrow><mi>S</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>1.5</mn><mspace width=\"0.167em\" /><mrow><mi mathvariant=\"normal\">W</mi><mi mathvariant=\"normal\">b</mi><mo>&#x0002F;</mo><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></mrow></math>이다. 투자율은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>B</mi><mi>H</mi></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1.5</mn></mrow><mrow><mn>2800</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>5.36</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math>이고, 비투자율은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>&#x003BC;</mi></mrow><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5.36</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>426</mn></mrow></math>이다.<br>정답은 426이다.",
+"tip": "B=Φ/S로 먼저 구하고(1.5Wb/m²), μr=B/(H·μ₀)=1.5/(2800×4π×10⁻⁷)≈426. 4cm²=4×10⁻⁴m² 환산을 놓치면 자릿수가 무너져요."
+},
+{
+"no": 16,
+"subj": "1 전기자기학",
+"q": "그림은 비투자율이 서로 다른 두 자성체의 경계면에서 자속선이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003B8;</mi><mn>1</mn></msub></mrow></math>로 들어와 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>로 꺾이는 모습을 나타낸 것이다. 그 자리에 자기적인 전하가 놓여 있지 않다고 할 때, 그림처럼 걸쳐 놓은 아주 작은 원통의 겉면 전체에 대하여 성립하는 식은? <svg width=\"470\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 340\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><marker id=\"m15\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1.2 L9,5 L0,8.8 z\" fill=\"currentColor\" stroke=\"none\"/></marker></defs><ellipse cx=\"200\" cy=\"80\" rx=\"90\" ry=\"25\"/><path d=\"M110,280 A90,25 0 0 0 290,280\"/><line x1=\"110\" y1=\"80\" x2=\"110\" y2=\"280\"/><line x1=\"290\" y1=\"80\" x2=\"290\" y2=\"280\"/><ellipse cx=\"200\" cy=\"180\" rx=\"90\" ry=\"25\" fill=\"currentColor\" fill-opacity=\"0.22\"/><line x1=\"30\" y1=\"180\" x2=\"440\" y2=\"180\" stroke-dasharray=\"16,4,3,4\"/><line x1=\"200\" y1=\"180\" x2=\"200\" y2=\"315\" stroke-dasharray=\"16,4,3,4\"/><line x1=\"200\" y1=\"180\" x2=\"200\" y2=\"28\" marker-end=\"url(#m15)\"/><text x=\"212\" y=\"34\" font-size=\"17\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">n</text><line x1=\"200\" y1=\"180\" x2=\"298\" y2=\"57\" marker-end=\"url(#m15)\"/><line x1=\"200\" y1=\"180\" x2=\"106\" y2=\"272\" marker-end=\"url(#m15)\"/><text x=\"308\" y=\"50\" font-size=\"17\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">B<tspan font-size=\"11\" dy=\"4\">1</tspan></text><text x=\"118\" y=\"292\" font-size=\"17\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">B<tspan font-size=\"11\" dy=\"4\">2</tspan></text><path d=\"M200,132 A48,48 0 0 1 230,142.5\" stroke-width=\"1\"/><text x=\"207\" y=\"152\" font-size=\"16\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">θ<tspan font-size=\"11\" dy=\"4\">1</tspan></text><path d=\"M165,223 A55,55 0 0 0 200,235\" stroke-width=\"1\"/><text x=\"166\" y=\"246\" font-size=\"16\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">θ<tspan font-size=\"11\" dy=\"4\">2</tspan></text><text x=\"56\" y=\"170\" font-size=\"17\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">A</text><text x=\"340\" y=\"172\" font-size=\"16\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">μ<tspan font-size=\"11\" dy=\"4\">s1</tspan></text><text x=\"340\" y=\"202\" font-size=\"16\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">μ<tspan font-size=\"11\" dy=\"4\">s2</tspan></text><text x=\"178\" y=\"176\" font-size=\"16\" text-anchor=\"start\" font-style=\"italic\" fill=\"currentColor\" stroke=\"none\" font-family=\"serif\">ds</text></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>s</mi></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>s</mi></msub><mi>H</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>l</mi></msub><mi>B</mi><mo>&#x000B7;</mo><mi>d</mi><mi>l</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>s</mi></msub><mi>B</mi><mi>sin</mi><mi>&#x003B8;</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>"
+],
+"ans": 1,
+"e": "<p>자기력선은 전기력선과 달리 어디서 솟거나 끝나지 않는다. 홀로 떨어진 자극이 없으므로 어떤 닫힌 겉면을 잡아도 안으로 든 양과 밖으로 난 양이 정확히 맞물려 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>&#x0222E;</mo><mi>s</mi></msub><mi>B</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 된다. 이는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>을 적분 꼴로 옮긴 것이다.</p><p>그림처럼 두께가 거의 없는 원통에 이 식을 적용하면 옆면 몫이 사라지고 위·아래 뚜껑만 남아 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>B</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>를 얻는다. 곧 경계를 가로지르는 방향의 성분이 양쪽에서 같다는 뜻이다.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi></mrow></math>로 바꿔 쓴 식은 성립하지 않는다. 투자율이 다르면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mn>1</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>2</mn></msub><msub><mi>H</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi></mrow></math> 쪽은 값이 어긋나기 때문이다. 선적분 꼴은 암페어 법칙이 쓰는 형태이고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>sin</mi><mi>&#x003B8;</mi></mrow></math>가 붙은 식은 경계를 따라 흐르는 방향을 보는 조건이라 겉면 수지와는 다른 이야기다.</p><p>덧붙이면 경계를 따라가는 방향에서는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>H</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>H</mi><mn>2</mn></msub><mi>sin</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></math>가 성립하고, 두 조건을 서로 나누면 굴절 관계 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mn>1</mn></msub></mrow><mrow><mi>tan</mi><msub><mi>&#x003B8;</mi><mn>2</mn></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>&#x003BC;</mi><mn>1</mn></msub></mrow><mrow><msub><mi>&#x003BC;</mi><mn>2</mn></msub></mrow></mfrac></mstyle></mrow></math>가 나온다.</p>",
+"tip": "자기력선은 솟거나 끝나지 않아요(홀로 된 자극 없음) → 어떤 닫힌 면이든 ∮B·n ds=0. 이게 ∇·B=0의 적분형이라는 것까지 기억하면 응용이 쉬워요."
+},
+{
+"no": 17,
+"subj": "1 전기자기학",
+"q": "<p>자성체를 자화율 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi></mrow></math>와 비투자율 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>로 갈라 보려 한다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi></mrow></math>가 0보다 조금 크고 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>도 1을 아주 조금 웃도는 물질에 해당하는 것은?</p>",
+"ch": [
+"<p>강자성체</p>",
+"<p>반자성체</p>",
+"<p>상자성체</p>",
+"<p>초전도체와 같은 완전반자성체</p>"
+],
+"ans": 3,
+"e": "<p>자화의 세기와 자계의 비인 자화율이 양(+)이면 외부 자계를 돕는 쪽으로 자화되고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>&#x003C7;</mi></mrow></math>에서 비투자율이 1을 넘어선다. <strong>상자성체</strong>는 그 정도가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></math>에 견주면 미미해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 겨우 1을 웃도는 데 그친다. 반자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math>이라 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x0003C;</mo><mn>1</mn></mrow></math>, 강자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi></mrow></math>가 대단히 커 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 수백~수만에 이르고, 초전도체는 내부 자속을 완전히 밀어내 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x02248;</mo><mn>0</mn></mrow></math>이 된다.</p>",
+"tip": "χ가 0보다 조금 크고 μs≈1보다 살짝 큰 것 = 상자성체. 반자성은 χ&lt;0(μs&lt;1), 강자성은 μs≫1이라는 세 갈래로 정리!"
+},
+{
+"no": 18,
+"subj": "1 전기자기학",
+"q": "다음 (가), (나)에 대한 법칙을 알맞은 것은?<br><div style=\"border:1px solid #d9d9d9;border-radius:6px;padding:10px 12px;margin:8px 0;line-height:1.7;\">전자유도에 의하여 회로에 발생되는 기전력은 쇄교 자속수의 시간에 대한 감소비율에 비례한다는 ( 가 )에 따르고 특히, 유도된 기전력의 방향은 ( 나 )에 따른다.</div>",
+"ch": [
+"(가) 패러데이의 법칙 (나) 플레밍의 왼손법칙",
+"(가) 패러데이의 법칙 (나) 렌츠의 법칙",
+"(가) 플레밍의 왼손법칙 (나) 패러데이의 법칙",
+"(가) 렌츠의 법칙 (나) 패러데이의 법칙"
+],
+"ans": 2,
+"e": "전자유도에 의한 기전력이 쇄교자속의 시간적 감소율에 비례한다는 것은 패러데이의 법칙이며, 유도기전력의 방향(쇄교자속의 변화를 방해하는 방향)을 정하는 것은 렌츠의 법칙이다. 따라서 (가)는 패러데이의 법칙, (나)는 렌츠의 법칙이므로 정답이다.",
+"tip": "크기·비례 관계는 패러데이, 방향(변화를 방해하는 쪽)은 렌츠. (가)패러데이·(나)렌츠 조합만 찾으면 되는 문제예요."
+},
+{
+"no": 19,
+"subj": "1 전기자기학",
+"q": "다음 중 맥스웰(Maxwell)의 전자방정식에 해당하지 않는 것은?",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x025BD;</mi><mo>&#x000B7;</mo><mi>D</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x025BD;</mi><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mi>H</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x025BD;</mi><mo>&#x000D7;</mo><mi>E</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><mi>B</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x025BD;</mi><mo>&#x000D7;</mo><mi>H</mi><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><mi>D</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 2,
+"e": "맥스웰 방정식은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>D</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000D7;</mo><mi>E</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><mi>B</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac></mstyle></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000D7;</mo><mi>H</mi><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02202;</mo><mi>D</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac></mstyle></mrow></math>의 네 가지이다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mi>H</mi></mrow></math>는 맥스웰 방정식이 아니며 실제로는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이어야 하므로 정답이다.",
+"tip": "맥스웰 4식 중 ∇·B=0을 ∇·B=H로 바꿔 놓은 보기가 정답. '자하가 없으니 B의 발산은 0'이라는 문장으로 기억하세요."
+},
+{
+"no": 20,
+"subj": "1 전기자기학",
+"q": "어느 공간에서 체적전하밀도가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn></mrow></math>초마다 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>7</mn></mrow></msup></mrow></math>[C/m<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi /><mrow><mn>3</mn></mrow></msup></mrow></math>]씩 줄고 있다. 이 공간 안에 반지름 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math>[m]인 구를 그리면 그 표면을 빠져나가는 전류는 몇 [<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>A]인가?",
+"ch": [
+"0.21",
+"1.68",
+"5.03",
+"13.4"
+],
+"ans": 2,
+"e": "구 안에 들어 있던 전하가 줄어든 만큼이 그대로 표면을 뚫고 밖으로 나간 것이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x0007C;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>d</mi><mi>&#x003C1;</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x0007C;</mo></mrow><mo>&#x000D7;</mo><mi>V</mi></mrow></math>가 된다. 구의 부피는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle><mi>&#x003C0;</mi><msup><mi>r</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle><mi>&#x003C0;</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup><mo>&#x02248;</mo><mn>3.351</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>14</mn></mrow></msup></mrow></math>[m³]이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x02248;</mo><mn>3.351</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>14</mn></mrow></msup><mo>&#x000D7;</mo><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>7</mn></mrow></msup><mo>&#x02248;</mo><mn>1.676</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math>[A], 곧 약 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1.68</mn></mrow></math>[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>A]다.<br>되짚어 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1.676</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>3.351</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>14</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>7</mn></mrow></msup></mrow></math>이 나와 처음 감소율이 복원된다. 반지름 자리에 지름을 넣으면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></math>배인 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>13.4</mn></mrow></math>가, 부피 식에서 3으로 나누기를 빠뜨리고 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>4</mn><mi>&#x003C0;</mi><msup><mi>r</mi><mn>3</mn></msup></mrow></math>으로 계산하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5.03</mn></mrow></math>이, 반지름을 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math>[m]로 잘못 읽으면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.21</mn></mrow></math>이 나오니 주의한다.",
+"tip": "줄어든 전하 = 밖으로 나간 전류 → I=|dρ/dt|×부피. 구 부피 4/3π(2×10⁻⁵)³≈3.35×10⁻¹⁴에 5×10⁷을 곱하면 1.68μA."
+},
+{
+"no": 21,
+"subj": "2 전력공학",
+"q": "배전선로 끝단의 유도성 부하와 나란히 전력용 콘덴서를 달아 역률을 끌어올렸다. 이때 계통에 나타나는 변화로 옳은 것은?",
+"ch": [
+"무효분 전류가 늘어 선로에 흐르는 전류가 커진다.",
+"변압기와 배전선에 그만큼 여유 용량이 생긴다.",
+"도체의 저항손이 늘어 발열이 심해진다.",
+"수전단 쪽 전압이 종전보다 더 떨어진다."
+],
+"ans": 2,
+"e": "<p>유도성 부하가 끌어 쓰던 지상 무효전력을 콘덴서가 가까이에서 대신 대 준다. 그만큼 전원에서 선로를 타고 흘러야 할 무효분이 사라지므로, 같은 유효전력을 보내면서도 선로에 흐르는 전류만 작아진다.</p><p>전류가 작아지면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>P</mi><mi>&#x02113;</mi></msub><mo>&#x0003D;</mo><mn>3</mn><msup><mi>I</mi><mrow><mn>2</mn></mrow></msup><mi>R</mi></mrow></math>인 손실은 제곱으로 줄고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo>&#x0003D;</mo><msqrt><mn>3</mn></msqrt><mspace width=\"0.167em\" /><mi>I</mi><mo stretchy=\"false\">&#x00028;</mo><mi>R</mi><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0002B;</mo><mi>X</mi><mi>sin</mi><mi>&#x003B8;</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>인 강하도 함께 줄어 수전단 쪽 전압은 오히려 올라간다. 또 변압기와 배전선이 감당하던 피상전력 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>P</mi><mi>a</mi></msub><mo>&#x0003D;</mo><mi>P</mi><mo>&#x0002F;</mo><mi>cos</mi><mi>&#x003B8;</mi></mrow></math>가 가벼워지므로 같은 설비로 부하를 더 받을 수 있다. 그래서 ②가 옳다.</p><p>①은 무효분이 늘어난다는 정반대 서술이고, ③의 저항손은 전류의 제곱을 따르므로 오히려 작아진다. ④는 강하가 줄어든 만큼 반대로 움직인다.</p><p>다만 부하가 가벼운 시간대에 콘덴서를 그대로 물려 두면 진상 무효전력이 남아 수전단 전압이 지나치게 뜨는 페란티 현상이 생길 수 있다. 그래서 뱅크를 여러 개로 나누어 부하에 맞게 넣고 빼는 운전을 한다.</p>",
+"tip": "콘덴서로 역률을 올리면 선로 전류가 줄어 손실(3I²R)·전압강하가 줄고 변압기·선로에 여유 용량이 생겨요. '역률 개선 = 전류 감소 = 여유 증가'로 정리!"
+},
+{
+"no": 22,
+"subj": "2 전력공학",
+"q": "이상전압의 파고치를 저감시켜 기기를 보호하기 위하여 설치하는 것은?",
+"ch": [
+"피뢰기",
+"아킹혼(arcing horn)",
+"리액터",
+"아마로드"
+],
+"ans": 1,
+"e": "피뢰기는 이상전압이 내습했을 때 방전 동작으로 그 파고치를 저감시켜 기기를 절연파괴로부터 보호하는 장치이다. 따라서 정답은 피뢰기이다.",
+"tip": "이상전압의 파고치를 낮춰 기기를 지키는 건 피뢰기. 아킹혼은 애자 보호, 아마로드·리액터는 다른 역할이라 구분하세요."
+},
+{
+"no": 23,
+"subj": "2 전력공학",
+"q": "3상 3선식의 전선 소요량에 대한 3상 4선식의 전선 소요량의 비는 얼마인가? (단, 배전거리, 배전전력 및 전력손실은 같고, 4선식의 중성선의 굵기는 외선의 굵기와 같으며, 외선과 중성선간의 전압은 3선식의 선간전압과 같다.)",
+"ch": [
+"4/9",
+"3/4",
+"2/3",
+"1/3"
+],
+"ans": 1,
+"e": "동일 전력, 동일 손실 조건에서 배전방식별 전선 소요량을 비교하면 단상2선식을 1로 할 때 3상3선식은 3/4, 3상4선식은 1/3이 된다. 따라서 3상3선식 대비 3상4선식의 비는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mstyle></mrow></math>가 되어, 정답은 4/9이다.",
+"tip": "전선 소요량 비를 외우기 — 단상2선 1, 3상3선 3/4, 3상4선 1/3. 3상3선 대비 4선은 (1/3)÷(3/4)=4/9! 분수 나눗셈에서 뒤집는 걸 조심."
+},
+{
+"no": 24,
+"subj": "2 전력공학",
+"q": "최소 동작전류값 이상이면 일정한 시간에 동작하는 한시 특성을 갖는 계전기는?",
+"ch": [
+"반한시 계전기",
+"정한시 계전기",
+"반한시성 정한시 계전기",
+"순한시 계전기"
+],
+"ans": 2,
+"e": "정한시 계전기는 동작전류의 크기와 관계없이 최소 동작전류 이상이 흐르기만 하면 항상 일정한 시간이 지난 뒤에 동작하는 한시 특성을 가진다. 정답은 정한시 계전기이다.",
+"tip": "전류 크기와 상관없이 일정 시간 뒤 동작 = 정한시. 반한시(전류 클수록 빨리), 순한시(즉시)와 이름으로 구분하면 끝!"
+},
+{
+"no": 25,
+"subj": "2 전력공학",
+"q": "장거리 송전선로의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>4</mn></mrow></math>단자 정수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></mrow></math> 사이에 성립하는 조건은?",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>D</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>C</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>C</mi></mrow></math>"
+],
+"ans": 2,
+"e": "4단자정수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo>&#x0002C;</mo><mi>C</mi><mo>&#x0002C;</mo><mi>D</mi></mrow></math>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mi>D</mi><mo>&#x02212;</mo><mi>B</mi><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>의 관계를 만족하며, 선로가 좌우 대칭인 회로(양단에서 본 회로 특성이 동일한 경우)에서는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>D</mi></mrow></math>의 조건이 추가로 성립한다. 장거리 송전선로는 좌우 대칭 회로이므로 이 조건을 만족한다. 따라서 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>D</mi></mrow></math>이다.",
+"tip": "4단자 정수는 AD−BC=1이 기본, 좌우 대칭(장거리) 선로면 A=D가 추가. B=C나 A=B 같은 보기는 그럴듯해 보여도 성립하지 않아요."
+},
+{
+"no": 26,
+"subj": "2 전력공학",
+"q": "단상 2선식 송전선로에서 선로 임피던스 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.2</mn><mo>&#x0002B;</mo><mi>j</mi><mn>0.5</mn><mo stretchy=\"false\">[</mo><mi>&#x003A9;</mi><mo stretchy=\"false\">]</mo></mrow></math>를 통해 부하에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>100</mn><mo stretchy=\"false\">[</mo><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>가 공급되고 있다. 부하가 역률 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>100</mn><mo stretchy=\"false\">[</mo><mi>&#x00025;</mi><mo stretchy=\"false\">]</mo></mrow></math>인 순저항 부하일 때, 송전 무효전력은 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>k</mi><mi>V</mi><mi>a</mi><mi>r</mi><mo stretchy=\"false\">]</mo></mrow></math>인가?",
+"ch": [
+"20",
+"5",
+"15",
+"2"
+],
+"ans": 2,
+"e": "역률 100%인 순저항 부하이므로 부하 자체는 무효전력을 소비하지 않지만, 선로 리액턴스에 의해 송전측에서 무효전력이 발생한다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>Q</mi><mo>&#x0003D;</mo><msup><mi>I</mi><mn>2</mn></msup><mi>X</mi><mo>&#x0003D;</mo><msup><mn>100</mn><mn>2</mn></msup><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x0003D;</mo><mn>5000</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow><mo>&#x0003D;</mo><mn>5</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow></mrow></math>가 되어",
+"tip": "부하가 역률 100%여도 선로 리액턴스 때문에 무효전력이 생겨요 — Q=I²X=100²×0.5=5,000var=5kVar. 부하 무효전력이 0이라 답이 0이라고 넘기면 함정!"
+},
+{
+"no": 27,
+"subj": "2 전력공학",
+"q": "30[kV] 배전선로에서 1선이 지락하는 경우 건전상의 전위가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>배까지 상승하는 중성점 접지방식은?",
+"ch": [
+"저항접지방식",
+"비접지방식",
+"소호리액터접지방식",
+"직접접지방식"
+],
+"ans": 2,
+"e": "<p><b>비접지방식</b>은 중성점이 대지와 절연되어 있어 1선 지락이 나면 지락된 상의 대지전위가 0이 되고 중성점 전위가 상전압만큼 이동한다. 그러므로 건전상의 대지전위는 상전압에서 선간전압으로, 즉 <b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math> 배</b>까지 상승한다.</p><ul><li>직접접지방식은 중성점이 대지전위로 묶여 건전상 전위상승이 1.3배 정도로 가장 작다.</li><li>소호리액터접지방식은 지락점에서 병렬공진이 성립해 전위상승이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math> 배 이상으로 가장 크다.</li><li>저항접지방식은 접지저항 값에 따라 그 중간 정도가 된다.</li></ul><p>이들은 어느 것도 정확히 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math> 배로 규정되지 않는다.</p>",
+"tip": "1선 지락 때 건전상 전위가 √3배로 오르는 건 비접지방식. 직접접지는 1.3배 정도로 가장 작다는 것과 비교해서 기억하세요."
+},
+{
+"no": 28,
+"subj": "2 전력공학",
+"q": "3상 3선식에서 전선 한 가닥에 흐르는 전류는 단상 2선식의 경우의 몇 배가 되는가? (단, 송전전력, 부하역률, 송전 거리, 전력손실 및 선간전압이 같다.)",
+"ch": [
+"3/4",
+"1/√3",
+"4/9",
+"2/3"
+],
+"ans": 2,
+"e": "동일한 송전전력, 역률, 거리, 전력손실, 선간전압 조건에서 3상3선식 전선 1가닥에 흐르는 전류는 단상2선식의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>3</mn></msqrt></mrow></mfrac></mstyle></mrow></math>배가 된다. 따라서 정답은 1/√3이다.",
+"tip": "같은 전력·손실·선간전압이면 3상3선식 전선 1가닥 전류는 단상2선식의 1/√3배 — √3이 분모로 간다는 것만 기억하면 돼요."
+},
+{
+"no": 29,
+"subj": "2 전력공학",
+"q": "송전단 전압이 160[kV], 수전단 전압이 150[kV], 상차각 45°, 리액턴스가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>50</mn><mo stretchy=\"false\">[</mo><mi>&#x003A9;</mi><mo stretchy=\"false\">]</mo></mrow></math>일 때, 선로손실을 무시하면 전송전력[MW]은 약 얼마인가?",
+"ch": [
+"161",
+"339",
+"237",
+"356"
+],
+"ans": 2,
+"e": "송전전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>E</mi><mi>s</mi></msub><msub><mi>E</mi><mi>r</mi></msub></mrow><mrow><mi>X</mi></mrow></mfrac></mstyle><mi>sin</mi><mi>&#x003B4;</mi></mrow></math>로 계산된다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>160</mn><mo>&#x000D7;</mo><mn>150</mn></mrow><mrow><mn>50</mn></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mi>sin</mi><msup><mn>45</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x02248;</mo><mn>339</mn></mrow></math>[MW]이므로 정답은 339이다.",
+"tip": "송전전력 P=EsEr/X·sinδ — (160×150)/50×sin45°≈339MW. √3이 들어가는지 헷갈리면 선간전압끼리의 곱이라 √3이 없다는 걸 기억하세요."
+},
+{
+"no": 30,
+"subj": "2 전력공학",
+"q": "154[kV] 송전선에서 연가가 불충분하여 각 상의 대지정전용량이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mrow><mi>a</mi></mrow></msub><mo>&#x0003D;</mo><mn>0.031</mn></mrow></math>[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>F], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mrow><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><mn>0.030</mn></mrow></math>[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>F], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mrow><mi>c</mi></mrow></msub><mo>&#x0003D;</mo><mn>0.032</mn></mrow></math>[<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math>F]로 되었다. 이때 중성점 잔류전압은 계통 상전압의 몇 [%]인가?",
+"ch": [
+"4.6",
+"1.9",
+"3.7",
+"2.8"
+],
+"ans": 2,
+"e": "중성점 잔류전압은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mfrac><mrow><msqrt><mrow><msubsup><mi>C</mi><mi>a</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>C</mi><mi>b</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>C</mi><mi>c</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><msub><mi>C</mi><mi>a</mi></msub><msub><mi>C</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>C</mi><mi>b</mi></msub><msub><mi>C</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mi>C</mi><mi>c</mi></msub><msub><mi>C</mi><mi>a</mi></msub></mrow></msqrt></mrow><mrow><msub><mi>C</mi><mi>a</mi></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mi>b</mi></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mi>c</mi></msub></mrow></mfrac><mi>E</mi></mrow></math>로 구한다. 값을 대입하면 분자는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>0.000003</mn></mrow></msqrt><mo>&#x02248;</mo><mn>0.00173</mn></mrow></math>, 분모는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.093</mn></mrow></math>이 되어 잔류전압은 상전압의 약 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1.9</mn></mrow></math>[%]가 된다. 따라서 정답은 1.9이다.",
+"tip": "연가 불충분으로 생기는 중성점 잔류전압은 √(Ca²+Cb²+Cc²−CaCb−CbCc−CcCa)÷(Ca+Cb+Cc) — 세 용량이 거의 같으면 분자가 작아져 2% 안팎이 나와요."
+},
+{
+"no": 31,
+"subj": "2 전력공학",
+"q": "<p>어떤 송전선로 1회선의 4단자 정수를 재었더니 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>D</mi><mo>&#x0003D;</mo><mn>0.9</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>j</mi><mn>100</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mi>j</mi><mn>1.5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]였다. 똑같은 선로를 하나 더 나란히 놓아 2회선으로 운용할 때 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub></mrow></math>와 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub></mrow></math>는 각각 얼마인가?</p>",
+"ch": [
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>50</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>3.0</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]</p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>50</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>0.75</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]</p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>200</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>0.75</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]</p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>100</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>1.5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]</p>"
+],
+"ans": 1,
+"e": "<p>같은 선로를 둘로 나란히 놓으면 흐름이 갈라져 직렬 임피던스는 절반으로 줄고 대지로 새는 어드미턴스는 두 배로 늘어난다. 전압비와 전류비를 맡은 자리는 그대로여서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>D</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0.9</mn></mrow></math>이고 <strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>50</mn></mrow></math>[Ω], <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>j</mi><mn>3.0</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>[S]</strong>가 된다. 둘 다 절반으로 본 답, 두 자리의 몫을 맞바꾼 답, 아무것도 달라지지 않는다고 본 답은 모두 틀리다.</p>",
+"tip": "같은 선로 2회선은 병렬 연결 — 직렬분 B는 절반(j50Ω), 대지로 새는 C는 두 배(j3.0×10⁻³S), A=D는 그대로. '임피던스 반, 어드미턴스 두 배'로 정리!"
+},
+{
+"no": 32,
+"subj": "2 전력공학",
+"q": "하천의 유량을 구분할 때, 1년 중 185일 동안은 이 수위 아래로 내려가지 않는 수위를 무엇이라 하는가?",
+"ch": [
+"저수량",
+"평수량",
+"갈수량",
+"풍수량"
+],
+"ans": 2,
+"e": "하천 유량 중 1년(365일) 가운데 185일 동안은 이 수위 아래로 내려가지 않는 유량을 평수량이라 한다(갈수량은 355일, 저수량은 275일, 풍수량은 95일 기준). 따라서 정답은 평수량이다.",
+"tip": "유량 구분은 일수로 외우기 — 풍수량 95일, 평수량 185일, 저수량 275일, 갈수량 355일. 185일이 나오면 평수량이에요."
+},
+{
+"no": 33,
+"subj": "2 전력공학",
+"q": "단상 2선식 110[V] 저압 배전선로를 단상 3선식(110/220[V]으로 변경하였을 때 전선로의 전압 강하율은 변경 전에 비하여 어떻게 되는가? (단, 부하용량은 변경 전후에 같고 역률은 1.0 이며 평형부하이다.)",
+"ch": [
+"변하지 않는다.",
+"1/4로 된다.",
+"1/2로 된다.",
+"1/3로 된다."
+],
+"ans": 2,
+"e": "부하용량과 역률이 같을 때 단상3선식(110/220V)의 외선 전류는 단상2선식(110V)의 절반이 되고, 평형부하이면 중성선에는 전류가 흐르지 않아 전압강하도 왕복 2선이 아닌 외선 1선분만 발생한다. 전류가 절반, 강하가 걸리는 도체 수도 절반이 되는 효과가 겹쳐 전압강하율은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow></math>로 줄어들며, 정답은 1/4로 된다이다.",
+"tip": "단상 2선 110V를 단상 3선 110/220V로 바꾸면 전류도 절반, 강하가 걸리는 전선 수도 절반 → 전압강하율은 1/4. '2선→3선 승압은 1/4'로 통째로 기억!"
+},
+{
+"no": 34,
+"subj": "2 전력공학",
+"q": "<p>경간 250[m] 구간에 가공전선을 가설하려고 한다. 다음 조건일 때 이 전선의 이도는 약 얼마인가? (단, 전선 자체 무게 1.242[kg/m], 빙설하중 0.358[kg/m], 수평 방향 풍압하중 1.200[kg/m], 전선의 인장하중 6,400[kg], 안전율 2.5이다.)</p>",
+"ch": [
+"<p>2.44[m]</p>",
+"<p>6.10[m]</p>",
+"<p>5.27[m]</p>",
+"<p>8.54[m]</p>"
+],
+"ans": 2,
+"e": "<p>연직으로 걸리는 하중은 전선 무게에 빙설을 더한 1.6[kg/m], 옆으로 걸리는 하중은 풍압 1.2[kg/m]이므로 <b>합성하중</b>은<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>W</mi><mo>&#x0003D;</mo><msqrt><mrow><msup><mn>1.6</mn><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msup><mn>1.2</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>2.0</mn></mrow></math>[kg/m]<br>이다.</p><p>허용장력은 인장하중을 안전율로 나눈 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>6400</mn></mrow><mrow><mn>2.5</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>2560</mn></mrow></math>[kg]이므로<br><b><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>D</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>W</mi><msup><mi>S</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>8</mn><mi>T</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2.0</mn><mo>&#x000D7;</mo><msup><mn>250</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>8</mn><mo>&#x000D7;</mo><mn>2560</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>6.10</mn></mrow></math>[m]</b><br>이 된다.</p><p>안전율을 빼먹으면 2.44[m], 빙설을 빠뜨리면 5.27[m], 두 하중을 벡터가 아닌 산술로 더하면 8.54[m]가 나온다.</p>",
+"tip": "이도 D=WS²/(8T) — W는 연직하중과 풍압하중의 합성(√(1.6²+1.2²)=2.0), T는 인장하중÷안전율(6400/2.5=2560). 벡터 합성과 안전율 나누기 두 단계가 핵심!"
+},
+{
+"no": 35,
+"subj": "2 전력공학",
+"q": "전력용 콘덴서에 의하여 얻을 수 있는 전류는?",
+"ch": [
+"지상 전류",
+"진상 전류",
+"영상 전류",
+"동상 전류"
+],
+"ans": 2,
+"e": "전력용 콘덴서는 부하와 병렬로 설치되어 진상(용량성) 무효전력을 공급함으로써 지상역률을 개선하는 설비이다. 콘덴서에는 전압보다 위상이 90° 앞서는 진상 전류가 흐른다. 따라서 정답은 진상 전류이다.",
+"tip": "콘덴서에 흐르는 건 전압보다 90° 앞선 진상전류 — 그래서 지상 무효전력을 상쇄해 역률을 개선해요. '지상전류'와 헷갈리지 마세요."
+},
+{
+"no": 36,
+"subj": "2 전력공학",
+"q": "변성기의 정격부담을 표시하는 단위는?",
+"ch": [
+"W",
+"VA",
+"dyne",
+"S"
+],
+"ans": 2,
+"e": "변성기(계기용변압기·변류기 등)의 정격부담은 2차측 회로에 걸리는 부하용량을 나타내며, 그 단위로는 VA를 사용한다.",
+"tip": "변성기(CT·PT)의 정격부담 단위는 VA — 전압×전류의 곱이라 W가 아니라 VA예요. 계기용 변성기 문제의 단골 포인트!"
+},
+{
+"no": 37,
+"subj": "2 전력공학",
+"q": "화력발전소에서 매일 최대출력 100000kW, 부하율 90%로 60일간 연속 운전할 때 필요한 석탄량은 약 몇 t인가?(단, 사이클 효율은 40%, 보일러 효율은 85%, 발전기 효율은 98%로 하고 석탄의 발열량은 5500kcal/kg이라 한다.)",
+"ch": [
+"61820",
+"60820",
+"63820",
+"62820"
+],
+"ans": 2,
+"e": "<p>필요한 석탄량은 약 <b>60820[t]</b>이다.</p><p>부하율 90%인 평균출력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>100000</mn><mo>&#x000D7;</mo><mn>0.9</mn><mo>&#x0003D;</mo><mn>90000</mn></mrow></math>[kW]이고, 60일간 발생 전력량은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>90000</mn><mo>&#x000D7;</mo><mn>60</mn><mo>&#x000D7;</mo><mn>24</mn><mo>&#x0003D;</mo><mn>1.296</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>8</mn></msup></mrow></math>[kWh]이다.<br>이를 열량으로 환산(1kWh=860kcal)하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1.296</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>8</mn></msup><mo>&#x000D7;</mo><mn>860</mn><mo>&#x02248;</mo><mn>1.115</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup></mrow></math>[kcal]이다.</p><p><b>종합효율</b>은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.4</mn><mo>&#x000D7;</mo><mn>0.85</mn><mo>&#x000D7;</mo><mn>0.98</mn><mo>&#x02248;</mo><mn>0.333</mn></mrow></math>이므로 필요 발열량은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1.115</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup></mrow><mrow><mn>0.333</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>3.345</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup></mrow></math>[kcal]이다.<br>석탄 발열량 5500[kcal/kg]으로 나누면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>3.345</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup></mrow><mrow><mn>5500</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>60820</mn></mrow></math>[t]이 된다.</p>",
+"tip": "석탄량은 (전력량×860)÷(발열량×각 효율의 곱). 90000kW×1440h=1.296×10⁸kWh, 효율 0.4×0.85×0.98=0.3332 → 5500×0.3332≈1833kcal/kg, 약 60,820t."
+},
+{
+"no": 38,
+"subj": "2 전력공학",
+"q": "전력퓨즈(fuse)에 대한 설명으로 옳지 않은 것은?",
+"ch": [
+"단락전류를 차단한다.",
+"고임피던스 접지계통에서도 지락보호가 가능하다.",
+"한류형은 차단 시 과전압이 발생한다.",
+"차단기에 대한 후비보호 기능을 갖는다."
+],
+"ans": 2,
+"e": "전력퓨즈는 단락전류 차단과 차단기의 후비보호에는 효과적이지만, 소전류의 지락사고나 고임피던스 접지계통의 지락사고는 검출·차단이 어려워 지락보호에는 적합하지 않다. 따라서 옳지 않은 설명은 ② 고임피던스 접지계통에서도 지락보호가 가능하다이다.",
+"tip": "전력퓨즈는 단락전류·후비보호엔 강하지만 소전류 지락·고임피던스 접지계통 지락은 검출이 어려워요. '지락보호도 가능하다'가 딱 틀린 설명!"
+},
+{
+"no": 39,
+"subj": "2 전력공학",
+"q": "동기조상기에 대한 설명으로 틀린 것은?",
+"ch": [
+"동기전동기의 V특성을 이용한 설비이다.",
+"동기전동기를 부족여자로 운전하여 컨덕터로 사용한다.",
+"송전계통의 전압을 일정하게 유지하기 위해 사용하는 설비이다.",
+"동기전동기를 과여자로 운전하여 콘덴서로 사용한다."
+],
+"ans": 2,
+"e": "동기조상기는 부족여자로 운전하면 리액터로 작용하여 뒤진 무효전력을 공급(흡수)하고, 과여자로 운전하면 콘덴서로 작용하여 앞선 무효전력을 공급함으로써 송전계통의 전압을 일정하게 유지한다. 문제의 설명은 부족여자 운전 시의 작용을 리액터가 아닌 컨덕터라고 표현하고 있어 옳지 않으므로 정답은 동기전동기를 부족여자로 운전하여 컨덕터로 사용한다이다.",
+"tip": "동기조상기 부족여자=리액터(지상 무효), 과여자=콘덴서(진상 무효). '컨덕터'라는 단어가 나오면 가짜 보기예요."
+},
+{
+"no": 40,
+"subj": "2 전력공학",
+"q": "이상 전압에 대한 방호장치가 아닌 것은?",
+"ch": [
+"가공지선",
+"병렬콘덴서",
+"서지흡수기",
+"피뢰기"
+],
+"ans": 2,
+"e": "정답은 병렬콘덴서이다. 병렬콘덴서는 무효전력을 보상해 역률을 개선하는 설비이고, 가공지선, 서지흡수기, 피뢰기는 모두 뇌서지나 개폐서지 등 이상전압으로부터 설비를 보호하는 장치이다.",
+"tip": "이상전압 방호장치는 가공지선·서지흡수기·피뢰기·아킹혼. 병렬콘덴서는 역률 개선용 무효전력 설비라 여기 끼면 오답이에요."
+},
+{
+"no": 41,
+"subj": "3 전기기기",
+"q": "정격용량 10000[kVA], 정격전압 6000[V], 극수 12, 주파수 60[Hz], 1상의 동기임피던스 2[Ω]인 3상 동기 발전기가 있다. 이 발전기의 단락비는 얼마인가?",
+"ch": [
+"1.0",
+"1.8",
+"1.2",
+"1.4"
+],
+"ans": 2,
+"e": "<p>단락비는 <b>1.8</b>이다.</p><p><b>정격전류</b>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>P</mi></mrow><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><msub><mi>V</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>&#x000D7;</mo><mn>6000</mn></mrow></mfrac></mstyle><mi>≒</mi><mn>962</mn><mo stretchy=\"false\">[</mo><mi>&#x00041;</mi><mo stretchy=\"false\">]</mo></mrow></math>이고 상전압은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>V</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>6000</mn><mo>&#x0002F;</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>≒</mi><mn>3464</mn><mo stretchy=\"false\">[</mo><mi>&#x00056;</mi><mo stretchy=\"false\">]</mo></mrow></math>이다.<br><b>%동기임피던스</b>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x00025;</mi><msub><mi>Z</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>Z</mi><mi>s</mi></msub><msub><mi>I</mi><mi>n</mi></msub></mrow><mrow><msub><mi>V</mi><mi>p</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>962</mn></mrow><mrow><mn>3464</mn></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mi>≒</mi><mn>55.6</mn><mo stretchy=\"false\">[</mo><mi>&#x00025;</mi><mo stretchy=\"false\">]</mo></mrow></math>이므로 단락비는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>K</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>100</mn></mrow><mrow><mi>&#x00025;</mi><msub><mi>Z</mi><mi>s</mi></msub></mrow></mfrac></mstyle><mi>≒</mi><mn>1.8</mn></mrow></math>이 된다.</p>",
+"tip": "단락비는 %동기임피던스의 역수×100. In=10,000kVA/(√3×6000)≈962A, Vp=3464V, %Zs=2×962/3464×100≈55.6% → Ks≈1.8. 상전압으로 나누는 걸 잊지 마세요."
+},
+{
+"no": 42,
+"subj": "3 전기기기",
+"q": "송전 계통에 접속한 무부하의 동기 전동기를 동기조상기라 한다. 이때 동기 조상기의 계자를 과여자로 해서 운전할 경우 옳지 않은 것은?",
+"ch": [
+"송전선의 역률을 좋게 한다.",
+"위상이 뒤진 전류가 흐른다.",
+"송전선의 전압강하를 감소시킨다.",
+"콘덴서로 작용한다."
+],
+"ans": 2,
+"e": "정답은 위상이 뒤진 전류가 흐른다이다. 동기조상기를 과여자로 운전하면 콘덴서처럼 작용하여 위상이 앞선(진상) 전류가 흐르며, 이로 인해 송전선의 역률이 개선되고 전압강하가 줄어든다. 지상 전류가 흐른다는 설명은 부족여자 운전에 해당하므로 옳지 않다.",
+"tip": "과여자 동기조상기는 콘덴서처럼 진상(앞선) 전류를 흘려 전압강하를 줄여요. '위상이 뒤진 전류'는 부족여자 쪽 설명이라 오답!"
+},
+{
+"no": 43,
+"subj": "3 전기기기",
+"q": "직류발전기의 부하포화곡선이 나타내는 관계로 옳은 것은?",
+"ch": [
+"부하전류와 단자전압",
+"계자전류와 단자전압",
+"부하전류와 유기기전력",
+"계자전류와 부하전류"
+],
+"ans": 2,
+"e": "직류발전기의 부하포화곡선은 정격전류를 흘린 부하 상태에서 계자전류를 변화시키며 측정한 계자전류와 단자전압의 관계를 나타낸다. 따라서 정답은 계자전류와 단자전압이다.",
+"tip": "부하포화곡선은 부하를 건 상태에서 계자전류-단자전압 관계. 무부하포화곡선(계자전류-유기기전력)과 세로축이 단자전압이냐 기전력이냐로 갈려요."
+},
+{
+"no": 44,
+"subj": "3 전기기기",
+"q": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>60</mn><mo stretchy=\"false\">[</mo><mi>H</mi><mi>z</mi><mo stretchy=\"false\">]</mo></mrow></math>, 6극, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>10</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>W</mi><mo stretchy=\"false\">]</mo></mrow></math>인 유도전동기가 슬립 5[%]로 운전할 때 2차 동손이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>500</mn><mo stretchy=\"false\">[</mo><mi>W</mi><mo stretchy=\"false\">]</mo></mrow></math>이다. 이 전동기의 전부하 시 토크<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>N</mi><mo>&#x0002E;</mo><mi>m</mi><mo stretchy=\"false\">]</mo></mrow></math>는?",
+"ch": [
+"약 8.5",
+"약 41.8",
+"약 4.3",
+"약 83.7"
+],
+"ans": 4,
+"e": "<p>전부하 시 토크는 <b>약 83.7[N·m]</b>이다.</p><p><b>동기속도</b>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>120</mn><mo>&#x000D7;</mo><mn>60</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>1200</mn><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이다.<br>슬립 5%에서 2차입력(회전자입력)은 출력을 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>로 나눈 값이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10000</mn></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>0.05</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>10526</mn><mo stretchy=\"false\">[</mo><mi>&#x00057;</mi><mo stretchy=\"false\">]</mo></mrow></math>이다(이때 2차동손은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>&#x000D7;</mo><mi>s</mi><mo>&#x02248;</mo><mn>526</mn><mo stretchy=\"false\">[</mo><mi>&#x00057;</mi><mo stretchy=\"false\">]</mo></mrow></math>로 주어진 500W와 근사한다).<br><b>토크</b>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>9.55</mn><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><mrow><msub><mi>N</mi><mi>s</mi></msub></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>9.55</mn><mo>&#x000D7;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10526</mn></mrow><mrow><mn>1200</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>83.7</mn><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">N</mi><mo>&#x000B7;</mo><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이다.</p>",
+"tip": "토크는 2차 입력을 동기 각속도로 나눠요 — P₂=10000/(1−0.05)≈10526W, Ns=1200rpm이라 ωs=125.7rad/s → 83.7N·m. 출력 10kW를 그대로 나누면 79.6으로 어긋나요."
+},
+{
+"no": 45,
+"subj": "3 전기기기",
+"q": "이상적인 변압기의 무부하에서 위상관계로 옳은 것은?",
+"ch": [
+"인가전압은 1차 유기기전력 보다 90° 앞선다.",
+"1차 유기기전력과 2차 유기기전력의 위상은 반대이다.",
+"자속은 인가전압 보다 90° 앞선다.",
+"자속과 여자전류는 동위상이다."
+],
+"ans": 4,
+"e": "이상적인 변압기의 무부하 상태에서 여자전류는 철심의 자화 특성(인덕턴스)에 의해서만 결정되는 순수 자화전류이므로, 이를 만드는 자속과 여자전류는 서로 동위상이 된다. 인가전압은 유기기전력과 크기가 같고 위상도 같으며, 자속은 인가전압보다 90° 뒤진다. 따라서 정답은 자속과 여자전류는 동위상이다이다.",
+"tip": "이상 변압기 무부하에서 자속과 여자전류는 동위상. 인가전압과 자속의 90° 관계, 1·2차 기전력의 위상 관계까지 함께 정리해 두세요."
+},
+{
+"no": 46,
+"subj": "3 전기기기",
+"q": "<p>무부하 상태의 긴 송전선로에 접속된 동기발전기에서, 계자를 따로 여자하지 않았는데도 단자전압이 정격을 넘어 계속 올라가는 현상이 나타났다. 이 현상이 일어나는 직접적인 원인으로 옳은 것은?</p>",
+"ch": [
+"<p>계자권선의 온도가 올라가 권선저항이 커지기 때문</p>",
+"<p>부하 측에서 뒤진 무효전력을 과도하게 소비하기 때문</p>",
+"<p>선로의 정전용량 때문에 흐르는 앞선 전류가 증자작용을 하기 때문</p>",
+"<p>전기자 반작용이 감자작용으로 작용하여 주자속이 줄어들기 때문</p>"
+],
+"ans": 3,
+"e": "<p>부하를 걸지 않은 채 긴 선로를 충전하면 선로의 정전용량 때문에 <strong>앞선(진상) 전류</strong>가 흐르고, 이 전류는 계자를 돕는 증자작용을 하여 잔류자기만으로도 전압을 스스로 끌어올린다. 이것이 자기여자현상이므로 원인은 ③이다. 권선저항 상승, 뒤진 무효전력 소비, 감자성 전기자 반작용은 모두 단자전압을 낮추는 쪽으로 작용하므로 원인이 될 수 없다. 실무에서는 분로리액터 설치, 여러 대의 병렬 운전, 동기조상기의 부족여자 운전 등으로 대응한다.</p>",
+"tip": "긴 선로를 무부하로 충전하면 정전용량 때문에 진상전류가 흘러 증자작용 → 잔류자기만으로 전압이 치솟는 자기여자현상. '진상전류=증자'로 기억!"
+},
+{
+"no": 47,
+"subj": "3 전기기기",
+"q": "직류 발전기에서 양호한 정류를 얻기 위한 방법이 아닌것은?",
+"ch": [
+"보상 권선을 설치한다.",
+"보극을 설치한다.",
+"브러시의 접촉 저항을 크게한다.",
+"리액턴스 전압을 크게 한다."
+],
+"ans": 4,
+"e": "정답은 리액턴스 전압을 크게 한다 이다. 보상 권선 설치, 보극 설치, 브러시 접촉저항을 크게 하는 것은 모두 정류를 좋게 하는 방법이지만, 리액턴스 전압은 정류 작용을 방해하는 요인이므로 오히려 작게 해야 양호한 정류를 얻을 수 있다.",
+"tip": "정류를 좋게 하려면 리액턴스 전압을 '작게', 보극·보상권선 설치, 브러시 접촉저항 크게. '리액턴스 전압을 크게'가 정답 자리에 있으면 바로 오답!"
+},
+{
+"no": 48,
+"subj": "3 전기기기",
+"q": "변압기의 전일효율을 최대로 하기 위한 조건으로 옳은 것은?",
+"ch": [
+"전부하 시간이 길수록 철손을 작게 해야 한다.",
+"부하시간과 관계없이 전부하 동손과 철손을 같게 해야 한다.",
+"전부하 시간이 짧을수록 철손을 크게 해야 한다.",
+"전부하 시간이 짧을수록 무부하손을 작게 해야 한다."
+],
+"ans": 4,
+"e": "변압기의 전일효율이 최대가 되는 조건은 하루 동안 발생하는 무부하손(철손)과 부하손(동손)의 합이 최소가 되는 지점에서 결정된다. 전부하로 운전되는 시간이 짧을수록 하루 중 상시 발생하는 무부하손의 비중을 줄여야 총 손실이 최소화되므로 철손(무부하손)을 작게 설계해야 한다.",
+"tip": "전일효율은 하루 손실 합이 최소일 때 최대 — 전부하 시간이 짧을수록 상시 걸리는 무부하손(철손)을 작게 설계해야 해요. '짧으면 철손 작게'가 정답 패턴!"
+},
+{
+"no": 49,
+"subj": "3 전기기기",
+"q": "다음 그림 기호가 나타내는 반도체 소자의 명칭은 무엇인가? <svg width=\"200\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 240\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"125\" cy=\"120\" r=\"48\"/><circle cx=\"125\" cy=\"22\" r=\"4.5\"/><line x1=\"125\" y1=\"26.5\" x2=\"125\" y2=\"105\"/><polygon points=\"100,105 150,105 125,140\" fill=\"currentColor\" stroke=\"none\"/><line x1=\"96\" y1=\"140\" x2=\"154\" y2=\"140\"/><line x1=\"125\" y1=\"140\" x2=\"125\" y2=\"214\"/><circle cx=\"125\" cy=\"218.5\" r=\"4.5\"/><text x=\"110\" y=\"27\" font-family=\"serif\" font-size=\"16\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">A</text><text x=\"110\" y=\"224\" font-family=\"serif\" font-size=\"16\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">K</text><circle cx=\"25\" cy=\"200\" r=\"4.5\"/><line x1=\"29.5\" y1=\"200\" x2=\"72\" y2=\"200\"/><line x1=\"72\" y1=\"200\" x2=\"125\" y2=\"140\"/><text x=\"22\" y=\"182\" font-family=\"serif\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G</text></g></svg>",
+"ch": [
+"SSS",
+"PUT",
+"DIAC",
+"SCR"
+],
+"ans": 4,
+"e": "그림은 애노드(A)와 캐소드(K) 사이에 다이오드 방향의 삼각형 기호가 있고 캐소드 쪽에 게이트(G) 단자가 붙어 있는 3단자 소자로, 단방향으로 도통하는 사이리스터인 SCR의 회로 기호이다. 따라서 정답은 SCR이다.",
+"tip": "A·K 사이 다이오드 기호에 K쪽 게이트 = SCR(단방향). TRIAC은 양방향, DIAC은 게이트 없는 양방향 2단자, PUT은 특이한 4층 구조로 구분!"
+},
+{
+"no": 50,
+"subj": "3 전기기기",
+"q": "직류전동기를 발전기로 동작시켜 전기자에서 발생하는 역기전력을 전원전압보다 크게 하여 전원 쪽으로 되돌려 제동하는 방식은?",
+"ch": [
+"단상제동",
+"직류제동",
+"역전제동",
+"회생제동"
+],
+"ans": 4,
+"e": "정답은 회생제동이다. 회생제동은 전동기를 발전기로 동작시켜 전기자에서 발생하는 역기전력을 전원전압보다 높여 전력을 전원 쪽으로 되돌리면서 제동하는 방식이다.",
+"tip": "역기전력을 전원전압보다 크게 만들어 전력을 전원으로 되돌리는 제동 = 회생제동. 직류제동(저항 소비), 역전제동(회전 반대로)과 구분하세요."
+},
+{
+"no": 51,
+"subj": "3 전기기기",
+"q": "직류 분권전동기를 무부하 상태로 운전하는 중 계자회로가 단선되었을 때 나타나는 현상으로 옳은 것은?",
+"ch": [
+"곧바로 정지한다.",
+"서서히 정지한다.",
+"회전 방향이 반대로 바뀐다.",
+"속도가 급격히 상승하여 위험해진다."
+],
+"ans": 4,
+"e": "분권전동기가 무부하로 운전 중 계자회로가 단선되면 계자자속이 거의 0에 가깝게 감소하고, 역기전력을 유지하기 위해 회전속도가 급격히 상승하는 초과속도 현상이 발생해 매우 위험해진다. 따라서 정답은 속도가 급격히 상승하여 위험해진다이다.",
+"tip": "분권전동기 계자회로가 끊기면 자속이 사라져 N∝1/φ가 폭발 — 무부하에서 특히 위험한 초과속도 현상. '계자 단선=폭주'로 직권전동기의 무부하 폭주와 함께 외우세요."
+},
+{
+"no": 52,
+"subj": "3 전기기기",
+"q": "2대의 정격이 같은 1000[KVA]의 단상변압기의 임피던스 전압이 8[%]와 9[%]이다. 이것을 병렬로 하면 몇[KVA]의 부하를 걸 수 있는가?",
+"ch": [
+"2200",
+"2125",
+"2100",
+"1889"
+],
+"ans": 4,
+"e": "정답은 1889이다. 병렬운전 시 부하전류는 %임피던스 강하에 반비례하여 분담되므로, 임피던스 전압이 낮은 8% 변압기가 먼저 정격전류(1000kVA)에 도달하고, 이때 9% 변압기는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1000</mn><mo>&#x000D7;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>8</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>889</mn><mspace width=\"0.167em\" /><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">A</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>만 분담한다. 따라서 걸 수 있는 전체 부하는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1000</mn><mo>&#x0002B;</mo><mn>889</mn><mo>&#x0003D;</mo><mn>1889</mn><mspace width=\"0.167em\" /><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">A</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이다.",
+"tip": "임피던스가 다른 변압기 병렬은 %Z가 작은 쪽이 먼저 정격에 도달 — 8%가 1000kVA를 지면 9%는 1000×8/9≈889kVA만 분담해 합계 1,889kVA. 용량을 그냥 더하면 2,000이 되는 함정!"
+},
+{
+"no": 53,
+"subj": "3 전기기기",
+"q": "3상 분권 정류자전동기에 속하는 것은?",
+"ch": [
+"톰슨 전동기",
+"데리 전동기",
+"애트킨슨 전동기",
+"시라게 전동기"
+],
+"ans": 4,
+"e": "3상 분권 정류자전동기의 대표적인 예는 시라게(Schrage) 전동기이며, 브러시 이동을 통해 광범위한 속도 제어가 가능하다. 따라서 정답은 시라게 전동기이다.",
+"tip": "3상 분권 정류자전동기 = 시라게 전동기. 톰슨(직권), 데리(단상 분권)와 이름을 짝지어 두면 보기에서 바로 골라져요."
+},
+{
+"no": 54,
+"subj": "3 전기기기",
+"q": "동기 전동기에 관한 설명 중 옳지 않은 것은?",
+"ch": [
+"난조가 일어나기 쉽다.",
+"여자기가 필요하다.",
+"기동 토크가 작다.",
+"역률을 조정할 수 없다."
+],
+"ans": 4,
+"e": "동기전동기는 계자전류(여자)를 조정하여 역률을 진상에서 지상까지 자유롭게 조정할 수 있다는 것이 큰 특징이다. 따라서 역률을 조정할 수 없다는 설명은 틀렸으며",
+"tip": "동기전동기는 여자 조정으로 역률을 진상~지상 자유롭게 — '역률 조정 불가'가 틀린 보기. 난조·여자기 필요·기동토크 작음은 모두 옳은 특징이에요."
+},
+{
+"no": 55,
+"subj": "3 전기기기",
+"q": "어느 직류 직권전동기를 전부하로 돌렸더니 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1200</mn><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이었다. 부하가 가벼워져 축에 걸리는 토크가 전부하 때의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>4</mn><mn>9</mn></mfrac></mstyle></mrow></math>로 줄었다면 회전속도는 약 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이 되겠는가? (단, 자기회로는 포화되지 않으며 전기자 저항강하는 무시한다.)",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>800</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2700</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1200</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1800</mn></mrow></math>"
+],
+"ans": 4,
+"e": "<p>직권기는 계자권선이 전기자와 직렬로 이어져 있어 자속이 전기자전류를 따라 움직인다. 포화되기 전이라면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003A6;</mi><mo>&#x0221D;</mo><msub><mi>I</mi><mi>a</mi></msub></mrow></math>이므로 토크는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mi>k</mi><mi>&#x003A6;</mi><msub><mi>I</mi><mi>a</mi></msub><mo>&#x0221D;</mo><msubsup><mi>I</mi><mi>a</mi><mrow><mn>2</mn></mrow></msubsup></mrow></math>가 되고, 속도는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>N</mi><mo>&#x0221D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>E</mi></mrow><mrow><mi>&#x003A6;</mi></mrow></mfrac></mstyle><mo>&#x0221D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>I</mi><mi>a</mi></msub></mrow></mfrac></mstyle></mrow></math>가 된다.</p><p>토크가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>4</mn><mn>9</mn></mfrac></mstyle></mrow></math>로 줄었으니 전류는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>4</mn><mn>9</mn></mfrac></mstyle></mrow></msqrt><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle></mrow></math>배가 되고, 속도는 그 역수인 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle></mrow></math>배로 올라간다. 따라서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>1200</mn><mo>&#x000D7;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><mo>&#x0003D;</mo><mn>1800</mn><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">m</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math>이다.</p><p>독립 역산 — 답에서 거슬러 가면 속도비가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1800</mn></mrow><mrow><mn>1200</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math>이므로 전류비는 그 역수인 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle></mrow></math>이고, 토크는 전류의 제곱을 따르니 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>4</mn><mn>9</mn></mfrac></mstyle></mrow></math>로 처음 조건이 그대로 복원된다. 두 양만 묶어 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>T</mi><mo>&#x0221D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>N</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow></math>로 보아도 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1200</mn></mrow><mrow><mn>1800</mn></mrow></mfrac></mstyle><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>4</mn><mn>9</mn></mfrac></mstyle></mrow></math>로 같은 값이 나온다.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>800</mn></mrow></math>은 전류비 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle></mrow></math>을 그대로 속도비로 쓴 값, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2700</mn></mrow></math>은 토크비의 역수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>9</mn><mn>4</mn></mfrac></mstyle></mrow></math>를 속도비로 본 값, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1200</mn></mrow></math>은 분권기처럼 속도가 거의 그대로라고 본 값이다.</p><p>이 관계 때문에 직권기는 부하가 아주 가벼워지면 속도가 위험할 만큼 치솟는다. 벨트가 벗겨져 무부하가 되는 일이 없도록 축을 직결하는 까닭이 여기에 있다.</p>",
+"tip": "직권기 토크 4/9배 → 전류 2/3배 → 속도 3/2배 → 1,800rpm. '토크는 전류 제곱, 속도는 전류에 반비례'라는 두 줄로 끝나는 문제!"
+},
+{
+"no": 56,
+"subj": "3 전기기기",
+"q": "보통 농형에 비하여 2중 농형 전동기의 특징인 것은?",
+"ch": [
+"손실이 적다.",
+"슬립이 크다.",
+"최대 토크가 크다.",
+"기동 토크가 크다."
+],
+"ans": 4,
+"e": "2중 농형 전동기는 기동 시 저항이 큰 외측 도체가 주로 작동하여 큰 기동토크를 내고, 기동 후에는 저항이 작은 내측 도체가 주로 작동하는 구조로, 보통 농형에 비해 기동토크가 크고 기동전류는 작다는 장점이 있다. 따라서 정답은 기동 토크가 크다이다.",
+"tip": "2중 농형은 기동 시 바깥쪽 고저항 도체가 일해 기동토크가 크고, 운전 시 안쪽 저저항 도체가 일해 효율이 좋아요. '기동토크 크고 기동전류 작다'가 핵심!"
+},
+{
+"no": 57,
+"subj": "3 전기기기",
+"q": "1차전압 6600V, 2차전압 220V, 주파수 60Hz, 1차권수 1000회의 변압기가 있다. 최대 자속은 약 몇 Wb인가?",
+"ch": [
+"0.030",
+"0.032",
+"0.020",
+"0.025"
+],
+"ans": 4,
+"e": "정답은 0.025 이다. 변압기의 유기기전력 공식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>4.44</mn><mi>f</mi><msub><mi>N</mi><mn>1</mn></msub><msub><mi>&#x003A6;</mi><mi>m</mi></msub></mrow></math>에서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003A6;</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>E</mi><mn>1</mn></msub></mrow><mrow><mn>4.44</mn><mi>f</mi><msub><mi>N</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>6600</mn></mrow><mrow><mn>4.44</mn><mo>&#x000D7;</mo><mn>60</mn><mo>&#x000D7;</mo><mn>1000</mn></mrow></mfrac><mo>&#x02248;</mo><mn>0.0248</mn></mrow></math>[Wb]로 약 0.025[Wb]가 된다.",
+"tip": "E=4.44fNΦm에서 Φm=E/(4.44fN) — 6600/(4.44×60×1000)≈0.025Wb. 4.44와 10³(N)을 한 번에 계산기에 넣으면 실수가 줄어요."
+},
+{
+"no": 58,
+"subj": "3 전기기기",
+"q": "3상 농형 유도전동기에서 리액터기동에 쓰이는 리액터 대신 저항을 접속하여 기동전류를 제한하고, 정상속도에 가까워지면 저항기를 단락시켜 운전하는 기동법은?",
+"ch": [
+"기동보상기법",
+"전전압 기동법",
+"Y-△ 기동법",
+"1차 저항 기동법"
+],
+"ans": 4,
+"e": "3상 농형 유도전동기에서 리액터 대신 저항을 기동 시 1차 측에 직렬로 넣어 기동전류를 제한하고, 속도가 정상속도에 가까워지면 저항을 단락시켜 전전압 운전으로 전환하는 방식을 1차 저항 기동법이라 한다.",
+"tip": "리액터 대신 저항을 1차에 직렬로 넣고 속도가 오르면 단락 = 1차 저항 기동법. 리액터기동과 구조가 같고 소자만 다르다고 이해하면 쉬워요."
+},
+{
+"no": 59,
+"subj": "3 전기기기",
+"q": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>3</mn></mrow></math>상 동기발전기를 계통에 연계할 때 정태 안정 극한전력을 키워 안정도를 높이려 한다. 이를 위한 조치로 알맞은 것은?",
+"ch": [
+"회전자의 관성 모멘트를 되도록 작게 잡는다.",
+"정격 부하에서의 동기 리액턴스를 낮게 설계한다.",
+"단락비가 작은 기계를 골라 쓴다.",
+"여자 장치의 응답을 느리게 하여 단자전압을 완만히 변화시킨다."
+],
+"ans": 2,
+"e": "발전기가 계통에 실어 보낼 수 있는 전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>E</mi><mspace width=\"0.167em\" /><mi>V</mi></mrow><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></mfrac></mstyle><mi>sin</mi><mi>&#x003B4;</mi></mrow></math>이므로, 동기 리액턴스 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></math>가 작을수록 같은 위상차에서 더 큰 전력을 보내고 극한전력도 커진다. 그래서 ②가 맞다.<br>①은 거꾸로다. 회전 부분이 무거워 관성이 클수록 사고 중 가속·감속이 느려져 탈조까지 여유가 생긴다. ③도 반대인데, 단락비가 큰 기계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow></math>가 작아 안정도에 유리하다. ④ 역시 반대로, 여자 응답이 빠른 속응 여자 방식이라야 고장 중 단자전압을 재빨리 끌어올려 동기화력을 지킬 수 있다.",
+"tip": "정태 안정 극한전력 P=EV/Xs·sinδ — Xs를 작게, 관성은 크게, 단락비는 크게, 여자는 빠르게. 보기에서 '작게'와 '크게'가 뒤집혀 나오는 게 단골이에요."
+},
+{
+"no": 60,
+"subj": "3 전기기기",
+"q": "일반적으로 회전계자형으로 제작하는 전기기계는?",
+"ch": [
+"회전변류기",
+"유도발전기",
+"직류발전기",
+"동기발전기"
+],
+"ans": 4,
+"e": "정답은 동기발전기이다. 동기발전기는 대전류가 흐르는 전기자를 고정자에 두고 계자를 회전자로 하는 회전계자형이 일반적이며, 절연과 냉각, 대전류 인출이 쉬운 것이 장점이다.",
+"tip": "동기발전기는 계자를 회전자에 두는 회전계자형 — 대전류가 흐르는 전기자를 고정자에 두어 절연·냉각·인출이 쉬워요. 직류기는 회전전기자형!"
+},
+{
+"no": 61,
+"subj": "4 회로이론·제어",
+"q": "다음 개루프 전달함수의 근궤적에서 점근선이 실수축과 만나는 교차점은? <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 130\" width=\"100%\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"512\" height=\"122\"/><text x=\"58.0\" y=\"72.0\" font-size=\"20\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">G(s)H(s) =</text><text x=\"356.0\" y=\"54.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">K(s+3)</text><line x1=\"252.0\" y1=\"64.0\" x2=\"460.0\" y2=\"64.0\"/><text x=\"356.0\" y=\"96.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">s<tspan font-size=\"13\" dy=\"-7\">2</tspan><tspan font-size=\"20\" dy=\"7\">(s+1)(s+3)(s+4)</tspan></text></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 2,
+"e": "분모의 (s+3) 인자가 분자의 (s+3)과 상쇄되므로 실질적인 극점은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mn>0</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mo>&#x02212;</mo><mn>4</mn></mrow></math>(4개)이고 영점은 없다. 점근선의 교차점은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mtext>극점</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mtext>영점</mtext><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>P</mi><mo>&#x02212;</mo><mi>Z</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>0</mn><mo>&#x0002B;</mo><mn>0</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mn>4</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle></mrow></math>가 되어 정답은 -5/4이다.",
+"tip": "분자와 분모에 같은 (s+3)이 있으면 먼저 약분! 그러면 극 4개(0,0,−1,−4), 영점 0개라 σ=−5/4. 약분을 놓치면 −5/3으로 가는 함정이 기다려요."
+},
+{
+"no": 62,
+"subj": "4 회로이론·제어",
+"q": "Z 변환법을 사용한 샘플치 제어계가 안정되려면 1 + GH(Z) = 0 의 근의 위치는?",
+"ch": [
+"|Z|=1인 단위 원밖에 존재하여야 한다.",
+"|Z|=1인 단위 원내에 존재하여야 한다.",
+"Z 평면의 좌반면에 존재하여야 한다.",
+"Z 평면의 우반면에 존재하여야 한다."
+],
+"ans": 2,
+"e": "정답은 |Z|=1인 단위 원내에 존재하여야 한다이다. Z변환된 샘플치 제어계의 안정조건은 특성방정식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>G</mi><mi>H</mi><mo stretchy=\"false\">&#x00028;</mo><mi>Z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>의 근이 모두 z평면의 단위원 내부에 있어야 하는 것이며, 이는 연속계에서 근이 s평면의 좌반면에 있어야 하는 조건에 대응한다.",
+"tip": "z평면에서는 단위원 안(|z|&lt;1)이 안정 — s평면 좌반면의 대응이에요. 'z는 원 안'이라는 그림 하나만 기억하면 돼요."
+},
+{
+"no": 63,
+"subj": "4 회로이론·제어",
+"q": "그림의 신호흐름선도에서 특성방정식의 근을 구하면? <br> <svg width=\"620\" height=\"225\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 225\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"><defs><marker id=\"a73\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" stroke=\"none\"/></marker></defs><circle cx=\"45\" cy=\"55\" r=\"11\"/><circle cx=\"182\" cy=\"55\" r=\"11\"/><circle cx=\"320\" cy=\"55\" r=\"11\"/><circle cx=\"460\" cy=\"55\" r=\"11\"/><circle cx=\"595\" cy=\"55\" r=\"11\"/><path d=\"M56,55 H171\"/><path d=\"M105.5,55 H113.5\" marker-end=\"url(#a73)\"/><path d=\"M193,55 H309\"/><path d=\"M243,55 H251\" marker-end=\"url(#a73)\"/><path d=\"M331,55 H449\"/><path d=\"M382,55 H390\" marker-end=\"url(#a73)\"/><path d=\"M471,55 H584\"/><path d=\"M519.5,55 H527.5\" marker-end=\"url(#a73)\"/><text x=\"113\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"251\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G<tspan font-size=\"10\" dy=\"4.2\">1</tspan></text><text x=\"390\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G<tspan font-size=\"10\" dy=\"4.2\">2</tspan></text><text x=\"527\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"45\" y=\"95\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">R(s)</text><path d=\"M460,66 C466,148 314,148 320,66\"/><path d=\"M398,128 H388\" marker-end=\"url(#a73)\"/><text x=\"402\" y=\"112\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">H<tspan font-size=\"10\" dy=\"4.2\">1</tspan></text><path d=\"M460,66 C468,205 176,205 184,66\"/><path d=\"M330,171 H320\" marker-end=\"url(#a73)\"/><text x=\"330\" y=\"203\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">H<tspan font-size=\"10\" dy=\"4.2\">2</tspan></text></svg> <div class=\"box\" style=\"border:1px solid;\"> <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><msub><mi>H</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> </div>",
+"ch": [
+"-1,2",
+"-2,-2",
+"-1,-2",
+"1,2"
+],
+"ans": 2,
+"e": "정답은 -2,-2이다. 신호흐름선도의 두 루프이득은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>H</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>H</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>이고 두 루프가 서로 접촉하므로 특성방정식은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x00394;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>4</mn><mi>s</mi><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 되어 근은 중근 -2, -2이다.",
+"tip": "특성방정식 Δ=1−(L₁+L₂)를 세우고 전개 — 1+(s+1)+(s+1)(s+2)=s²+4s+4=(s+2)²이라 중근 −2. 루프이득이 음수라 부호가 +로 바뀌는 걸 놓치지 마세요."
+},
+{
+"no": 64,
+"subj": "4 회로이론·제어",
+"q": "전달함수 G(s)=10/(S<sup>2</sup>＋3S＋2)으로 표시되는 제어 계통에서 직류 이득은 얼마인가?",
+"ch": [
+"2",
+"1",
+"5",
+"3"
+],
+"ans": 3,
+"e": "직류이득은 전달함수에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>을 대입한 값이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn></mrow><mrow><msup><mn>0</mn><mn>2</mn></msup><mo>&#x0002B;</mo><mn>3</mn><mo>&#x000D7;</mo><mn>0</mn><mo>&#x0002B;</mo><mn>2</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>5</mn></mrow></math>이다. 정답은 5이다.",
+"tip": "직류 이득은 s=0 대입 — 10/(0+0+2)=5. 전달함수에 0을 넣는 것만으로 끝나는 보너스 문제!"
+},
+{
+"no": 65,
+"subj": "4 회로이론·제어",
+"q": "다음 그림과 같은 블록선도의 등가 종합 전달함수<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>C</mi><mo>&#x0002F;</mo><mi>R</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>는? <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 265\" width=\"640\" font-family=\"sans-serif\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40,95 H86\"/><polygon points=\"95,95 86,90.5 86,99.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"110\" cy=\"95\" r=\"15\"/><path d=\"M100,85 L120,105\"/><path d=\"M100,105 L120,85\"/><path d=\"M125,95 H166\"/><polygon points=\"175,95 166,90.5 166,99.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"175\" y=\"70\" width=\"80\" height=\"50\"/><path d=\"M255,95 H286\"/><polygon points=\"295,95 286,90.5 286,99.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"310\" cy=\"95\" r=\"15\"/><path d=\"M300,85 L320,105\"/><path d=\"M300,105 L320,85\"/><path d=\"M325,95 H361\"/><polygon points=\"370,95 361,90.5 361,99.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"370\" y=\"70\" width=\"80\" height=\"50\"/><path d=\"M450,95 H481\"/><polygon points=\"490,95 481,90.5 481,99.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"470\" cy=\"95\" r=\"3.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"490\" y=\"70\" width=\"80\" height=\"50\"/><path d=\"M570,95 H596\"/><polygon points=\"605,95 596,90.5 596,99.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"585\" cy=\"95\" r=\"3.5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M585,95 V30\"/><path d=\"M585,30 H310\"/><path d=\"M310,30 V71\"/><polygon points=\"310,80 305.5,71 314.5,71\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M470,95 V215\"/><path d=\"M470,215 H334\"/><polygon points=\"325,215 334,210.5 334,219.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"245\" y=\"190\" width=\"80\" height=\"50\"/><path d=\"M245,215 H110\"/><path d=\"M110,215 V119\"/><polygon points=\"110,110 105.5,119 114.5,119\" fill=\"currentColor\" stroke=\"none\"/><text x=\"20\" y=\"101\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">R</text><text x=\"614\" y=\"101\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">C</text><text x=\"215\" y=\"102\" font-size=\"16\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">G₁</text><text x=\"410\" y=\"102\" font-size=\"16\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">G₂</text><text x=\"530\" y=\"102\" font-size=\"16\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">G₃</text><text x=\"285\" y=\"222\" font-size=\"16\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">G₄</text><text x=\"84\" y=\"76\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">+</text><text x=\"84\" y=\"126\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">−</text><text x=\"284\" y=\"76\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">+</text><text x=\"330\" y=\"76\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"start\">−</text></g></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>4</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>4</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>4</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 3,
+"e": "그림에서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>R</mi></mrow></math>이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow></math>을 지난 신호는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow></math> 출력 지점에서 최종 출력 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi></mrow></math>가 음(−)의 피드백으로 더해지고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow></math> 출력은 다시 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>4</mn></msub></mrow></math>를 거쳐 최초 가합점에 음(−)의 피드백으로 돌아간다. 이 신호흐름을 정리하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>C</mi><mi>R</mi></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>4</mn></msub></mrow></mfrac></mstyle></mrow></math>가 되어, 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>4</mn></msub></mrow></mfrac></mstyle></mrow></math>이다.",
+"tip": "안쪽 루프 G₂G₃를 먼저 묶고 G₄ 피드백을 더하는 구조 — 분모에 G₂G₃와 G₁G₂G₄가 같이 있는 보기를 고르면 돼요. 모양만 눈에 익히면 5초!"
+},
+{
+"no": 66,
+"subj": "4 회로이론·제어",
+"q": "<p>복소 주파수 영역의 함수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>3</mn><mi>s</mi><mo>&#x0002B;</mo><mn>11</mn></mrow><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>6</mn><mi>s</mi><mo>&#x0002B;</mo><mn>13</mn></mrow></mfrac></mstyle></mrow></math>에 대응하는 시간 함수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>는?</p>",
+"ch": [
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mi>cos</mi><mn>2</mn><mi>t</mi><mo>&#x0002B;</mo><mi>sin</mi><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math></p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mi>cos</mi><mn>2</mn><mi>t</mi><mo>&#x02212;</mo><mi>sin</mi><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math></p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>3</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mi>cos</mi><mn>2</mn><mi>t</mi><mo>&#x0002B;</mo><mi>sin</mi><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math></p>",
+"<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mi>cos</mi><mn>3</mn><mi>t</mi><mo>&#x0002B;</mo><mi>sin</mi><mn>3</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math></p>"
+],
+"ans": 1,
+"e": "<p>분모를 완전제곱 꼴로 묶으면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>6</mn><mi>s</mi><mo>&#x0002B;</mo><mn>13</mn><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow></math>이므로 감쇠는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>t</mi></mrow></msup></mrow></math>, 각주파수는 2로 정해진다. 분자를 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>3</mn><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mn>2</mn></mrow></math>로 갈라 두면 앞쪽은 코사인 항, 뒤쪽 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow></math>는 사인 항이 되어 <strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mi>cos</mi><mn>2</mn><mi>t</mi><mo>&#x0002B;</mo><mi>sin</mi><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math></strong>를 얻는다. 계수 3을 괄호 밖으로 빼면 사인 항 크기가 3배로 어긋나고, 3과 2를 맞바꾸면 감쇠와 각주파수가 뒤바뀐다.</p>",
+"tip": "분모 s²+6s+13=(s+3)²+2² → e⁻³ᵗ에 ω=2. 분자를 3(s+3)+2로 쪼개면 3cos2t+sin2t. 완전제곱과 분자 쪼개기 두 기술로 끝나요."
+},
+{
+"no": 67,
+"subj": "4 회로이론·제어",
+"q": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>s</mi><mo>&#x0002B;</mo><mn>15</mn></mrow><mrow><msup><mi>s</mi><mrow><mn>3</mn></mrow></msup><mo>&#x0002B;</mo><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>3</mn><mi>s</mi></mrow></mfrac></mrow></math> 일 때 f(t) 의 최종값은?",
+"ch": [
+"2",
+"3",
+"5",
+"15"
+],
+"ans": 3,
+"e": "정답은 5 이다. 최종값 정리에 의해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mo>lim</mo><mrow><mi>t</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow></msub><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>s</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mi>s</mi><mi>F</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>s</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>s</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>s</mi><mo>&#x0002B;</mo><mn>15</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>s</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>15</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>5</mn></mrow></math>이다.",
+"tip": "최종값 정리는 sF(s)에서 s→0 — s(2s+15)/(s(s²+s+3)) → 15/3=5. 극점이 우반면·허수축에 있으면 최종값 정리를 못 쓰니 그 확인도 잊지 마세요."
+},
+{
+"no": 68,
+"subj": "4 회로이론·제어",
+"q": "근궤적 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>H</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>K</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mrow></math>에서 점근선들이 만나는 교차점은?",
+"ch": [
+"-3",
+"-2",
+"-4",
+"-5"
+],
+"ans": 3,
+"e": "극점은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>(중근), <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></math>로 4개, 영점은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math>으로 1개이다. 점근선의 교차점은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002B;</mo><mn>0</mn><mo>&#x02212;</mo><mn>4</mn><mo>&#x02212;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mn>3</mn></mrow><mrow><mn>4</mn><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>&#x02212;</mo><mn>12</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>4</mn></mrow></math>가 되어 정답은 -4이다.",
+"tip": "점근선 교차점 σ=(Σ극−Σ영점)/(극−영점) = ((0+0−4−5)−3)/(4−1)=−4. 영점 s=3을 '−3'으로 잘못 넣는 실수가 가장 흔해요."
+},
+{
+"no": 69,
+"subj": "4 회로이론·제어",
+"q": "Routh 안정도 판별법에 의한 방법 중 불안정한 제어계의 특성 방정식은?",
+"ch": [
+"s<sup>3</sup>+4s<sup>2</sup>+5s+2=0",
+"s<sup>3</sup>+2s<sup>2</sup>+3s+4=0",
+"s<sup>3</sup>+3s<sup>2</sup>+2s+8=0",
+"s<sup>3</sup>+s<sup>2</sup>+5s+4=0"
+],
+"ans": 3,
+"e": "3차 특성방정식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>a</mi><msup><mi>s</mi><mn>3</mn></msup><mo>&#x0002B;</mo><mi>b</mi><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>c</mi><mi>s</mi><mo>&#x0002B;</mo><mi>d</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 안정하려면 모든 계수가 양수이고 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>b</mi><mi>c</mi><mo>&#x0003E;</mo><mi>a</mi><mi>d</mi></mrow></math>를 만족해야 한다. ③ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>s</mi><mn>3</mn></msup><mo>&#x0002B;</mo><mn>3</mn><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>s</mi><mo>&#x0002B;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>b</mi><mi>c</mi><mo>&#x0003D;</mo><mn>3</mn><mo>&#x000D7;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>6</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>a</mi><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x000D7;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>8</mn></mrow></math>로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>b</mi><mi>c</mi><mo>&#x0003C;</mo><mi>a</mi><mi>d</mi></mrow></math>가 되어 이 조건을 만족하지 못하므로 불안정하며, 나머지 보기는 모두 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>b</mi><mi>c</mi><mo>&#x0003E;</mo><mi>a</mi><mi>d</mi></mrow></math>를 만족해 안정하다.",
+"tip": "3차식 as³+bs²+cs+d가 안정하려면 모든 계수가 양수이고 bc&gt;ad. s³+3s²+2s+8은 bc=6&lt;ad=8이라 불안정 — 곱해서 비교하는 두 줄만 기억!"
+},
+{
+"no": 70,
+"subj": "4 회로이론·제어",
+"q": "그림과 같은 보드선도(이득선도)를 갖는 제어시스템의 전달함수는? <svg width=\"606\" height=\"378\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 606 378\"><g transform=\"scale(0.8)\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke-width=\"1.2\" opacity=\"0.5\"><path d=\"M266 35 V381\"/><path d=\"M383 35 V381\"/><path d=\"M499 35 V381\"/><path d=\"M149.5 121.5 H615.5\"/><path d=\"M149.5 208 H615.5\"/><path d=\"M149.5 294.5 H615.5\"/></g><rect x=\"149.5\" y=\"35\" width=\"466\" height=\"346\" stroke-width=\"1.6\"/><path d=\"M149.5 121.5 H266 L383 208 L499 381\" stroke-width=\"3.6\"/><g fill=\"currentColor\" stroke=\"none\" font-family=\"serif\"><text x=\"149\" y=\"413\" text-anchor=\"middle\" font-size=\"32\">0.1</text><text x=\"266\" y=\"413\" text-anchor=\"middle\" font-size=\"32\">1</text><text x=\"383\" y=\"413\" text-anchor=\"middle\" font-size=\"32\">10</text><text x=\"499\" y=\"413\" text-anchor=\"middle\" font-size=\"32\">100</text><text x=\"616\" y=\"413\" text-anchor=\"middle\" font-size=\"32\">1000</text><text x=\"141\" y=\"46\" text-anchor=\"end\" font-size=\"32\">20</text><text x=\"141\" y=\"133\" text-anchor=\"end\" font-size=\"32\">0</text><text x=\"141\" y=\"219\" text-anchor=\"end\" font-size=\"32\">−20</text><text x=\"141\" y=\"306\" text-anchor=\"end\" font-size=\"32\">−40</text><text x=\"141\" y=\"392\" text-anchor=\"end\" font-size=\"32\">−60</text><text transform=\"translate(73,257) rotate(-90)\" text-anchor=\"middle\" font-size=\"32\">Gain(dB)</text><text x=\"381\" y=\"452\" text-anchor=\"middle\" font-size=\"32\">Frequency(md/s)</text></g></g></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>100</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>10</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>10</mn><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>10</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>10</mn><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 3,
+"e": "이득선도의 절점주파수가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>과 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math>[rad/s]에서 나타나고 그 이후 기울기가 각각 -20, 추가로 -20[dB/dec]씩 꺾이므로 극점이 두 주파수에 하나씩 있다. 저주파(<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C9;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math>)에서 이득이 0[dB]이 되도록 정리하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0.1</mn><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>10</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mrow></math>이다. 따라서 정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>10</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mrow></math>이다.",
+"tip": "보드선도에서 절점주파수가 1과 10이면 극점이 −1, −10에 있고, 저주파 이득 0dB를 맞추면 10/((s+1)(s+10)). '꺾임 주파수=극점'이라는 변환만 하면 끝!"
+},
+{
+"no": 71,
+"subj": "4 회로이론·제어",
+"q": "다음 블록선도의 전체 전달함수는? <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\" width=\"100%\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30.0\" y1=\"80.0\" x2=\"92.0\" y2=\"80.0\"/><polygon points=\"96.0,80.0 86.0,84.6 86.0,75.4\" fill=\"currentColor\" stroke=\"none\"/><text x=\"40.0\" y=\"60.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\">A</text><circle cx=\"118\" cy=\"80\" r=\"18\"/><line x1=\"105.3\" y1=\"67.3\" x2=\"130.7\" y2=\"92.7\"/><line x1=\"105.3\" y1=\"92.7\" x2=\"130.7\" y2=\"67.3\"/><text x=\"97.0\" y=\"58.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\">+</text><text x=\"95.0\" y=\"118.0\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\">&#8722;</text><line x1=\"136.0\" y1=\"80.0\" x2=\"209.0\" y2=\"80.0\"/><polygon points=\"214.0,80.0 204.0,84.6 204.0,75.4\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"215\" y=\"58\" width=\"70\" height=\"44\"/><text x=\"250.0\" y=\"88.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">1</tspan></text><line x1=\"285.0\" y1=\"80.0\" x2=\"369.0\" y2=\"80.0\"/><polygon points=\"374.0,80.0 364.0,84.6 364.0,75.4\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"375\" y=\"58\" width=\"70\" height=\"44\"/><text x=\"410.0\" y=\"88.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">2</tspan></text><line x1=\"445.0\" y1=\"80.0\" x2=\"526.0\" y2=\"80.0\"/><polygon points=\"531.0,80.0 521.0,84.6 521.0,75.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"490\" cy=\"80\" r=\"4.5\" fill=\"currentColor\" stroke=\"currentColor\"/><text x=\"516.0\" y=\"58.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">C</text><line x1=\"490.0\" y1=\"80.0\" x2=\"490.0\" y2=\"200.0\"/><line x1=\"490.0\" y1=\"200.0\" x2=\"361.0\" y2=\"200.0\"/><polygon points=\"356.0,200.0 366.0,195.4 366.0,204.6\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"286\" y=\"178\" width=\"70\" height=\"44\"/><text x=\"321.0\" y=\"208.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Georgia,'Times New Roman',serif\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">3</tspan></text><line x1=\"286.0\" y1=\"200.0\" x2=\"118.0\" y2=\"200.0\"/><line x1=\"118.0\" y1=\"200.0\" x2=\"118.0\" y2=\"108.0\"/><polygon points=\"118.0,102.0 122.6,112.0 113.4,112.0\" fill=\"currentColor\" stroke=\"none\"/></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub><msub><mi>G</mi><mrow><mn>3</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub><msub><mi>G</mi><mrow><mn>3</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub><msub><mi>G</mi><mrow><mn>3</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub><msub><mi>G</mi><mrow><mn>3</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 3,
+"e": "블록선도에서 입력은 궤환신호와 (−)로 합산된 후 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow></math>를 거쳐 출력 C가 되고, C는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow></math>를 거쳐 합산점으로 부궤환된다. 부궤환 전달함수 공식에 의해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>가 되어",
+"tip": "궤환이 음(−)이면 분모가 1+G₁G₂G₃로 플러스 — 1−로 적은 보기는 오답이에요. 순방향 G₁G₂, 궤환 G₃라는 구조를 먼저 읽으세요."
+},
+{
+"no": 72,
+"subj": "4 회로이론·제어",
+"q": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>s</mi><mn>3</mn></msup><mo>&#x0002B;</mo><mn>10</mn><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>4</mn><mi>s</mi><mo>&#x0002B;</mo><mn>20</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 에서 양의 실수부를 갖는 근은 몇 개인가?",
+"ch": [
+"2",
+"1",
+"0",
+"3"
+],
+"ans": 3,
+"e": "정답은 0이다. 루드表를 작성하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>s</mi><mn>1</mn></msup></mrow></math>행의 값이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn><mo>&#x000D7;</mo><mn>4</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x000D7;</mo><mn>20</mn></mrow><mrow><mn>10</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>2</mn></mrow></math>가 되어 제1열이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mo>&#x0002C;</mo><mspace width=\"0.167em\" /><mn>10</mn><mo>&#x0002C;</mo><mspace width=\"0.167em\" /><mn>2</mn><mo>&#x0002C;</mo><mspace width=\"0.167em\" /><mn>20</mn></mrow></math> 모두 양수이므로 부호변화가 없고, 따라서 양의 실수부를 갖는 근은 없다(0개).",
+"tip": "루드 표를 만들어 제1열 부호 변화 개수를 세면 양의 실수부 근의 개수 — s³+10s²+4s+20은 1,10,2,20으로 모두 양수라 0개. 계산이 깔끔하게 떨어지는지로 검산!"
+},
+{
+"no": 73,
+"subj": "4 회로이론·제어",
+"q": "그림에 나타난 논리회로는 어떤 게이트인가?<br> <svg width=\"480\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 150\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M225,19 H304 A53,53 0 0 1 304,125 H225 Z\"/><text x=\"50\" y=\"49\" font-size=\"16\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"50\" y=\"105\" font-size=\"16\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"96\" cy=\"44\" r=\"7\"/><path d=\"M103,44 H207\"/><circle cx=\"214\" cy=\"44\" r=\"7\"/><circle cx=\"96\" cy=\"100\" r=\"7\"/><path d=\"M103,100 H207\"/><circle cx=\"214\" cy=\"100\" r=\"7\"/><path d=\"M357,72 H440\"/><text x=\"450\" y=\"78\" font-size=\"16\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">Y</text></svg>",
+"ch": [
+"NOT",
+"OR",
+"NOR",
+"NAND"
+],
+"ans": 3,
+"e": "정답은 NOR이다. 그림은 두 입력을 각각 버블(반전)시킨 뒤 AND 형태의 게이트로 결합하는 구조로, 드모르간의 정리 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>A</mi></mrow><mo accent=\"true\">&#x02015;</mo></mover><mo>&#x000B7;</mo><mover><mrow><mi>B</mi></mrow><mo accent=\"true\">&#x02015;</mo></mover><mo>&#x0003D;</mo><mover><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi></mrow><mo accent=\"true\">&#x02015;</mo></mover></mrow></math>에 의해 이는 NOR 게이트와 논리적으로 동일하다.",
+"tip": "입력을 버블로 반전해 AND로 묶은 그림은 드모르간으로 A+B 전체 반전 = NOR. NAND는 AND 뒤에 버블이 붙은 모양이라 구분하세요."
+},
+{
+"no": 74,
+"subj": "4 회로이론·제어",
+"q": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>H</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>K</mi></mrow><mrow><mi>s</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>8</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle></mrow></math>로 주어진 계가 있다. 이득 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>K</mi></mrow></math>를 점점 크게 하였을 때 폐루프 극점의 자취가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>j</mi><mi>&#x003C9;</mi></mrow></math>축을 통과하는 순간의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C9;</mi><mo stretchy=\"false\">[</mo><mi>r</mi><mi>a</mi><mi>d</mi><mo>&#x0002F;</mo><mi>s</mi><mo stretchy=\"false\">]</mo></mrow></math>는?",
+"ch": [
+"2.83",
+"4.00",
+"3.46",
+"5.66"
+],
+"ans": 2,
+"e": "<p>특성방정식은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>H</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>에서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>8</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>K</mi><mo>&#x0003D;</mo><msup><mi>s</mi><mn>3</mn></msup><mo>&#x0002B;</mo><mn>10</mn><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>16</mn><mi>s</mi><mo>&#x0002B;</mo><mi>K</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 된다. 자취가 축을 지나는 순간의 근은 순허근이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>j</mi><mi>&#x003C9;</mi></mrow></math>를 넣어 본다.</p><p>대입하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mi>K</mi><mo>&#x02212;</mo><mn>10</mn><msup><mi>&#x003C9;</mi><mn>2</mn></msup><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mi>j</mi><mi>&#x003C9;</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>16</mn><mo>&#x02212;</mo><msup><mi>&#x003C9;</mi><mn>2</mn></msup><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이고, 실수부와 허수부가 각각 0 이어야 하므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>&#x003C9;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>16</mn></mrow></math>, 곧 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>4.00</mn></mrow></math>[rad/s]이며 이때 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000D7;</mo><mn>16</mn><mo>&#x0003D;</mo><mn>160</mn></mrow></math>이다.</p><p>독립 검산 — 라우스 배열의 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>s</mi><mn>1</mn></msup></mrow></math> 행은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn><mo>&#x000D7;</mo><mn>16</mn><mo>&#x02212;</mo><mi>K</mi></mrow><mrow><mn>10</mn></mrow></mfrac></mstyle></mrow></math>이라 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>160</mn></mrow></math>에서 0 이 되고, 그때의 보조방정식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>10</mn><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>160</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mi>j</mi><mn>4</mn></mrow></math>를 주어 앞의 결과와 일치한다. 2.83·3.46·5.66 은 각각 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mn>8</mn></msqrt></mrow></math>·<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>12</mn></mrow></msqrt></mrow></math>·<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msqrt><mrow><mn>32</mn></mrow></msqrt></mrow></math>로, 1차 항 계수를 잘못 잡았을 때 나오는 값이다.</p>",
+"tip": "jω축 통과는 s=jω 대입 후 허수부=0 → ω²=16, ω=4. 실수부에서 K=10ω²=160도 함께 나오니 검산에 활용하세요."
+},
+{
+"no": 75,
+"subj": "4 회로이론·제어",
+"q": "제어계의 과도응답에서 감쇠비란?",
+"ch": [
+"최대 오버슈트를 제2 오버슈트로 나눈 값이다.",
+"제2 오버슈트와 최대 오버슈트를 더한 값이다.",
+"제2 오버슈트와 최대 오버슈트를 곱한 값이다.",
+"제2 오버슈트를 최대 오버슈트로 나눈 값이다."
+],
+"ans": 4,
+"e": "감쇠비(decay ratio)는 과도응답에서 연속된 오버슈트가 줄어드는 비율을 나타내는 지표로, 첫 번째(최대) 오버슈트에 대한 두 번째 오버슈트의 비로 정의된다. 따라서 정답은 제2 오버슈트를 최대 오버슈트로 나눈 값이다이다.",
+"tip": "감쇠비 = 제2오버슈트/최대오버슈트. '최대를 제2로 나눈 값'이 보기에 있으면 뒤집힌 함정이니 작은 값이 분자라고 기억하세요."
+},
+{
+"no": 76,
+"subj": "4 회로이론·제어",
+"q": "그림과 같은 회로의 4단자 정수 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi></mrow></math>는? <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 190\" width=\"400\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><marker id=\"e75\" viewBox=\"0 0 10 10\" refX=\"9.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle cx=\"55\" cy=\"50\" r=\"5\"/><circle cx=\"55\" cy=\"150\" r=\"5\"/><circle cx=\"345\" cy=\"50\" r=\"5\"/><circle cx=\"345\" cy=\"150\" r=\"5\"/><line x1=\"60\" y1=\"50\" x2=\"112\" y2=\"50\"/><polyline points=\"112,50 118.6,50 127.4,42 136.2,58 145.0,42 153.8,58 162.6,42 171.4,50 178,50\"/><line x1=\"178\" y1=\"50\" x2=\"340\" y2=\"50\"/><line x1=\"60\" y1=\"150\" x2=\"340\" y2=\"150\"/><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"62\"/><path d=\"M230,62 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20\"/><line x1=\"230\" y1=\"142\" x2=\"230\" y2=\"150\"/><circle cx=\"230\" cy=\"50\" r=\"3.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"230\" cy=\"150\" r=\"3.2\" fill=\"currentColor\" stroke=\"none\"/><text x=\"145\" y=\"32\" font-size=\"14\" font-family=\"serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">R</text><text x=\"252\" y=\"108\" font-size=\"14\" font-family=\"serif\" font-style=\"italic\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">L</text></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>j</mi><mi>w</mi><mi>L</mi></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>R</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>R</mi></mrow><mrow><mi>j</mi><mi>w</mi><mi>L</mi></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 4,
+"e": "직렬 임피던스 R 다음에 분로(병렬) 임피던스 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>j</mi><mi>&#x003C9;</mi><mi>L</mi></mrow></math>이 연결된 4단자망에서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi></mrow></math>정수는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>R</mi></mrow><mrow><mi>j</mi><mi>&#x003C9;</mi><mi>L</mi></mrow></mfrac></mstyle></mrow></math>가 된다.",
+"tip": "직렬 임피던스 Z 다음에 병렬(분로) 어드미턴스 Y가 오면 A=1+ZY — 여기선 Z=R, Y=1/(jωL)이라 A=1+R/(jωL). 4단자 정수는 Z·Y를 '곱해서 더한다'는 감각으로!"
+},
+{
+"no": 77,
+"subj": "4 회로이론·제어",
+"q": "다음 블록선도의 전달함수는? <svg width=\"480\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 200\" font-family=\"Georgia, serif\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"18.0\" y=\"50.0\" font-size=\"17\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M28 62 H78\"/><path d=\"M80.0 62.0 L70.0 66.0 L70.0 58.0 Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"58.0\" y=\"48.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">+</text><circle cx=\"95\" cy=\"62\" r=\"15\"/><path d=\"M84.4 51.4 L105.6 72.6\"/><path d=\"M105.6 51.4 L84.4 72.6\"/><text x=\"72.0\" y=\"96.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">−</text><path d=\"M110 62 H176\"/><path d=\"M180.0 62.0 L170.0 66.0 L170.0 58.0 Z\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"180\" y=\"40\" width=\"60\" height=\"44\"/><text x=\"210\" y=\"68\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">1</tspan></text><path d=\"M240 62 H314\"/><path d=\"M318.0 62.0 L308.0 66.0 L308.0 58.0 Z\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"318\" y=\"40\" width=\"60\" height=\"44\"/><text x=\"348\" y=\"68\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">2</tspan></text><path d=\"M378 62 H448\"/><path d=\"M456.0 62.0 L446.0 66.0 L446.0 58.0 Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"410.0\" cy=\"62.0\" r=\"4.0\" fill=\"currentColor\" stroke=\"none\"/><text x=\"446.0\" y=\"44.0\" font-size=\"17\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">C</text><path d=\"M410 62 V155 H292\"/><path d=\"M288.0 155.0 L298.0 151.0 L298.0 159.0 Z\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"228\" y=\"133\" width=\"60\" height=\"44\"/><text x=\"258\" y=\"161\" font-size=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-style=\"italic\">G<tspan font-size=\"12\" dy=\"4\">3</tspan></text><path d=\"M228 155 H95 V81\"/><path d=\"M95.0 77.0 L99.0 87.0 L91.0 87.0 Z\" fill=\"currentColor\" stroke=\"none\"/></svg>",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>"
+],
+"ans": 4,
+"e": "정답은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mrow></math> 이다. 블록선도에서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo>&#x0003D;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><msub><mi>G</mi><mn>3</mn></msub><mi>C</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>의 관계가 성립하므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><mi>A</mi></mrow></math>, 즉 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mfrac><mrow><mi>C</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mrow></math>이다.",
+"tip": "C=G₁G₂(A−G₃C)를 그대로 정리하면 C/A=G₁G₂/(1+G₁G₂G₃). 음궤환이면 분모가 플러스라는 것 하나만 지키면 보기 두 개가 지워져요."
+},
+{
+"no": 78,
+"subj": "4 회로이론·제어",
+"q": "비례감도가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2</mn></mrow></math>, 적분시간이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><mo stretchy=\"false\">[</mo><mi>&#x00073;</mi><mo stretchy=\"false\">]</mo></mrow></math>인 비례적분 제어부가 있다. 여기에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>5</mn><mi>t</mi></mrow></math>인 편차 신호가 들어갔을 때 제어부가 내보내는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>는? (단, 출력의 처음 값은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0</mn></mrow></math>이다.)",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>5</mn><mi>t</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>25</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>"
+],
+"ans": 3,
+"e": "<p>이 제어부의 입출력 관계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>K</mi><mi>p</mi></msub><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x0007B;</mo><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac></mstyle><mstyle displaystyle=\"true\" scriptlevel=\"0\"><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mi>t</mi></mrow></msubsup><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C4;</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>&#x003C4;</mi><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x0007D;</mo></mstyle></mrow></mrow></math>다. 적분시간이 나누는 자리에 들어간다는 점이 요점이다.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mi>t</mi></mrow></msubsup><mn>5</mn><mi>&#x003C4;</mi><mspace width=\"0.167em\" /><mi>d</mi><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>2.5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>5</mn><mi>t</mi><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>2.5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>2</mn><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>5</mn><mi>t</mi><mo>&#x0002B;</mo><mn>0.5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow><mo>&#x0003D;</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>가 된다.</p><p>독립 역산 — 라플라스 쪽으로 확인하면 전달함수가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>Y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>X</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>2</mn><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn><mi>s</mi></mrow></mfrac></mstyle><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow></math>, 입력이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>X</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn></mrow><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>Y</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10</mn></mrow><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>s</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mstyle></mrow></math>이고 역변환하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>10</mn><mi>t</mi><mo>&#x0002B;</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>로 같다. 또 얻은 답을 미분한 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mi>y</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mn>2</mn><mi>t</mi><mo>&#x0002B;</mo><mn>10</mn></mrow></math>에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>을 넣으면 비례 항의 기울기 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>K</mi><mi>p</mi></msub><mo>&#x000D7;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>10</mn></mrow></math>이 그대로 나온다.</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac></mrow></math>를 빼먹은 값, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>25</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>10</mn><mi>t</mi></mrow></math>는 나누는 대신 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow></math>를 곱한 값, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>5</mn><mi>t</mi></mrow></math>는 비례 항에만 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>K</mi><mi>p</mi></msub></mrow></math>를 빠뜨린 값이다.</p>",
+"tip": "PI 제어는 y=Kp(x+1/Ti∫x dt) — 적분시간 Ti가 '나누는 자리'에 들어가요. ∫5τdτ=2.5t², 1/5을 곱해 0.5t²가 되고 ×2 → t²+10t."
+},
+{
+"no": 79,
+"subj": "4 회로이론·제어",
+"q": "2차계 전달함수가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>&#x003C9;</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003B6;</mi><msub><mi>&#x003C9;</mi><mi>n</mi></msub><mi>s</mi><mo>&#x0002B;</mo><msubsup><mi>&#x003C9;</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></math>인 제어계의 단위 임펄스응답은? (단, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003B6;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><msub><mi>&#x003C9;</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>이다.)",
+"ch": [
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msup><mi>t</mi><mn>2</mn></msup></mrow></math>",
+"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>t</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math>"
+],
+"ans": 4,
+"e": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003B6;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>&#x003C9;</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>을 대입하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></math>이 되어 임계제동 상태가 된다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></math>의 역라플라스 변환은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>t</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math>이므로 단위 임펄스응답은 ④ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>t</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math>이다.",
+"tip": "ζ=1, ωn=1이면 G(s)=1/(s+1)²이라 임펄스응답이 t·e⁻ᵗ. 겹친 극점이면 t가 앞에 붙는다는 라플라스 기본쌍만 기억하세요."
+},
+{
+"no": 80,
+"subj": "4 회로이론·제어",
+"q": "대공포의 포신제어에 해당하는 제어방식은?",
+"ch": [
+"프로그램 제어",
+"비율제어",
+"정치제어",
+"추종제어"
+],
+"ans": 4,
+"e": "정답은 추종제어이다. 대공포나 미사일 발사대처럼 목표물의 움직임을 따라 제어량이 임의로 시시각각 변화하는 추적 제어는 추종제어의 대표적인 예이다.",
+"tip": "대공포·미사일 발사대처럼 움직이는 목표를 따라가면 추종제어. 정치(일정)·프로그램(시간계획)·비율(비례관계)과 예시로 구분하세요."
+},
+{
+"no": 81,
+"subj": "5 전기설비",
+"q": "풍력발전기에 시설하는 피뢰설비에 관한 설명으로 틀린 것은?",
+"ch": [
+"전력기기에는 비닐시스케이블, 내뢰변압기 및 서지보호장치를 적용하여야 한다.",
+"풍력터빈에 설치하는 인하도선은 부식에 강한 금속선으로서 뇌격전류를 안전하게 흘려보낼 수 있을 만큼 충분한 굵기를 가져야 하며, 가능한 한 직선으로 시설할 것",
+"풍력터빈에 설치한 피뢰설비(리셉터, 인하도선 등)의 기능이 저하되어 다른 기능에 영향을 미치지 않도록 할 것",
+"제어기기에는 광케이블과 포토커플러를 적용하여야 한다."
+],
+"ans": 1,
+"e": "<p>전력기기에 금속시스케이블이 아닌 <b>비닐시스케이블</b>을 적용한다는 설명이 틀렸다. 비닐 등 절연재질의 시스는 <b>전자차폐 효과</b>가 없기 때문이다.</p><p>풍력발전설비의 피뢰설비에 관한 규정에서 전력기기는 낙뢰 서지로부터 보호하기 위해 <b>금속시스케이블</b>, 내뢰변압기 및 서지보호장치를 적용하도록 하고 있다.</p><ul><li>인하도선을 가능한 직선으로 시설하는 것: 옳은 설명이다.</li><li>피뢰설비의 기능 저하가 다른 기능에 영향을 주지 않도록 하는 것: 옳은 설명이다.</li><li>제어기기에 광케이블과 포토커플러를 적용하는 것: 옳은 설명이다.</li></ul>",
+"tip": "풍력 피뢰설비에서 전력기기는 '금속'시스케이블 + 내뢰변압기 + SPD — 비닐시스는 전자차폐 효과가 없어 오답. 제어기기는 광케이블·포토커플러!"
+},
+{
+"no": 82,
+"subj": "5 전기설비",
+"q": "금속덕트공사에 의한 저압 옥내배선에서, 금속덕트에 넣는 전선의 단면적 합계는 일반적으로 덕트 내부 단면적의 몇 [%] 이하이어야 하는가? (단, 전광표시장치나 이와 유사한 장치 또는 제어회로 등의 배선만 넣는 경우는 제외한다.)",
+"ch": [
+"20",
+"40",
+"50",
+"30"
+],
+"ans": 1,
+"e": "정답은 20이다. 금속덕트공사에서 전선의 단면적 합계는 덕트 내부 단면적의 20% 이하로 하여야 한다(전광표시장치나 제어회로 등의 배선만 넣는 경우는 50% 이하까지 허용된다).",
+"tip": "금속덕트 안 전선 단면적 합계는 덕트 내부 단면적의 20% 이하(전광표시·제어회로만이면 50%). 20과 50 두 숫자만 구분하면 돼요."
+},
+{
+"no": 83,
+"subj": "5 전기설비",
+"q": "특고압 가공전선로의 경간은 지지물이 철탑인 경우 몇[m] 이하이어야 하는가? (단, 단주가 아닌 경우이다.)",
+"ch": [
+"600",
+"700",
+"400",
+"500"
+],
+"ans": 1,
+"e": "정답은 600[m]이다. 한국전기설비규정에 따르면 특고압 가공전선로의 지지물이 철탑(단주 제외)인 경우 표준 경간은 600m 이하로 하여야 한다.",
+"tip": "특고압 가공전선로의 표준 경간 — 철탑(단주 제외) 600m. 고압보안공사의 철탑 400m와 숫자가 다르니 문제의 공사 종류를 먼저 확인!"
+},
+{
+"no": 84,
+"subj": "5 전기설비",
+"q": "시가지에 시설하는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>22.9</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>V</mi><mo stretchy=\"false\">]</mo></mrow></math> 특고압 가공전선에 경동연선을 사용할 경우, 단면적은 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>m</mi><msup><mi>m</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow></math> 이상이어야 하는가?",
+"ch": [
+"200",
+"55",
+"100",
+"150"
+],
+"ans": 2,
+"e": "시가지에 시설하는 사용전압 100kV 미만의 특고압 가공전선로에 경동연선을 사용하는 경우 그 단면적은 55mm² 이상이어야 한다.<br>정답은 55이다.",
+"tip": "시가지를 지나는 100kV 미만 특고압 가공전선의 경동연선은 55mm² 이상. '시가지·경동연선 = 55'로 숫자 하나만 기억하세요."
+},
+{
+"no": 85,
+"subj": "5 전기설비",
+"q": "주택의 전기저장장치의 축전지에 접속하는 부하 측 옥내배선을 사람이 접촉할 우려가 없도록 케이블배선에 의하여 시설하고 전선에 적당한 방호장치를 시설한 경우 주택의 옥내전로의 대지전압은 직류 몇 V 까지 적용할 수 있는가? (단, 전로에 지락이 생겼을 때 자동적으로 전로를 차단하는 장치를 시설한 경우이다.)",
+"ch": [
+"300",
+"600",
+"400",
+"150"
+],
+"ans": 2,
+"e": "한국전기설비규정(전기저장장치의 시설)에 따르면, 이차전지를 이용한 전기저장장치의 부하측 옥내배선을 사람이 접촉할 우려가 없도록 케이블배선으로 시설하고 지락 시 자동으로 전로를 차단하는 장치를 설치한 경우, 주택의 옥내전로 대지전압은 직류 600[V]까지 적용할 수 있다. 따라서 정답은 600이다.",
+"tip": "주택 전기저장장치 부하 측을 케이블배선+방호장치+지락 시 자동차단으로 시설하면 대지전압 직류 600V까지 허용. 직류라서 600V라는 걸 놓치지 마세요."
+},
+{
+"no": 86,
+"subj": "5 전기설비",
+"q": "제2종 특고압 보안공사의 기준으로 틀린 것은?",
+"ch": [
+"특고압 가공전선은 연선일 것",
+"지지물이 A종 철주일 경우 그 경간은 150[m] 이하일 것",
+"지지물이 목주일 경우 그 경간은 100[m] 이하일 것",
+"지지물로 사용하는 목주의 풍압하중에 대한 안전율은 2 이상일 것"
+],
+"ans": 2,
+"e": "<p>지지물이 A종 철주일 경우 경간을 150[m] 이하라고 한 설명이 틀렸다. 규정의 <b>100[m]</b>를 150[m]로 잘못 적은 것이다.</p><p>제2종 특고압 보안공사에서 지지물 종류별 <b>경간 제한</b>은 목주·A종 철주·A종 철근콘크리트주가 100[m] 이하, B종 철주·B종 철근콘크리트주가 200[m] 이하, 철탑이 400[m] 이하이다.</p><ul><li>목주 경간 100[m] 이하: 규정과 일치한다.</li><li>목주의 풍압하중에 대한 안전율 2 이상: 규정과 일치한다.</li><li>특고압 가공전선은 연선일 것: 규정과 일치한다.</li></ul><p>참고로 <b>제1종 특고압 보안공사</b>에서는 목주·A종 지지물 자체를 사용할 수 없다는 점이 제2종과 구별된다.</p>",
+"tip": "제2종 특고압 보안공사 경간: 목주·A종 철주·A종 철근콘크리트주 100m, B종 200m, 철탑 600m. A종을 150m로 부풀린 보기가 정답 자리예요."
+},
+{
+"no": 87,
+"subj": "5 전기설비",
+"q": "한국전기설비규정(KEC)에서 정한 고압 옥내배선 시설 방법으로 옳은 것은?",
+"ch": [
+"애자공사에서 전선 지지점 사이의 거리를 2[m] 이하로 시설하였다.",
+"케이블배선 또는 케이블트레이 배선으로 시설하였다.",
+"금속관공사로 시설하였다.",
+"애자공사 시 공칭단면적 2.5[mm²] 이상의 연동선을 사용하였다."
+],
+"ans": 2,
+"e": "정답은 케이블배선 또는 케이블트레이 배선으로 시설하였다 이다. 고압 옥내배선은 애자공사(건조하고 전개된 장소에 한함), 케이블공사, 케이블트레이공사 중 하나로 시설하여야 하며 금속관공사는 인정되지 않으므로, 조건 없이 항상 옳은 시설방법은 케이블배선 또는 케이블트레이배선이다.",
+"tip": "고압 옥내배선은 케이블배선·케이블트레이배선(애자는 건조·전개 장소 한정)으로 — 금속관공사는 고압 옥내배선에 인정되지 않아요."
+},
+{
+"no": 88,
+"subj": "5 전기설비",
+"q": "사용 전압이 154kV인 가공 송전선의 시설에서 전선과 식물과의 이격거리는 몇 m 이상으로 하여야 하는가?",
+"ch": [
+"4.2",
+"3.2",
+"3.6",
+"2.8"
+],
+"ans": 2,
+"e": "<p>전선과 식물의 이격거리는 <b>3.2[m]</b> 이상이다.</p><p>KEC 333.30(특고압 가공전선과 식물의 이격거리)에 따르면 사용전압 60[kV] 이하는 2[m] 이상, 60[kV]를 초과하는 경우에는 2[m]에 60[kV]를 넘는 10[kV] 또는 그 단수마다 0.12[m]를 더한 값 이상으로 한다.</p><p>154[kV]이면 초과분이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>154</mn><mo>&#x02212;</mo><mn>60</mn><mo>&#x0003D;</mo><mn>94</mn><mspace width=\"0.167em\" /><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi></mrow><mo stretchy=\"false\">]</mo></mrow></math> 이므로 단수는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>94</mn></mrow><mrow><mn>10</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mn>9.4</mn><mo>&#x021D2;</mo><mn>10</mn></mrow></math> (<b>단수는 올림</b>)이고, 가산값은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>10</mn><mo>&#x000D7;</mo><mn>0.12</mn><mo>&#x0003D;</mo><mn>1.2</mn><mspace width=\"0.167em\" /><mo stretchy=\"false\">[</mo><mi>&#x0006D;</mi><mo stretchy=\"false\">]</mo></mrow></math> 이다.<br>따라서 이격거리는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1.2</mn><mo>&#x0003D;</mo><mn>3.2</mn><mspace width=\"0.167em\" /><mo stretchy=\"false\">[</mo><mi>&#x0006D;</mi><mo stretchy=\"false\">]</mo></mrow></math> 이다.<br>단수를 버림하여 9로 잡으면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>9</mn><mo>&#x000D7;</mo><mn>0.12</mn><mo>&#x0003D;</mo><mn>3.08</mn></mrow></math> 이 되어 오답이 되므로, 단수는 반드시 올림해야 한다.</p>",
+"tip": "특고압 가공전선과 식물 이격: 60kV 이하 2m, 초과분 10kV마다 0.12m(절상). 154kV → 2+10×0.12=3.2m. 끝수 절상하는 게 포인트!"
+},
+{
+"no": 89,
+"subj": "5 전기설비",
+"q": "<p>한국전기설비규정에 따라 배전선로에 전력보안통신설비를 갖추어야 하는 곳에 대한 설명으로 옳은 것은?</p>",
+"ch": [
+"<p>가공·지중·해저 구간을 아우르는 154[kV] 계통 선로가 대상이다.</p>",
+"<p>원격검침이나 부하감시와 같이 지능형전력망 구축이 필요한 구간도 대상이다.</p>",
+"<p>배전방식으로 폐회로 방식 등을 새로 도입한 개소는 대상에서 빠진다.</p>",
+"<p>분산형 전원이 연계된 22.9[kV] 발전소는 대상에서 빠진다.</p>"
+],
+"ans": 2,
+"e": "<p>배전 쪽에서 통신설비를 갖추어야 하는 곳은 22.9[kV] 계통의 가공·지중·해저 선로 구간, 그 계통에 연계된 분산형 전원 발전소, 배전방식을 새로 바꾼 개소, 그리고 <strong>원격검침이나 부하감시와 같이 지능형전력망 구축이 필요한 구간</strong>이다. 따라서 ②가 옳다. ③·④는 실제로는 모두 시설 대상에 들어가므로 '빠진다'는 설명이 틀렸고, 154[kV]급은 배전이 아니라 송전 쪽 전압계급이어서 ①도 배전선로 항목이 될 수 없다.</p>",
+"tip": "전력보안통신설비 대상은 22.9kV 계통의 가공·지중·해저 구간, 연계된 분산형 전원, 배전방식 변경 개소, 원격검침·부하감시 같은 지능형전력망 구간. '대상에서 빠진다'가 붙은 보기는 대부분 오답!"
+},
+{
+"no": 90,
+"subj": "5 전기설비",
+"q": "목장 등 옥외에서 가축의 탈출 방지를 위해 시설하는 전기울타리의 접지전극과 다른 접지계통의 접지전극 사이 거리는 몇 [m] 이상이어야 하는가?",
+"ch": [
+"2.5",
+"2",
+"1",
+"1.5"
+],
+"ans": 2,
+"e": "정답은 2이다. 목장 등 옥외에 시설하는 전기울타리의 접지전극은 다른 접지계통의 접지전극과 2[m] 이상 이격시켜야 한다.",
+"tip": "전기울타리 접지전극은 다른 접지계통과 2m 이상 이격 — 목장용 전기울타리는 '2m' 하나만 기억하면 되는 규정 문제예요."
+},
+{
+"no": 91,
+"subj": "5 전기설비",
+"q": "사용전압이 154[kV]인 가공 전선로를 제 1종 특고압 보안공사로 시설할 때 사용되는 경동연선의 단면적은 몇 [mm<sup>2</sup>] 이상 이어야 하는가?",
+"ch": [
+"200",
+"150",
+"55",
+"100"
+],
+"ans": 2,
+"e": "한국전기설비규정상 제1종 특고압 보안공사에서 사용전압이 100[kV] 이상 300[kV] 미만인 경우 경동연선은 단면적 150[mm²] 이상이어야 한다. 154[kV]는 이 구간에 해당하므로 정답은 150이다.",
+"tip": "제1종 특고압 보안공사에서 100kV 이상 300kV 미만은 경동연선 150mm² 이상 — 시가지 제2종의 55mm²와 구간·공사로 구분하세요."
+},
+{
+"no": 92,
+"subj": "5 전기설비",
+"q": "고압 가공전선에 관한 다음 설명 중 잘못된 것은?",
+"ch": [
+"고압 가공전선로를 빙설이 많은 지방에 시설하는 경우에는 전선의 적설상 높이를 사람이나 차량의 통행 등에 위험을 주지 않도록 유지해야 한다.",
+"횡단보도교 위에 시설하는 경우에는 노면상 5[m] 이상의 높이로 시설한다.",
+"철도나 궤도를 횡단하는 경우에는 레일면상 6.5[m] 이상의 높이로 시설한다.",
+"고압 가공전선을 수면 위에 시설하는 경우에는 전선의 수면상 높이가 선박의 항해 등에 위험을 주지 않도록 유지해야 한다."
+],
+"ans": 2,
+"e": "정답은 횡단보도교 위에 시설하는 경우에는 노면상 5m 이상의 높이로 시설한다이다. 고압 가공전선이 횡단보도교 위에 시설되는 경우 노면상 높이는 3.5m 이상이면 되므로, 5m 이상이라는 설명은 옳지 않다.",
+"tip": "고압 가공전선 높이: 도로 횡단 6m, 철도·궤도 6.5m, 횡단보도교 위 3.5m. 보도교만 3.5m로 낮다는 게 단골 함정이에요."
+},
+{
+"no": 93,
+"subj": "5 전기설비",
+"q": "고압 가공인입선이 케이블 이외의 것으로서 그 전선의 아래쪽에 위험표시를 하였다면 전선의 지표상 높이는 몇 m 까지로 감할 수 있는가?",
+"ch": [
+"2.5",
+"3.5",
+"5.5",
+"4.5"
+],
+"ans": 2,
+"e": "정답은 3.5[m]이다. 한국전기설비규정에 따르면 고압 가공인입선은 원칙적으로 지표상 5m 이상이어야 하나, 케이블이 아닌 경우라도 전선 아래쪽에 위험표시를 하면 지표상 3.5m까지 감할 수 있다.",
+"tip": "고압 가공인입선은 원칙 5m지만, 케이블이 아니어도 전선 아래쪽에 위험표시를 하면 3.5m까지 낮출 수 있어요. '위험표시 → 3.5m'로 기억!"
+},
+{
+"no": 94,
+"subj": "5 전기설비",
+"q": "애자 사용 공사에 의한 고압 옥내배선에 사용되는 연동선의 최소 굵기는 몇 [mm<sup>2</sup>]인가?",
+"ch": [
+"2.5",
+"6",
+"8",
+"4"
+],
+"ans": 2,
+"e": "애자사용공사에 의한 고압 옥내배선은 공칭단면적 6mm² 이상의 연동선을 사용하여야 한다. 따라서 정답은 6이다.",
+"tip": "애자사용공사로 하는 고압 옥내배선은 6mm² 이상 연동선 — 저압 애자공사의 2.5mm²와 헷갈리지 마세요."
+},
+{
+"no": 95,
+"subj": "5 전기설비",
+"q": "지중전선로에 쓰는 케이블에 압축가스로 압력을 걸어 주는 장치를 시설하려고 한다. 한국전기설비규정이 이 장치에 요구하는 사항으로 옳은 것은?",
+"ch": [
+"압축가스는 부식성만 없으면 되고, 소호 성능을 노려 가연성 가스를 골라 넣어도 된다.",
+"압력관·압력탱크와 압축기는 저마다 최고 사용압력의 1.5배 유압이나 수압을 10분 동안 잇달아 받고도 버티며 새지 않아야 한다.",
+"유압이나 수압으로 시험하기 어려울 때에는 최고 사용압력의 2배 기압을 걸어 시험하는 것으로 갈음한다.",
+"감압밸브가 고장 나 압력이 크게 치솟을 우려가 있는 자동 공급식 장치에서, 안전밸브 대신 최고 사용압력 이하에서 작동하는 안전장치를 두어도 되는 압축기의 한도는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>960</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>P</mi><mi>a</mi><mo stretchy=\"false\">]</mo></mrow></math> 미만이다."
+],
+"ans": 2,
+"e": "압축가스로 케이블에 압력을 가하는 장치는 한국전기설비규정 334.3 이 따로 다룬다.<br>“가”는 압력관·압력탱크·압축기를 저마다 최고 사용압력의 <b>1.5배</b> 유압 또는 수압으로 <b>연속 10분간</b> 시험해 견디고 누설되지 않을 것을 요구하고, 유압·수압으로 시험하기 곤란하면 최고 사용압력의 <b>1.25배 기압</b>으로 대신하게 했다. 이 내용을 그대로 옮긴 ②가 정답이다.<br>①은 “라”와 어긋난다. “라”는 압축가스가 <b>가연성도 부식성도 아닐 것</b>을 못 박고 있으므로, 가연성을 골라 써도 된다는 진술은 성립할 여지가 없다.<br>③은 기압으로 갈음할 때의 배수를 2배로 적었으나 규정값은 1.25배다. 규정보다 큰 배수를 요구 기준이라고 적은 것이어서, 1.25배 시험만 거친 설비가 규정상 적법한 이상 참이 될 수 없다.<br>④는 “마”(2) 단서를 잘못 옮겼다. 안전밸브를 최고 사용압력 이하에서 작동하는 안전장치로 갈음할 수 있는 범위는 압력이 <b>980[kPa] 미만</b>인 압축기까지이므로, 한도를 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>960</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>P</mi><mi>a</mi><mo stretchy=\"false\">]</mo></mrow></math>으로 넓혀 잡으면 980[kPa] 이상 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>960</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>P</mi><mi>a</mi><mo stretchy=\"false\">]</mo></mrow></math> 미만 구간에서 규정이 허용하지 않는 것을 허용하게 되어 거짓이다.<br>같은 조의 나머지도 함께 짚어 두면, “다”는 가압장치에 압축가스나 유압의 압력을 재는 장치를 두도록 했고, “마”(1)은 최고 사용압력이 294[kPa] 이상인 압력관과 압력탱크의 재료·구조에 별도 표준을 걸어 두었다. “나”는 용접 잔류응력이나 나사조임에 따른 무리한 하중이 걸리지 않게 하라는 요구다.",
+"tip": "압축가스 장치의 압력관·압력탱크·압축기는 최고 사용압력의 1.5배 유압(수압)으로 10분간 시험, 유압이 어려우면 1.25배 기압. 1.5와 1.25 두 숫자를 세트로!"
+},
+{
+"no": 96,
+"subj": "5 전기설비",
+"q": "조상설비의 내부고장, 과전류 또는 과전압이 발생한 경우 자동으로 차단하는 장치를 시설해야 하는 분로리액터의 최소 뱅크용량은 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>k</mi><mi>V</mi><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>인가?",
+"ch": [
+"15000",
+"500",
+"10000",
+"12000"
+],
+"ans": 1,
+"e": "한국전기설비규정에 따르면 조상설비 중 분로리액터는 뱅크용량 15,000[kVA] 이상일 때 내부고장, 과전류, 과전압에 대해 자동으로 차단하는 장치를 시설해야 한다. 따라서 정답은 15000이다.",
+"tip": "분로리액터는 뱅크용량 15,000kVA 이상일 때 내부고장·과전류·과전압 자동 차단장치를 시설 — 콘덴서와 달리 리액터에 붙는 큰 숫자가 포인트예요."
+},
+{
+"no": 97,
+"subj": "5 전기설비",
+"q": "가공전선로 지지물에 시설하는 지선이 도로를 횡단하여 시설되는 경우, 지표상 높이는 몇 [m] 이상이어야 하는가?",
+"ch": [
+"5",
+"6",
+"6.5",
+"3"
+],
+"ans": 1,
+"e": "정답은 5[m] 이다. 가공전선로 지지물의 지선이 도로를 횡단하여 시설되는 경우 지표상 높이는 5m 이상이어야 한다.",
+"tip": "지선이 도로를 횡단하면 지표상 5m 이상 — 지선 안전율 2.5, 소선 3가닥 이상과 함께 '지선 3종 세트'로 외우세요."
+},
+{
+"no": 98,
+"subj": "5 전기설비",
+"q": "저압 옥내배선이 약전류전선 등이나 수관･가스관 및 이와 유사한 것과 접근하거나 교차할 때, 애자공사로 시설한다면 저압 옥내배선과 약전류전선 등 또는 수관･가스관 및 이와 유사한 것 사이의 이격거리는 몇 [m] 이상이어야 하는가? (단, 전선은 절연전선을 사용한 경우이다.)",
+"ch": [
+"0.1",
+"0.7",
+"0.3",
+"0.5"
+],
+"ans": 1,
+"e": "한국전기설비규정에 따르면 애자공사에 의한 저압 옥내배선이 절연전선을 사용하는 경우, 약전류전선이나 수관·가스관과 접근·교차할 때 이격거리는 0.1m 이상이면 된다(나전선인 경우는 0.3m 이상). 따라서 정답은 0.1이다.",
+"tip": "애자공사 저압배선과 약전류전선·수관·가스관 이격: 절연전선 0.1m, 나전선 0.3m. 전선 종류에 따라 숫자가 갈리는 게 함정!"
+},
+{
+"no": 99,
+"subj": "5 전기설비",
+"q": "고압 및 특고압 가공전선로로부터 공급을 받는 수용장소의 인입구에 설치해야 하는 것은?",
+"ch": [
+"피뢰기",
+"정류기",
+"분로리액터",
+"동기조상기"
+],
+"ans": 1,
+"e": "고압 및 특고압 가공전선로로부터 공급받는 수용장소의 인입구 또는 이와 근접한 곳에는 낙뢰나 개폐서지 등 이상전압으로부터 설비를 보호하기 위해 피뢰기를 시설하여야 한다. 정답은 피뢰기이다.",
+"tip": "고압·특고압 가공전선로에서 전력을 받는 수용장소 인입구에는 피뢰기 — 인입구·가공지중 접속점은 피뢰기 설치 장소의 단골 세 곳이에요."
+},
+{
+"no": 100,
+"subj": "5 전기설비",
+"q": "직격뢰를 포착하여 뇌전류를 대지로 흘려보내는 것을 목적으로 하며, 돌침·수평도체·메시도체 중 하나 또는 이들을 조합한 형태로 시설하는 것은?",
+"ch": [
+"수뢰부시스템",
+"접지극시스템",
+"인하도선시스템",
+"내부피뢰시스템"
+],
+"ans": 1,
+"e": "정답은 수뢰부시스템이다. 돌침, 수평도체, 메시도체 중 하나 또는 이를 조합한 형태로 시설하여 직격뢰를 포착하고 뇌전류를 대지로 흘려보내는 것을 목적으로 하는 설비가 수뢰부시스템이며, 인하도선시스템은 수뢰부와 접지극을 연결하는 부분, 접지극시스템은 뇌전류를 대지로 방류하는 부분이라는 점에서 구분된다.",
+"tip": "직격뢰를 포착하는 돌침·수평도체·메시도체 = 수뢰부시스템. 인하도선(연결), 접지극(방류), 내부피뢰(설비 보호)와 역할로 구분!"
+}
+]
+}

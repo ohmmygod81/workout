@@ -17,10 +17,11 @@
   var rwcntEl = $('rwcnt'), ntEl = $('nt'), wnEl = $('wn');
   var toolsEl = $('tools'), tnoteEl = $('tnote'), toastEl = $('toast');
 
+  /* v3: 회독 체크 시 보기 선택 리셋 · Skip(쉬운 문제 제외) · 오답 모아보기에서 바로 해결 */
   var SUBJ = [], DATA = {}, IDX = {};
   var S = {
     sid: null, part: {}, ans: {}, y: {}, no: {},
-    rnd: {}, tries: {}, wcnt: {}, wl: {}, wf: 0, wr: 0, mig: 0
+    rnd: {}, tries: {}, wcnt: {}, wl: {}, skip: {}, wf: 0, wr: 0, mig: 0
   };
   var ready = false, saveT = 0, toastT = 0, headH = 190;
 
@@ -38,6 +39,7 @@
         S.tries = o.tries || {};
         S.wcnt = o.wcnt || {};
         S.wl = o.wl || {};
+        S.skip = o.skip || {};
         S.wf = 0;              // 필터는 새로 열 때 항상 ‘전체’로
         S.mig = o.mig ? 1 : 0;
       }
@@ -78,6 +80,12 @@
   function triesOf(sid, no) { return (S.tries[sid] || {})[no] || 0; }
   function wcntOf(sid, no) { return (S.wcnt[sid] || {})[no] || 0; }
   function inWl(sid, no) { return !!((S.wl[sid] || {})[no]); }
+  function inSkip(sid, no) { return !!((S.skip[sid] || {})[no]); }
+  function skipCount(sid) {
+    var m = S.skip[sid] || {}, n = 0;
+    for (var k in m) if (m[k]) n++;
+    return n;
+  }
   function wrongCount(sid) {
     var m = S.wl[sid] || {}, n = 0;
     for (var k in m) if (m[k]) n++;
@@ -138,10 +146,15 @@
     return h.join('');
   }
 
-  function metaHTML(sid, no) {
+  function metaHTML(sid, no, inW) {
     var w = wcntOf(sid, no), inw = inWl(sid, no), h = '';
     if (w) h += '<b class="mb wb" title="지금까지 틀린 횟수">오답 ' + w + '</b>';
-    if (inw) h += '<button type="button" class="wclr" title="오답 목록에서 빼기">오답 해제</button>';
+    if (inW) h += '<button type="button" class="wdone" title="오답 목록에서 바로 빼기">✓ 해결</button>';
+    else {
+      if (inw) h += '<button type="button" class="wclr" title="오답 목록에서 빼기">오답 해제</button>';
+      if (inSkip(sid, no)) h += '<button type="button" class="skipbtn on" title="Skip 해제 · 다시 목록에 보이기">Skip 해제</button>';
+      else h += '<button type="button" class="skipbtn" title="쉬운 문제는 건너뛰기 · 기본 목록에서 숨김">Skip</button>';
+    }
     return h;
   }
 
@@ -178,11 +191,19 @@
   /* 같은 문항 카드가 본문·오답 모아보기에 동시에 있을 수 있어 전부 다시 칠한다 */
   function setRq(sid, no, val) {
     if (!S.tries[sid]) S.tries[sid] = {};
+    var prev = rqOf(sid, no);
     val = Math.max(0, Math.min(RMAX, val | 0));
     if (val) S.tries[sid][no] = val;
     else delete S.tries[sid][no];
+    /* 회독을 새로 체크하면 그 문제의 ‘이번 회독’ 보기 선택을 지운다 → 정답·채점 색 즉시 리셋
+       (누적 오답 기록 S.wl·S.wcnt 는 그대로 남긴다) */
+    var reset = val > prev;
+    if (reset && S.ans[sid]) delete S.ans[sid][no];
     var cards = document.querySelectorAll('.q[data-sid="' + sid + '"][data-no="' + no + '"]');
-    for (var i = 0; i < cards.length; i++) paintSteps(cards[i]);
+    for (var i = 0; i < cards.length; i++) {
+      if (reset) paint(cards[i], 0);     /* 보기 선택·정답/오답 표시 초기화 */
+      paintSteps(cards[i]);
+    }
     saveNow();
     syPush();
     return val;
@@ -321,14 +342,16 @@
   function applyFilters(sid) {
     var book = root.querySelector('.book[data-sid="' + sid + '"]');
     if (!book) return;
-    var k = activePart(sid), wf = (S.wf && sid === S.sid) ? 1 : 0;
+    var k = activePart(sid), wf = (S.wf && sid === S.sid) ? S.wf : 0;
     var secs = book.querySelectorAll('.part');
     for (var i = 0; i < secs.length; i++) {
       var sec = secs[i];
       var showPart = (k === 'all' || +sec.dataset.k === k);
       var qs = sec.querySelectorAll('.q'), any = 0;
       for (var j = 0; j < qs.length; j++) {
-        var hide = wf && !inWl(sid, qs[j].dataset.no);
+        var no = qs[j].dataset.no;
+        var hide = (wf === 1 && !inWl(sid, no)) || (wf === 2 && !inSkip(sid, no)) ||
+                   (wf !== 2 && inSkip(sid, no));      /* Skip한 문제는 전체·틀린에서 숨김 */
         if (qs[j].classList.contains('hide') !== hide) qs[j].classList.toggle('hide', hide);
         if (!hide) any = 1;
       }
@@ -353,14 +376,17 @@
   }
 
   function setFilter(w) {
-    S.wf = w ? 1 : 0;
+    S.wf = (w === 1 || w === 2) ? w : 0;
     if (S.wr) exitWrongView(true);
     applyFilters(S.sid);
     updateChrome();
     save();
-    if (S.wf) {
+    if (S.wf === 1) {
       var pg = progOf(S.sid);
       toast(pg.wrong ? ('틀린문제만 보는 중 · ' + pg.wrong + '문제') : '이 과목엔 아직 틀린 문제가 없어요');
+    } else if (S.wf === 2) {
+      var ns = skipCount(S.sid);
+      toast(ns ? ('Skip한 문제만 보는 중 · ' + ns + '문제') : '이 과목엔 Skip한 문제가 없어요 · 문제 오른쪽 Skip을 눌러 보세요');
     }
   }
 
@@ -390,7 +416,7 @@
 
   function paintMeta(qEl) {
     var el = qEl.querySelector('.qmeta');
-    if (el) el.innerHTML = metaHTML(qEl.dataset.sid, qEl.dataset.no);
+    if (el) el.innerHTML = metaHTML(qEl.dataset.sid, qEl.dataset.no, qEl.id.indexOf('w-') === 0);
     paintSteps(qEl);
   }
 
@@ -400,9 +426,16 @@
     if (!qEl) return;
     var sid = qEl.dataset.sid, no = qEl.dataset.no;
     var cur = rqOf(sid, no), c = +btn.dataset.r;
+    var reset = (c !== cur && c > cur);        /* 회독을 새로 체크한 경우 */
     var next = setRq(sid, no, (c === cur) ? c - 1 : c);
+    if (reset && S.wr) {                       /* 오답 모아보기에서 체크하면 오답 목록에서 바로 사라짐 */
+      clearWrong(sid, no, null, true);
+      toast('오답 목록에서 뺐어요 · 회독 ' + next + ' 표시 · 누적 오답 기록은 유지');
+      return;
+    }
     if (next >= RMAX) toast('★ 5회독 마스터 · 이 문제는 최대 회독을 채웠어요');
     else if (next === 0) toast('회독 표시를 지웠어요');
+    else if (reset) toast(next + '회독으로 표시 · 이번 회독 보기 선택을 지웠어요');
     else toast(next + '회독으로 표시했어요');
   }
 
@@ -411,7 +444,9 @@
     if (!qEl) return;
     var sid = qEl.dataset.sid, no = qEl.dataset.no, i = +btn.dataset.i, ans = +qEl.dataset.ans;
     if (!S.ans[sid]) S.ans[sid] = {};
-    var first = !S.ans[sid][no];
+    /* 처음 푸는 문제인지는 ‘보기 선택’과 ‘회독 기록’ 둘 다로 판단 — 회독 체크로 보기 선택이
+       지워진 뒤 다시 풀어도 누적 오답 횟수가 부풀지 않는다 */
+    var first = !S.ans[sid][no] && !(+((S.tries[sid] || {})[no]) > 0);
     S.ans[sid][no] = i;
     if (first) {
       /* 처음 풀면 최소 1회독을 자동으로 채운다(이미 2회독 이상 표시돼 있으면 그대로 둔다) */
@@ -449,6 +484,19 @@
     saveNow();
     syPush();
     if (!silent) toast('오답 목록에서 뺐어요 · 다시 틀리면 또 담겨요');
+  }
+
+  /* Skip: 쉬운 문제는 기본 목록(전체·틀린)에서 빼고 Skip 탭에만 모아 둔다 */
+  function setSkip(sid, no, on) {
+    if (!S.skip[sid]) S.skip[sid] = {};
+    if (on) S.skip[sid][no] = 1; else delete S.skip[sid][no];
+    var cards = document.querySelectorAll('.q[data-sid="' + sid + '"][data-no="' + no + '"]');
+    for (var i = 0; i < cards.length; i++) paintMeta(cards[i]);
+    saveNow();
+    syPush();
+    applyFilters(S.sid);
+    updateChrome();
+    toast(on ? 'Skip 했어요 · Skip 탭에서 다시 꺼낼 수 있어요' : 'Skip을 풀었어요 · 목록에 다시 보여요');
   }
 
   function paintAll(sid) {
@@ -611,6 +659,8 @@
     if (rprogEl) rprogEl.textContent = pg.done + '/' + pg.total;
     if (pbarEl) pbarEl.style.width = pg.total ? (pg.done / pg.total * 100).toFixed(1) + '%' : '0%';
     if (fwcntEl) fwcntEl.textContent = pg.wrong;
+    var fscntEl = $('fscnt');
+    if (fscntEl) fscntEl.textContent = skipCount(sid);
     var fbs = rnorm.querySelectorAll('.fb');
     for (var j = 0; j < fbs.length; j++) fbs[j].classList.toggle('on', (+fbs[j].dataset.w) === S.wf);
     if (ntEl) ntEl.textContent = top ? '최대 5회독' : ((r + 1) + '회독');
@@ -621,7 +671,7 @@
     updateTOC(s);
     updatePartHeads(sid);
     var emp = root.querySelector('.book[data-sid="' + sid + '"] .wempty');
-    if (emp) emp.hidden = !(S.wf && pg.wrong === 0);
+    if (emp) emp.hidden = !(S.wf === 1 && pg.wrong === 0);
   }
 
   /* ── 과목 전환 ── */
@@ -746,6 +796,18 @@
         if (q2) clearWrong(q2.dataset.sid, q2.dataset.no, q2);
         return;
       }
+      var sk = e.target.closest('.skipbtn');
+      if (sk) {
+        var q3 = sk.closest('.q');
+        if (q3) setSkip(q3.dataset.sid, q3.dataset.no, !inSkip(q3.dataset.sid, q3.dataset.no));
+        return;
+      }
+      var dn = e.target.closest('.wdone');
+      if (dn) {
+        var q4 = dn.closest('.q');
+        if (q4) clearWrong(q4.dataset.sid, q4.dataset.no, q4);
+        return;
+      }
       var vk = e.target.closest('.vkeep');
       if (vk) {
         var va = vk.closest('.vact');
@@ -769,14 +831,14 @@
   /* ══════════════════════════════════════════════════════════
      실시간 동기화 — Firebase Realtime Database REST
      경로: exam_sync_v1/choi_exam  (코팅반 데이터와 완전히 분리된 경로만 사용)
-     아이폰·아이패드 두 기기가 같은 진행 기록(rnd·ans·tries·wcnt·wl)을 공유한다.
+     아이폰·아이패드 두 기기가 같은 진행 기록(rnd·ans·tries·wcnt·wl·skip)을 공유한다.
        · 열기/포커스/온라인 복귀 → 원격 최신본 GET, updatedAt 비교 후 반영
        · EventSource(.json 스트리밍) → 다른 기기 변경을 1~2초 내 자동 반영
        · 상태 변경 → localStorage 즉시 + 420ms 디바운스 PUT
      ══════════════════════════════════════════════════════════ */
   var SYURL = 'https://hoho-a270e-default-rtdb.firebaseio.com/exam_sync_v1/choi_exam';
-  var SYKEYS = ['rnd', 'ans', 'tries', 'wcnt', 'wl'];
-  var SYQK = { ans: 1, tries: 1, wcnt: 1, wl: 1 };   /* 문항번호 키를 쓰는 맵만 'q' 접두어로 감싼다 */
+  var SYKEYS = ['rnd', 'ans', 'tries', 'wcnt', 'wl', 'skip'];
+  var SYQK = { ans: 1, tries: 1, wcnt: 1, wl: 1, skip: 1 };   /* 문항번호 키를 쓰는 맵만 'q' 접두어로 감싼다 */
   var SYLK = LSKEY + '.sync';
   var SY = {
     upd: 0, dev: '', ready: false, es: null, badge: null, state: '',

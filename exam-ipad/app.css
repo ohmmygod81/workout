@@ -378,3 +378,16 @@
 #exam-root .rctl .rst.off:active{background:#fff;}
 #exam-root .rpanel .tool.main.off{background:#8d8d8d;color:#f2f2f2;}
 #exam-root .rpanel .tool.main.off .nt{background:#c2c2c2;color:#fff;}
+
+/* ── v3: Skip(쉬운 문제 제외) · 오답 바로 해결 ── */
+#exam-root .rpanel .fb.w2.on{background:#7a5a00;border-color:#7a5a00;}
+#exam-root .qmeta .skipbtn{font-size:10px;font-weight:900;line-height:1;padding:4px 7px;border:1px solid #d9c89a;
+  background:#fffdf6;color:#7a5a00;white-space:nowrap;cursor:pointer;letter-spacing:-.2px;}
+#exam-root .qmeta .skipbtn:hover{background:#7a5a00;color:#fff;}
+#exam-root .qmeta .skipbtn.on{border-color:#7a5a00;background:#7a5a00;color:#fff;}
+#exam-root .qmeta .wdone{font-size:10px;font-weight:900;line-height:1;padding:4px 7px;border:1px solid var(--green);
+  background:#f2faf5;color:var(--green);white-space:nowrap;cursor:pointer;letter-spacing:-.2px;}
+#exam-root .qmeta .wdone:hover{background:var(--green);color:#fff;}
+
+/* v3: 지수·아래첨자(10⁻³)가 줄바꿈으로 쪼개지지 않게 */
+#exam-root sup,#exam-root sub{white-space:nowrap;}

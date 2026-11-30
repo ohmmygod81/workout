@@ -157,3 +157,16 @@
 #cbt-root .syncbadge i{width:6px;height:6px;border-radius:50%;background:#2fae66;display:block;}
 #cbt-root .syncbadge.saving i{background:#e0a800;}
 #cbt-root .syncbadge.off i{background:#c9c9c9;}
+
+/* ── v3: 수식·도표 가로 넘침 방지 ── */
+#cbt-root math{font-size:1.02em;display:inline-block;max-width:100%;vertical-align:baseline;}
+#cbt-root svg{max-width:100%;height:auto;}
+#cbt-root math svg,#cbt-root .rsb svg{max-width:none;}
+/* ── v3: Skip 탭 · Skip 버튼 · 오답 해결 ── */
+#cbt-root .fbar .fb.w2.on{background:#7a5a00;border-color:#7a5a00;color:#fff;}
+#cbt-root .tbtn.skipbtn{border-color:#d9c89a;color:#7a5a00;background:#fffdf6;}
+#cbt-root .tbtn.skipbtn.on{border-color:#7a5a00;background:#7a5a00;color:#fff;}
+#cbt-root .tbtn.wdone{border-color:var(--green);background:#f2faf5;color:var(--green);font-weight:900;}
+
+/* v3: 지수·아래첨자(10⁻³)가 줄바꿈으로 쪼개지지 않게 */
+#cbt-root sup,#cbt-root sub{white-space:nowrap;}

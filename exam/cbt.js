@@ -1,13 +1,14 @@
-/* 전기기사 기출CBT — 2016~2022 기출 20회차 2,000문제
+/* 전기기사 기출CBT — 2019~2026 기출 22회차 2,200문제
    통합 사이트(/exam/, /exam-ipad/)의 📝 CBT 모드 — index.html의 window.CBT_CONF로 경로만 바꾼다.
-   데이터: ../exam/cbt-data · 이미지: ../exam/cbt-img (아이패드는 상위 폴더 참조로 중복 없음) */
+   데이터: ../exam/cbt-data · 이미지: ../exam/cbt-img (아이패드는 상위 폴더 참조로 중복 없음)
+   v3: 회독 체크 시 보기 선택 리셋 · Skip(쉬운 문제 제외) · 오답 모아보기에서 바로 해결 */
 (function () {
   'use strict';
 
   var CONF = window.CBT_CONF || { dataBase: 'cbt-data/', imgPrefix: 'cbt-img/', lsKey: 'cbt.v1', layout: 'mobile' };
   var ROOT = document.getElementById('cbt-root');
   var RMAX = 5;
-  var DV = 2;                                 /* 해설·꿀팁 병합 데이터 버전 — 데이터가 바뀌면 올린다 */
+  var DV = 3;                                 /* 해설·꿀팁 병합 데이터 버전 — 데이터가 바뀌면 올린다 */
   var SUBJ = [
     { k: 1, n: '1 전기자기학', s: '전기자기학' },
     { k: 2, n: '2 전력공학', s: '전력공학' },
@@ -21,7 +22,7 @@
 
   /* ── 상태 ── */
   var LSKEY = CONF.lsKey;
-  var S = { v: 1, ex: '', subj: 0, filt: 0, mark: {}, sel: {}, wrong: {}, wv: 0 };
+  var S = { v: 1, ex: '', subj: 0, filt: 0, mark: {}, sel: {}, wrong: {}, skip: {}, wv: 0 };
   (function loadState() {
     try {
       var o = JSON.parse(localStorage.getItem(LSKEY) || '{}');
@@ -32,6 +33,7 @@
         S.mark = o.mark || {};
         S.sel = o.sel || {};
         S.wrong = o.wrong || {};
+        S.skip = o.skip || {};
       }
     } catch (e) { }
   })();
@@ -40,6 +42,14 @@
   function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 160); }
 
   function key(ex, no) { return ex + '_' + no; }
+  /* 문항의 과목 번호 — 새 데이터는 '1 전기자기학' 같은 문자열, 옛 데이터는 숫자 */
+  function subjK(q) {
+    var s = q.subj;
+    if (typeof s === 'number') return s;
+    var m = String(s == null ? '' : s).match(/\d+/);
+    return m ? +m[0] : 0;
+  }
+  function inSkip(ex, no) { return !!S.skip[key(ex, no)]; }
   function mget(ex, no) { var a = S.mark[key(ex, no)]; return a && a.length ? a : [0, 0, 0, 0, 0]; }
   function level(ex, no) { var a = mget(ex, no), r = 0; for (var i = 0; i < RMAX; i++) if (a[i]) r = i + 1; return r; }
 
@@ -48,12 +58,14 @@
   var main = document.getElementById('c-main');
 
   function fixImg(o) {
-    if (CONF.imgPrefix === 'img/') return o;
+    var pre = CONF.imgPrefix;
+    function rep(s) { return String(s).replace(/src="(?:cbt-img|img)\//g, 'src="' + pre); }
     for (var i = 0; i < o.qs.length; i++) {
       var q = o.qs[i];
-      q.q = q.q.replace(/src="img\//g, 'src="' + CONF.imgPrefix);
-      for (var c = 0; c < q.ch.length; c++) q.ch[c] = q.ch[c].replace(/src="img\//g, 'src="' + CONF.imgPrefix);
-      if (q.e) q.e = q.e.replace(/src="img\//g, 'src="' + CONF.imgPrefix);
+      q.q = rep(q.q);
+      for (var c = 0; c < q.ch.length; c++) q.ch[c] = rep(q.ch[c]);
+      if (q.e) q.e = rep(q.e);
+      if (q.tip) q.tip = rep(q.tip);
     }
     return o;
   }
@@ -104,10 +116,17 @@
     return n;
   }
   function totalWrong() { var n = 0; for (var k in S.wrong) if (S.wrong[k]) n++; return n; }
+  function examSkip(id) {
+    var n = 0;
+    for (var k in S.skip) if (k.indexOf(id + '_') === 0 && S.skip[k]) n++;
+    return n;
+  }
 
   function chrome() {
     document.getElementById('c-wn').textContent = totalWrong();
     document.getElementById('c-fwc').textContent = examWrong(S.ex);
+    var fsc = document.getElementById('c-fsc');
+    if (fsc) fsc.textContent = examSkip(S.ex);
     var fb = document.querySelectorAll('.fbar .fb');
     for (var i = 0; i < fb.length; i++) fb[i].classList.toggle('on', +fb[i].dataset.f === S.filt);
     var a = answered(S.ex), tot = (DATA[S.ex] ? DATA[S.ex].qs.length : 100);
@@ -118,7 +137,7 @@
       var d0 = DATA[S.ex];
       en.textContent = d0 ? (String(d0.year).slice(2) + '년 ' + (d0.round === 12 ? '1·2회' : d0.round + '회')) : '';
     }
-    document.getElementById('c-hcnt').textContent = (INDEX.length ? INDEX.length * 100 : 2000).toLocaleString();
+    document.getElementById('c-hcnt').textContent = (INDEX.length ? INDEX.length * 100 : 2200).toLocaleString();
   }
 
   /* ── 문제 카드 ── */
@@ -140,7 +159,7 @@
     var h = ['<article class="' + cls + '" id="' + (pre || '') + ex + '-q' + String(q.no).padStart(3, '0') +
       '" data-ex="' + ex + '" data-no="' + q.no + '" data-ans="' + q.ans + '">'];
     h.push('<div class="qhead"><span class="pnum">' + String(q.no).padStart(3, '0') + '</span>');
-    h.push('<span class="qtag">' + SUBJNAME[q.subj] + '</span>');
+    h.push('<span class="qtag">' + (SUBJNAME[subjK(q)] || '') + '</span>');
     h.push(stepsHTML(ex, q.no));
     if (sel) h.push('<span class="badge' + (sel === q.ans ? ' ok' : ' no') + '">' + (sel === q.ans ? '정답' : '오답') + '</span>');
     h.push('</div>');
@@ -162,7 +181,12 @@
       (sel ? (sel === q.ans ? '정답 ' + ROUND[q.ans - 1] : '내 답 ' + ROUND[sel - 1] + ' · 정답 ' + ROUND[q.ans - 1]) : '') + '</span>');
     h.push('<span class="sp"></span>');
     if (hasE || hasT) h.push('<button type="button" class="tbtn expbtn' + (sel ? ' on' : '') + '" data-act="exp">해설</button>');
-    if (isW) h.push('<button type="button" class="tbtn wclr" data-act="wclr">오답 해제</button>');
+    if (pre === 'w-') h.push('<button type="button" class="tbtn wdone" data-act="resolve">✓ 해결</button>');
+    else if (isW) h.push('<button type="button" class="tbtn wclr" data-act="wclr">오답 해제</button>');
+    if (pre !== 'w-') {
+      if (inSkip(ex, q.no)) h.push('<button type="button" class="tbtn skipbtn on" data-act="unskip">Skip 해제</button>');
+      else h.push('<button type="button" class="tbtn skipbtn" data-act="skip">Skip</button>');
+    }
     h.push('</div>');
     if (hasE || hasT) {
       var long = hasE && q.e.replace(/<[^>]+>/g, '').length > 420;
@@ -184,16 +208,18 @@
     var h = [];
     h.push('<div class="exhead"><div class="k">' + d.year + '년 ' + (d.round === 12 ? '1·2회 통합' : d.round + '회') +
       ' · 필기 기출</div><h2>' + q100(d) + '</h2>');
-    h.push('<div class="meta">풀이 <b>' + answered(S.ex) + '</b>/' + d.qs.length + ' · 틀린 <b>' + exw + '</b> · 5회독 <b>' +
-      cntMaster(S.ex) + '</b></div></div>');
+    h.push('<div class="meta">풀이 <b>' + answered(S.ex) + '</b>/' + d.qs.length + ' · 틀린 <b>' + exw + '</b> · Skip <b>' +
+      examSkip(S.ex) + '</b> · 5회독 <b>' + cntMaster(S.ex) + '</b></div></div>');
     var subs = S.subj ? [S.subj] : [1, 2, 3, 4, 5];
     var shown = 0;
     for (var si = 0; si < subs.length; si++) {
       var sk = subs[si], list = [];
       for (var i = 0; i < d.qs.length; i++) {
         var q = d.qs[i];
-        if (q.subj !== sk) continue;
+        if (subjK(q) !== sk) continue;
         if (S.filt === 1 && !S.wrong[key(S.ex, q.no)]) continue;
+        if (S.filt === 2 && !inSkip(S.ex, q.no)) continue;
+        if (S.filt !== 2 && inSkip(S.ex, q.no)) continue;   /* Skip한 문제는 전체·틀린 목록에서 숨김 */
         list.push(q);
       }
       if (!list.length) continue;
@@ -202,7 +228,7 @@
         '</span><span class="sc">' + list.length + '문제</span></div>');
       for (var j = 0; j < list.length; j++) h.push(qHTML(S.ex, list[j]));
     }
-    if (!shown) h.push('<div class="qempty">' + (S.filt === 1 ? '이 회차에 틀린 문제가 없어요.' : '표시할 문제가 없어요.') + '</div>');
+    if (!shown) h.push('<div class="qempty">' + (S.filt === 1 ? '이 회차에 틀린 문제가 없어요.' : S.filt === 2 ? 'Skip한 문제가 없어요.<br>문제 아래 <b>Skip</b>을 누르면 쉬운 문제를 여기로 모아 둘 수 있어요.' : '표시할 문제가 없어요.') + '</div>');
     main.innerHTML = h.join('');
     chrome();
   }
@@ -285,7 +311,9 @@
     var res = el.querySelector('.res');
     if (res) { res.className = 'res' + (sel ? (sel === ans ? ' ok' : ' no') : ''); res.textContent = sel ? (sel === ans ? '정답 ' + ROUND[ans - 1] : '내 답 ' + ROUND[sel - 1] + ' · 정답 ' + ROUND[ans - 1]) : ''; }
     var xw = el.querySelector('.xwrap');
-    if (xw && sel) { xw.hidden = false; var eb = el.querySelector('.expbtn'); if (eb) eb.classList.add('on'); }
+    if (xw) xw.hidden = !sel;
+    var eb = el.querySelector('.expbtn');
+    if (eb) eb.classList.toggle('on', !!sel);
   }
   function findQ(ex, no) {
     var d = DATA[ex]; if (!d) return null;
@@ -293,9 +321,13 @@
     return null;
   }
   function setLevel(ex, no, v) {
-    var k = key(ex, no), a = mget(ex, no), b = [];
+    var k = key(ex, no), prev = level(ex, no), a = mget(ex, no), b = [];
     for (var i = 0; i < RMAX; i++) b.push(i < v ? 1 : 0);
     if (v) S.mark[k] = b; else delete S.mark[k];
+    /* 회독을 새로 체크하면 그 문제의 '이번 회독' 보기 선택을 지운다 → 정답·채점 색 즉시 리셋
+       (누적 오답 기록 S.wrong 은 그대로 남긴다) */
+    var reset = v > prev;
+    if (reset) delete S.sel[k];
     saveNow(); syPush();
     var cards = document.querySelectorAll('.q[data-ex="' + ex + '"][data-no="' + no + '"]');
     for (var c = 0; c < cards.length; c++) {
@@ -309,7 +341,19 @@
         bs[j].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
       cards[c].classList.toggle('master', v >= RMAX);
+      if (reset) cardState(cards[c]);
     }
+    chrome();
+    return reset;
+  }
+
+  /* Skip: 쉬운 문제는 기본 목록(전체·틀린)에서 빼고 Skip 탭에만 모아 둔다 */
+  function setSkip(ex, no, on) {
+    var k = key(ex, no);
+    if (on) S.skip[k] = 1; else delete S.skip[k];
+    saveNow(); syPush();
+    renderExam();
+    if (S.wv) renderWrong();
     chrome();
   }
 
@@ -338,8 +382,14 @@
     var rs = t.closest('.rsb');
     if (rs) {
       var art0 = rs.closest('.q');
-      var cur = level(art0.dataset.ex, +art0.dataset.no), want = +rs.dataset.r;
-      setLevel(art0.dataset.ex, +art0.dataset.no, want <= cur ? want - 1 : want);
+      var ex0 = art0.dataset.ex, no0 = +art0.dataset.no;
+      var cur = level(ex0, no0), want = +rs.dataset.r;
+      var checked = setLevel(ex0, no0, want <= cur ? want - 1 : want);
+      /* 오답 모아보기에서 회독을 체크하면 그 문제를 오답 목록에서 바로 뺀다 */
+      if (checked && S.wv) {
+        delete S.wrong[key(ex0, no0)];
+        saveNow(); syPush(); renderWrong(); renderExam(); chrome();
+      }
       return;
     }
     var ch = t.closest('.ch');
@@ -356,6 +406,13 @@
       } else if (act.dataset.act === 'wclr') {
         delete S.wrong[key(art.dataset.ex, +art.dataset.no)];
         saveNow(); syPush(); renderExam(); if (S.wv) renderWrong(); chrome();
+      } else if (act.dataset.act === 'resolve') {
+        delete S.wrong[key(art.dataset.ex, +art.dataset.no)];
+        saveNow(); syPush(); renderWrong(); renderExam(); chrome();
+      } else if (act.dataset.act === 'skip') {
+        setSkip(art.dataset.ex, +art.dataset.no, true);
+      } else if (act.dataset.act === 'unskip') {
+        setSkip(art.dataset.ex, +art.dataset.no, false);
       }
       return;
     }
@@ -380,7 +437,7 @@
      경로: exam_sync_v1/choi_cbt  (코팅반·choi_exam과 분리된 경로만 사용)
      ══════════════════════════════════════════════════════════ */
   var SYURL = 'https://hoho-a270e-default-rtdb.firebaseio.com/exam_sync_v1/choi_cbt';
-  var SYKEYS = ['mark', 'sel', 'wrong'];
+  var SYKEYS = ['mark', 'sel', 'wrong', 'skip'];
   var SYLK = LSKEY + '.sync';
   var SY = { upd: 0, dev: '', ready: false, es: null, badge: null, state: '', pushT: 0, lastPut: 0, pending: 0, applying: false, lastPull: 0 };
   try { window.__cbtsync = SY; } catch (e) { }
