@@ -101,7 +101,7 @@
 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>&#x003F5;</mi><mi>r</mi></msub></mrow></mfrac></mstyle></mrow></mfrac></mstyle></mrow></math>"
 ],
 "ans": 1,
-"e": "극판과 평행하게(전계 방향으로) 절반을 유전체로 채우면 두 층은 두께가 각각 절반인 커패시터의 직렬 연결로 볼 수 있다. 공기층 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow></math>, 유전체층 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>&#x003F5;</mi><mi>r</mi></msub><msub><mi>C</mi><mn>0</mn></msub></mrow></math>이므로 합성 정전용량은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msub><mi>&#x003F5;</mi><mi>r</mi></msub><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>&#x003F5;</mi><mi>r</mi></msub></mrow></mfrac></mrow></mfrac></mstyle></mrow></math>가 되어",
+"e": "극판과 평행하게(전계 방향으로) 절반을 유전체로 채우면 두 층은 두께가 각각 절반인 커패시터의 직렬 연결로 볼 수 있다. 공기층 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow></math>, 유전체층 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>&#x003F5;</mi><mi>r</mi></msub><msub><mi>C</mi><mn>0</mn></msub></mrow></math>이므로 합성 정전용량은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>1</mn></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msub><mi>&#x003F5;</mi><mi>r</mi></msub><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>&#x003F5;</mi><mi>r</mi></msub></mrow></mfrac></mrow></mfrac></mstyle></mrow></math>가 되어 정답은 ①이다.",
 "tip": "극판과 '평행하게' 절반 채우면 직렬 2단 → C=2C₀/(1+1/εr). '수직으로 반씩(나란히)'이면 병렬이라 C=C₀(1+εr)/2로 공식이 달라지니 방향을 꼭 확인하세요."
 },
 {
@@ -339,7 +339,7 @@
 "선로를 뇌격으로부터 보호하기 위함이다."
 ],
 "ans": 1,
-"e": "복도체는 등가반지름을 크게 하여 전선 표면의 전위경도를 낮춤으로써 코로나 발생을 억제하고, 동시에 선로의 인덕턴스를 줄이고 정전용량을 늘려 송전용량을 높이는 효과가 있다. 정답은 코로나 발생을 방지하고 인덕턴스를 감소시키기 위함이다이다.",
+"e": "복도체는 등가반지름을 크게 하여 전선 표면의 전위경도를 낮춤으로써 코로나 발생을 억제하고, 동시에 선로의 인덕턴스를 줄이고 정전용량을 늘려 송전용량을 높이는 효과가 있다. 정답은 코로나 발생을 방지하고 인덕턴스를 감소시키기 위함이다.",
 "tip": "복도체의 두 효과는 코로나 방지 + 인덕턴스 감소(정전용량 증가) — 진동·철탑 하중·뇌격 보호는 다른 설비(댐퍼·가공지선)의 일이에요."
 },
 {
@@ -353,7 +353,7 @@
 "1차측 변압기 내부에서는 반드시 0이다."
 ],
 "ans": 1,
-"e": "1차가 △, 2차가 Y로 접지된 변압기에서 2차측에 1선지락 등으로 영상전류가 흐르면, 이 영상전류는 1차 △권선 내부를 순환할 뿐 1차측 선로(외부 계통)로는 유출되지 않는다. 즉 △권선이 영상전류의 폐회로를 형성해 상쇄시키는 역할을 하므로, 1차측 선로에서는 영상전류가 반드시 0이 된다. 따라서 정답은 1차측 선로에서 반드시 0이다이다.",
+"e": "1차가 △, 2차가 Y로 접지된 변압기에서 2차측에 1선지락 등으로 영상전류가 흐르면, 이 영상전류는 1차 △권선 내부를 순환할 뿐 1차측 선로(외부 계통)로는 유출되지 않는다. 즉 △권선이 영상전류의 폐회로를 형성해 상쇄시키는 역할을 하므로, 1차측 선로에서는 영상전류가 반드시 0이 된다. 따라서 정답은 1차측 선로에서 반드시 0이다.",
 "tip": "△-Y 결선에서 2차에 영상전류가 흘러도 1차 △권선 안에서 순환할 뿐 1차 '선로'로는 나가지 않아요 → 1차 선로 영상전류 0. 변압기 내부는 0이 아니라는 구분이 함정!"
 },
 {

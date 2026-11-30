@@ -241,7 +241,7 @@
 "<p>초전도체와 같은 완전반자성체</p>"
 ],
 "ans": 3,
-"e": "<p>자화의 세기와 자계의 비인 자화율이 양(+)이면 외부 자계를 돕는 쪽으로 자화되고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>&#x003C7;</mi></mrow></math>에서 비투자율이 1을 넘어선다. <strong>상자성체</strong>는 그 정도가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></math>에 견주면 미미해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 겨우 1을 웃도는 데 그친다. 반자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math>이라 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x0003C;</mo><mn>1</mn></mrow></math>, 강자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi></mrow></math>가 대단히 커 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 수백~수만에 이르고, 초전도체는 내부 자속을 완전히 밀어내 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x02248;</mo><mn>0</mn></mrow></math>이 된다.</p>",
+"e": "<p>자화의 세기와 자계의 비인 자화율이 양(+)이면 외부 자계를 돕는 쪽으로 자화되고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003C7;</mi></mrow></math>에서 비투자율이 1을 넘어선다. <strong>상자성체</strong>는 그 정도가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></math>에 견주면 미미해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 겨우 1을 웃도는 데 그친다. 반자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math>이라 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x0003C;</mo><mn>1</mn></mrow></math>, 강자성체는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C7;</mi></mrow></math>가 대단히 커 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub></mrow></math>가 수백~수만에 이르고, 초전도체는 내부 자속을 완전히 밀어내 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mo>&#x02248;</mo><mn>0</mn></mrow></math>이 된다.</p>",
 "tip": "χ가 0보다 조금 크고 μs≈1보다 살짝 큰 것 = 상자성체. 반자성은 χ&lt;0(μs&lt;1), 강자성은 μs≫1이라는 세 갈래로 정리!"
 },
 {
@@ -367,7 +367,7 @@
 "2"
 ],
 "ans": 2,
-"e": "역률 100%인 순저항 부하이므로 부하 자체는 무효전력을 소비하지 않지만, 선로 리액턴스에 의해 송전측에서 무효전력이 발생한다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>Q</mi><mo>&#x0003D;</mo><msup><mi>I</mi><mn>2</mn></msup><mi>X</mi><mo>&#x0003D;</mo><msup><mn>100</mn><mn>2</mn></msup><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x0003D;</mo><mn>5000</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow><mo>&#x0003D;</mo><mn>5</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow></mrow></math>가 되어",
+"e": "역률 100%인 순저항 부하이므로 부하 자체는 무효전력을 소비하지 않지만, 선로 리액턴스에 의해 송전측에서 무효전력이 발생한다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>Q</mi><mo>&#x0003D;</mo><msup><mi>I</mi><mn>2</mn></msup><mi>X</mi><mo>&#x0003D;</mo><msup><mn>100</mn><mn>2</mn></msup><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x0003D;</mo><mn>5000</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow><mo>&#x0003D;</mo><mn>5</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mo stretchy=\"false\">]</mo></mrow></mrow></math>가 되어 정답은 ②이다.",
 "tip": "부하가 역률 100%여도 선로 리액턴스 때문에 무효전력이 생겨요 — Q=I²X=100²×0.5=5,000var=5kVar. 부하 무효전력이 0이라 답이 0이라고 넘기면 함정!"
 },
 {
@@ -633,7 +633,7 @@
 "자속과 여자전류는 동위상이다."
 ],
 "ans": 4,
-"e": "이상적인 변압기의 무부하 상태에서 여자전류는 철심의 자화 특성(인덕턴스)에 의해서만 결정되는 순수 자화전류이므로, 이를 만드는 자속과 여자전류는 서로 동위상이 된다. 인가전압은 유기기전력과 크기가 같고 위상도 같으며, 자속은 인가전압보다 90° 뒤진다. 따라서 정답은 자속과 여자전류는 동위상이다이다.",
+"e": "이상적인 변압기의 무부하 상태에서 여자전류는 철심의 자화 특성(인덕턴스)에 의해서만 결정되는 순수 자화전류이므로, 이를 만드는 자속과 여자전류는 서로 동위상이 된다. 인가전압은 유기기전력과 크기가 같고 위상은 반대(180°)이며, 자속은 인가전압보다 90° 뒤진다. 따라서 정답은 자속과 여자전류는 동위상이다.",
 "tip": "이상 변압기 무부하에서 자속과 여자전류는 동위상. 인가전압과 자속의 90° 관계, 1·2차 기전력의 위상 관계까지 함께 정리해 두세요."
 },
 {
@@ -997,7 +997,7 @@
 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>G</mi><mrow><mn>1</mn></mrow></msub><msub><mi>G</mi><mrow><mn>2</mn></mrow></msub><msub><mi>G</mi><mrow><mn>3</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math>"
 ],
 "ans": 3,
-"e": "블록선도에서 입력은 궤환신호와 (−)로 합산된 후 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow></math>를 거쳐 출력 C가 되고, C는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow></math>를 거쳐 합산점으로 부궤환된다. 부궤환 전달함수 공식에 의해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>가 되어",
+"e": "블록선도에서 입력은 궤환신호와 (−)로 합산된 후 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>2</mn></msub></mrow></math>를 거쳐 출력 C가 되고, C는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>G</mi><mn>3</mn></msub></mrow></math>를 거쳐 합산점으로 부궤환된다. 부궤환 전달함수 공식에 의해 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>2</mn></msub><msub><mi>G</mi><mn>3</mn></msub></mrow></mfrac></mstyle></mrow></math>가 되어 정답은 ③이다.",
 "tip": "궤환이 음(−)이면 분모가 1+G₁G₂G₃로 플러스 — 1−로 적은 보기는 오답이에요. 순방향 G₁G₂, 궤환 G₃라는 구조를 먼저 읽으세요."
 },
 {
@@ -1053,7 +1053,7 @@
 "제2 오버슈트를 최대 오버슈트로 나눈 값이다."
 ],
 "ans": 4,
-"e": "감쇠비(decay ratio)는 과도응답에서 연속된 오버슈트가 줄어드는 비율을 나타내는 지표로, 첫 번째(최대) 오버슈트에 대한 두 번째 오버슈트의 비로 정의된다. 따라서 정답은 제2 오버슈트를 최대 오버슈트로 나눈 값이다이다.",
+"e": "감쇠비(decay ratio)는 과도응답에서 연속된 오버슈트가 줄어드는 비율을 나타내는 지표로, 첫 번째(최대) 오버슈트에 대한 두 번째 오버슈트의 비로 정의된다. 따라서 정답은 제2 오버슈트를 최대 오버슈트로 나눈 값이다.",
 "tip": "감쇠비 = 제2오버슈트/최대오버슈트. '최대를 제2로 나눈 값'이 보기에 있으면 뒤집힌 함정이니 작은 값이 분자라고 기억하세요."
 },
 {
@@ -1208,7 +1208,7 @@
 ],
 "ans": 2,
 "e": "<p>지지물이 A종 철주일 경우 경간을 150[m] 이하라고 한 설명이 틀렸다. 규정의 <b>100[m]</b>를 150[m]로 잘못 적은 것이다.</p><p>제2종 특고압 보안공사에서 지지물 종류별 <b>경간 제한</b>은 목주·A종 철주·A종 철근콘크리트주가 100[m] 이하, B종 철주·B종 철근콘크리트주가 200[m] 이하, 철탑이 400[m] 이하이다.</p><ul><li>목주 경간 100[m] 이하: 규정과 일치한다.</li><li>목주의 풍압하중에 대한 안전율 2 이상: 규정과 일치한다.</li><li>특고압 가공전선은 연선일 것: 규정과 일치한다.</li></ul><p>참고로 <b>제1종 특고압 보안공사</b>에서는 목주·A종 지지물 자체를 사용할 수 없다는 점이 제2종과 구별된다.</p>",
-"tip": "제2종 특고압 보안공사 경간: 목주·A종 철주·A종 철근콘크리트주 100m, B종 200m, 철탑 600m. A종을 150m로 부풀린 보기가 정답 자리예요."
+"tip": "제2종 특고압 보안공사 경간: 목주·A종 철주·A종 철근콘크리트주 100m, B종 200m, 철탑 400m. A종을 150m로 부풀린 보기가 정답 자리예요."
 },
 {
 "no": 87,

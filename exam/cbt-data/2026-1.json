@@ -115,7 +115,7 @@
 "4.75×10<sup>-4</sup>"
 ],
 "ans": 3,
-"e": "차축에 발생하는 기전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mi>B</mi><mi>l</mi><mi>v</mi></mrow></math>로 구해진다. 속도 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>60</mn></mrow></math>[km/h]<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x0003D;</mo><mn>16.67</mn></mrow></math>[m/s]이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mn>0.15</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo>&#x000D7;</mo><mn>1.5</mn><mo>&#x000D7;</mo><mn>16.67</mn><mo>&#x02248;</mo><mn>3.75</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math>[V]가 되어",
+"e": "차축에 발생하는 기전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mi>B</mi><mi>l</mi><mi>v</mi></mrow></math>로 구해진다. 속도 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>60</mn></mrow></math>[km/h]<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x0003D;</mo><mn>16.67</mn></mrow></math>[m/s]이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mn>0.15</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo>&#x000D7;</mo><mn>1.5</mn><mo>&#x000D7;</mo><mn>16.67</mn><mo>&#x02248;</mo><mn>3.75</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math>[V]가 되어 정답은 ③이다.",
 "tip": "e=Blv. 60km/h는 3.6으로 나눠 16.7m/s로 바꾸는 걸 잊지 말고, B의 10⁻⁴을 그대로 살려 계산하면 3.75×10⁻⁴V. 0.15×1.5×16.7=3.75."
 },
 {
@@ -171,7 +171,7 @@
 "1590"
 ],
 "ans": 4,
-"e": "환상솔레노이드 내부 자계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mi>l</mi></mrow></mfrac></mstyle></mrow></math>이며, 평균 자로 길이는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><mn>0.2</mn><mo>&#x0003D;</mo><mn>1.257</mn></mrow></math>[m]이다. 따라서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>500</mn><mo>&#x000D7;</mo><mn>4</mn></mrow><mrow><mn>1.257</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>1590</mn></mrow></math>[AT/m]가 되어",
+"e": "환상솔레노이드 내부 자계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>N</mi><mi>I</mi></mrow><mrow><mi>l</mi></mrow></mfrac></mstyle></mrow></math>이며, 평균 자로 길이는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mo>&#x000D7;</mo><mn>0.2</mn><mo>&#x0003D;</mo><mn>1.257</mn></mrow></math>[m]이다. 따라서 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>500</mn><mo>&#x000D7;</mo><mn>4</mn></mrow><mrow><mn>1.257</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>1590</mn></mrow></math>[AT/m]가 되어 정답은 ④이다.",
 "tip": "환상솔레노이드 H=NI/l, l은 '평균 반지름'으로 2π×0.2=1.257m. 단면적 6cm²는 계산에 안 쓰는 함정 숫자예요. 500×4÷1.257≈1590."
 },
 {
@@ -325,7 +325,7 @@
 "선로의 작용인덕턴스가 감소하고 작용정전용량이 증가하기 때문이다."
 ],
 "ans": 4,
-"e": "복도체(다도체)를 사용하면 전선 표면의 등가반경이 커지는 효과로 선로의 작용인덕턴스는 감소하고 작용정전용량은 증가한다. 이로 인해 송전용량이 늘어나므로, 정답은 선로의 작용인덕턴스가 감소하고 작용정전용량이 증가하기 때문이다이다.",
+"e": "복도체(다도체)를 사용하면 전선 표면의 등가반경이 커지는 효과로 선로의 작용인덕턴스는 감소하고 작용정전용량은 증가한다. 이로 인해 송전용량이 늘어나므로, 정답은 선로의 작용인덕턴스가 감소하고 작용정전용량이 증가하기 때문이다.",
 "tip": "복도체는 등가반경을 키워 L↓·C↑ → 송전용량 증가. 코로나 저감도 덤일 뿐, '주된 이유'를 물으면 작용인덕턴스 감소·정전용량 증가예요."
 },
 {
@@ -367,7 +367,7 @@
 "수로식 발전소의 수로 처음 부분과 수압관 아래 부분에 설치한다."
 ],
 "ans": 4,
-"e": "수조는 수로식 발전소에서 수로의 끝부분, 즉 수압관로가 시작되는 지점(수압관 위쪽)에 설치되어 수위의 이상 상승을 방지하고 토사·부유물을 제거하는 역할을 한다. ④는 설치 위치를 '수로 처음 부분과 수압관 아래 부분'이라 하여 실제 위치(수로 끝, 수압관 위쪽)와 반대로 서술하고 있으므로 틀린 설명이다. 따라서 틀린 것을 묻는 이 문제의",
+"e": "수조는 수로식 발전소에서 수로의 끝부분, 즉 수압관로가 시작되는 지점(수압관 위쪽)에 설치되어 수위의 이상 상승을 방지하고 토사·부유물을 제거하는 역할을 한다. ④는 설치 위치를 '수로 처음 부분과 수압관 아래 부분'이라 하여 실제 위치(수로 끝, 수압관 위쪽)와 반대로 서술하고 있으므로 틀린 설명이다. 따라서 틀린 것을 묻는 이 문제의 정답은 ④이다.",
 "tip": "수조는 수로의 '끝'(수압관이 시작되는 위쪽)에 설치 — '수로 처음'이나 '수압관 아래'라고 하면 틀린 보기예요. 역할은 수위 이상 상승 방지 + 토사·부유물 제거, 상수조는 1~2분 조정용량."
 },
 {
@@ -802,7 +802,7 @@
 ],
 "ans": 2,
 "e": "전동기 입력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>10000</mn></mrow><mrow><mn>0.85</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>11764.7</mn><mo stretchy=\"false\">[</mo><mi>W</mi><mo stretchy=\"false\">]</mo></mrow></math>이고, 전부하전류는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>11764.7</mn></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>&#x000D7;</mo><mn>380</mn><mo>&#x000D7;</mo><mn>0.85</mn></mrow></mfrac></mstyle><mo>&#x02248;</mo><mn>21</mn><mo stretchy=\"false\">[</mo><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>가 되어 정답은 21이다.",
-"tip": "전동기 전류는 '출력→입력'으로 먼저 바꿔요. 10000÷0.85=11647W, 그다음 I=입력/(√3·V·cosθ)=11647/(1.732×380×0.85)≈21A. 효율과 역률을 둘 다 나누는 걸 잊지 마세요."
+"tip": "전동기 전류는 '출력→입력'으로 먼저 바꿔요. 10000÷0.85≈11765W, 그다음 I=입력/(√3·V·cosθ)=11765/(1.732×380×0.85)≈21A. 효율과 역률을 둘 다 나누는 걸 잊지 마세요."
 },
 {
 "no": 58,
@@ -941,7 +941,7 @@
 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>45</mn><mo>&#x02212;</mo><mi>j</mi><mn>26</mn></mrow></math>"
 ],
 "ans": 1,
-"e": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>Z</mi><mn>3</mn></msub></mrow></math>에 걸리는 전압은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mn>3</mn></msub><msub><mi>Z</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>10</mn><mo stretchy=\"false\">[</mo><mi>V</mi><mo stretchy=\"false\">]</mo></mrow></math>이고, 전체 전류는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x02220;</mo><msup><mn>60</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x0002B;</mo><mn>5</mn><mo>&#x02220;</mo><mo>&#x02212;</mo><msup><mn>60</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02248;</mo><mn>4.5</mn><mo>&#x02212;</mo><mi>j</mi><mn>2.6</mn><mo stretchy=\"false\">[</mo><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>이다. 복소전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>V</mi><mover><mrow><mi>I</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000D7;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>4.5</mn><mo>&#x0002B;</mo><mi>j</mi><mn>2.6</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>45</mn><mo>&#x0002B;</mo><mi>j</mi><mn>26</mn><mo stretchy=\"false\">[</mo><mi>V</mi><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>가 되어",
+"e": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>Z</mi><mn>3</mn></msub></mrow></math>에 걸리는 전압은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mn>3</mn></msub><msub><mi>Z</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>10</mn><mo stretchy=\"false\">[</mo><mi>V</mi><mo stretchy=\"false\">]</mo></mrow></math>이고, 전체 전류는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>I</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x02220;</mo><msup><mn>60</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x0002B;</mo><mn>5</mn><mo>&#x02220;</mo><mo>&#x02212;</mo><msup><mn>60</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02248;</mo><mn>4.5</mn><mo>&#x02212;</mo><mi>j</mi><mn>2.6</mn><mo stretchy=\"false\">[</mo><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>이다. 복소전력은 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>V</mi><mover><mrow><mi>I</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000D7;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>4.5</mn><mo>&#x0002B;</mo><mi>j</mi><mn>2.6</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>45</mn><mo>&#x0002B;</mo><mi>j</mi><mn>26</mn><mo stretchy=\"false\">[</mo><mi>V</mi><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></math>가 되어 정답은 ①이다.",
 "tip": "복소전력 S=VI* — 전류의 켤레를 곱해야 허수부(무효전력) 부호가 맞아요. I=2∠60°+5∠−60°+1≈4.5−j2.6, S=10×(4.5+j2.6)=45+j26."
 },
 {

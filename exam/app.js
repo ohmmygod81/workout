@@ -5,6 +5,7 @@
   'use strict';
 
   var MARK = ['①', '②', '③', '④'];
+  var DVER = 5;                                     /* 문제 데이터 버전 — data/*.json 이 바뀌면 올린다 */
   var LSKEY = 'exam.v1';
   var APP = document.getElementById('exam-root');   /* 이 앱의 루트 — 한 페이지 안의 CBT 앱과 분리 */
   function $(id) { return document.getElementById(id); }
@@ -1415,12 +1416,12 @@
 
   load();
   root.innerHTML = '<div class="loading">문제 데이터를 불러오는 중…</div>';
-  fetchJSON('subjects.json')
+  fetchJSON('subjects.json?v=' + DVER)
     .then(function (meta) {
       SUBJ = meta.subjects || [];
       if (!SUBJ.length) throw new Error('과목 목록이 비어 있습니다');
       return Promise.all(SUBJ.map(function (s) {
-        return fetchJSON(s.file).then(function (d) {
+        return fetchJSON(s.file + '?v=' + DVER).then(function (d) {
           DATA[s.id] = d.qs || [];
           IDX[s.id] = {};
           DATA[s.id].forEach(function (q) { IDX[s.id][q.no] = q; });

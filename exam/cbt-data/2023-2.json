@@ -73,7 +73,7 @@
 "1m"
 ],
 "ans": 1,
-"e": "무한직선도체 주위의 자계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>I</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></mfrac></mstyle></mrow></math>이다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>4</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></mfrac></mstyle></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>0.5</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">m</mi><mo stretchy=\"false\">]</mo></mrow></mrow></math>가 되어",
+"e": "무한직선도체 주위의 자계는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>H</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>I</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></mfrac></mstyle></mrow></math>이다. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>4</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></mfrac></mstyle></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>0.5</mn><mrow><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">m</mi><mo stretchy=\"false\">]</mo></mrow></mrow></math>가 되어 정답은 ① 0.5[m]이다.",
 "tip": "무한직선 H=I/(2πr). I=4π면 H=2/r이므로 4=2/r → r=0.5m. 2π가 약분되는 게 포인트."
 },
 {
@@ -325,7 +325,7 @@
 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>2</mn><msub><mi>C</mi><mi>x</mi></msub></mrow><mrow><mi>C</mi></mrow></mfrac></mstyle><mi>l</mi></mrow></math>"
 ],
 "ans": 1,
-"e": "케이블의 정전용량은 길이에 비례하므로 건전상 전체 길이 l에 대한 정전용량 C와 고장점까지의 정전용량 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow></math>의 비는 거리의 비와 같다. 따라서 고장점까지의 거리는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>l</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow><mrow><mi>C</mi></mrow></mfrac></mstyle><mi>l</mi></mrow></math>이 되어",
+"e": "케이블의 정전용량은 길이에 비례하므로 건전상 전체 길이 l에 대한 정전용량 C와 고장점까지의 정전용량 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow></math>의 비는 거리의 비와 같다. 따라서 고장점까지의 거리는 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>l</mi><mi>x</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>C</mi><mi>x</mi></msub></mrow><mrow><mi>C</mi></mrow></mfrac></mstyle><mi>l</mi></mrow></math>이 되어 정답은 ①이다.",
 "tip": "정전용량 측정법: lx=(Cx/C)l. C가 길이에 비례한다는 것 하나로 유도된다."
 },
 {
@@ -387,7 +387,7 @@
 {
 "no": 28,
 "subj": "2 전력공학",
-"q": "<p>발열량 6,000[kcal/kg]인 석탄 25[t]을 때어 45,000[kWh]의 전력량을 얻은 기력발전소가 있다. 이 발전소의 종합 열효율은 약 몇 [%]인가?</p>",
+"q": "<p>발열량 6,000[kcal/kg]인 석탄 25[t]을 태워 45,000[kWh]의 전력량을 얻은 기력발전소가 있다. 이 발전소의 종합 열효율은 약 몇 [%]인가?</p>",
 "ch": [
 "<p>19.0</p>",
 "<p>30.0</p>",
@@ -401,7 +401,7 @@
 {
 "no": 29,
 "subj": "2 전력공학",
-"q": "발열량 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>c</mi><mi>a</mi><mi>l</mi><mo>&#x0002F;</mo><mi>k</mi><mi>g</mi><mo stretchy=\"false\">]</mo></mrow></math>짜리 석탄 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>60</mn></mrow></math>톤을 때어 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>150</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>W</mi><mi>h</mi><mo stretchy=\"false\">]</mo></mrow></math>의 전력량을 생산한 기력발전소가 있다. 이 발전소의 열효율은 약 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>&#x00025;</mi><mo stretchy=\"false\">]</mo></mrow></math>인가?",
+"q": "발열량 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>c</mi><mi>a</mi><mi>l</mi><mo>&#x0002F;</mo><mi>k</mi><mi>g</mi><mo stretchy=\"false\">]</mo></mrow></math>짜리 석탄 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>60</mn></mrow></math>톤을 태워 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>150</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo stretchy=\"false\">[</mo><mi>k</mi><mi>W</mi><mi>h</mi><mo stretchy=\"false\">]</mo></mrow></math>의 전력량을 생산한 기력발전소가 있다. 이 발전소의 열효율은 약 몇 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">[</mo><mi>&#x00025;</mi><mo stretchy=\"false\">]</mo></mrow></math>인가?",
 "ch": [
 "34.4",
 "43.0",
@@ -487,7 +487,7 @@
 "subj": "2 전력공학",
 "q": "수력 발전소에서 흡출관을 사용하는 목적은?",
 "ch": [
-"유효 낙차를 늘린다. .",
+"유효 낙차를 늘린다.",
 "압력을 줄인다.",
 "물의 유선을 일정하게 한다.",
 "속도 변동률을 작게 한다."
@@ -975,7 +975,7 @@
 {
 "no": 70,
 "subj": "4 회로이론·제어",
-"q": "비정현파 전압이 V = √2 100 sin ωt + √2 50 sin 2ωt + √2 30 sin 3ωt[V]??일 때 실효치는 약 몇 V인가 ?",
+"q": "비정현파 전압이 V = √2 100 sin ωt + √2 50 sin 2ωt + √2 30 sin 3ωt[V] 일 때 실효치는 약 몇 V인가 ?",
 "ch": [
 "115.7",
 "180.3",

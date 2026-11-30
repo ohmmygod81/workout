@@ -606,7 +606,7 @@
 ],
 "ans": 1,
 "e": "<p>W상만 반대로 접속하면 그 상전압이 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><msub><mi>E</mi><mi>W</mi></msub></mrow></math>가 되어 나머지 두 상과 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>120</mn><mo>&#x02218;</mo></msup></mrow></math>가 아닌 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>60</mn><mo>&#x02218;</mo></msup></mrow></math> 위상차를 이룬다.<br>W와 무관한 선간전압은 정상대로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>V</mi><mrow><mi>U</mi><mo>&#x02212;</mo><mi>V</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>&#x000D7;</mo><mn>70</mn><mo>&#x0003D;</mo><mn>121.2</mn></mrow></math>V이지만, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>V</mi><mrow><mi>V</mi><mo>&#x02212;</mo><mi>W</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>E</mi><mi>V</mi></msub><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><msub><mi>E</mi><mi>W</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>E</mi><mi>V</mi></msub><mo>&#x0002B;</mo><msub><mi>E</mi><mi>W</mi></msub></mrow></math>이므로 두 벡터가 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>120</mn><mo>&#x02218;</mo></msup></mrow></math>를 이루어 크기가 70V가 되고, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>V</mi><mrow><mi>W</mi><mo>&#x02212;</mo><mi>U</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>E</mi><mi>W</mi></msub><mo>&#x02212;</mo><msub><mi>E</mi><mi>U</mi></msub></mrow></math> 역시 같은 이유로 70V가 된다.</p>",
-"tip": "한 상만 반대로 하면 그 상이 낀 선간전압만 √3배. 70×1.732=121.2 하나만 기억하면 된다."
+"tip": "한 상만 반대로 하면 그 상이 낀 선간전압은 70V로 줄고, 그 상이 끼지 않은 선간전압만 √3배(70×1.732=121.2V)가 돼요."
 },
 {
 "no": 44,
@@ -648,7 +648,7 @@
 ],
 "ans": 2,
 "e": "<p>동기전동기의 위상특성곡선(V곡선)에서 전기자전류가 최소가 되는 지점이 역률 1인 상태이며, 계자전류를 그보다 늘리면 과여자로 앞선 역률, 줄이면 부족여자로 뒤진 역률이 된다.<br>즉 전기자전류는 계자전류 증가에 따라 감소하다가 최솟값을 지나 다시 증가하는 형태이므로, 전기자전류가 최소일 때 역률이 1이라는 설명이 옳다.</p>",
-"tip": "V곡선: 계자를 올리면 Ia가 U자 — 바닥이 역률 1. 그보다 적으면 앞선, 많으면 뒤진 역률."
+"tip": "V곡선: 계자를 올리면 Ia가 U자 — 바닥이 역률 1. 그보다 많으면 과여자로 앞선, 적으면 부족여자로 뒤진 역률이에요."
 },
 {
 "no": 47,
@@ -661,7 +661,7 @@
 "7"
 ],
 "ans": 3,
-"e": "<p>%저항강하는 정격전류가 흐를 때의 저항강하를 정격전압으로 나눈 값이다. 분자·분모에 정격전류를 곱하면<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>p</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>I</mi><mi>n</mi></msub><mi>r</mi></mrow><mrow><msub><mi>V</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msubsup><mi>I</mi><mi>n</mi><mn>2</mn></msubsup><mi>r</mi></mrow><mrow><msub><mi>V</mi><mi>n</mi></msub><msub><mi>I</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>P</mi><mi>c</mi></msub></mrow><mrow><msub><mi>P</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn></mrow></math><br>즉 임피던스와트(단락시험 시 동손)를 정격용량으로 나눈 값이 된다.<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>p</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>150</mn></mrow><mrow><mn>3</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>5</mn></mrow></math> %<br>임피던스전압 120 V는 %임피던스를 구할 때 쓰는 값이며 %저항강하 계산에는 필요하지 않다.</p>",
+"e": "<p>%저항강하는 정격전류가 흐를 때의 저항강하를 정격전압으로 나눈 값이다. 분자·분모에 정격전류를 곱하면<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>p</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>I</mi><mi>n</mi></msub><mi>r</mi></mrow><mrow><msub><mi>V</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msubsup><mi>I</mi><mi>n</mi><mn>2</mn></msubsup><mi>r</mi></mrow><mrow><msub><mi>V</mi><mi>n</mi></msub><msub><mi>I</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><msub><mi>P</mi><mi>c</mi></msub></mrow><mrow><msub><mi>P</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn></mrow></math><br>즉 임피던스와트(단락시험 시 동손)를 정격용량으로 나눈 값이 된다.<br><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>p</mi><mo>&#x0003D;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>150</mn></mrow><mrow><mn>3</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mstyle><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0003D;</mo><mn>5</mn></mrow></math> %<br>임피던스전압 120 V는 %임피던스를 구할 때 쓰는 값이며 %저항강하 계산에는 필요하지 않다.<br>참고로 주어진 값으로 %임피던스강하를 구하면 120/3000×100 = 4%가 되어 %저항강하 5%보다 작아진다. 문항에 주어진 수치가 서로 맞지 않는 것이며, %저항강하는 단락시험 동손만으로 계산하므로 답에는 영향이 없다.</p>",
 "tip": "%저항강하=단락시험 동손÷정격용량×100. 임피던스전압 120 V는 %Z 쪽 재료라 이 문제에선 쓰지 않는다."
 },
 {
@@ -1166,7 +1166,7 @@
 ],
 "ans": 2,
 "e": "<p>전력보안 가공통신선을 횡단보도교 위에 시설하는 경우에는 그 노면상 3m 이상의 높이를 확보해야 한다.<br>철도 궤도를 횡단하는 경우는 레일면상 6.5m 이상, 도로 위에 시설하는 경우는 지표상 5m 이상이어야 하고 교통에 지장을 줄 우려가 없을 때에 한해 4.5m까지만 감할 수 있으므로, 5m·2m로 제시한 나머지 값들은 기준에 맞지 않는다.</p>",
-"tip": "횡단보도교 3 m, 도로 5 m, 철도 6 m — 세 장소와 숫자를 짝지어 외운다."
+"tip": "횡단보도교 3 m, 도로 5 m(교통 지장 없으면 4.5 m), 철도 6.5 m — 세 장소와 숫자를 짝지어 외워요."
 },
 {
 "no": 84,
@@ -1333,8 +1333,8 @@
 "나동복 강선"
 ],
 "ans": 4,
-"e": "<p>저압 가공전선으로는 나전선, 절연전선, 다심형 전선, 케이블을 사용할 수 있으나, 나동복강선은 저압 가공전선으로 규정된 전선 종류에 해당하지 않아 사용할 수 없다.</p>",
-"tip": "저압 가공전선은 '절연된 것'만 — 나전선 계열(나동복강선)은 오답. 복수 정답 처리된 문제라는 점도 기억. ※ 2021년 KEC 개정 전 기준 문제예요."
+"e": "<p>저압 가공전선으로는 절연전선, 다심형 전선, 케이블을 사용할 수 있고, 나전선은 중성선이나 다중접지된 접지측 전선으로 쓰는 경우에만 예외적으로 허용된다. 나동복강선은 절연 피복이 없는 나전선이어서 이런 예외에 해당하지 않으므로 저압 가공전선으로 사용할 수 없다. 한편 확정답안에서는 ③ 다심형 전선도 함께 정답으로 인정되었는데, 출제 당시 기준으로 사용전압 400V 이상인 저압 가공전선에는 다심형 전선을 사용할 수 없었고 문제에 사용전압이 제시되지 않았기 때문이다. 현행 KEC에는 이 제한이 없어 지금 기준으로는 ④만 해당한다.</p>",
+"tip": "저압 가공전선은 절연전선·다심형 전선·케이블(나전선은 중성선·접지측만). 확정답안은 ③·④ 복수정답 — ③은 '400V 이상이면 다심형 전선 사용 불가'라는 옛 기준 때문이에요. ※ 2021년 KEC 개정 전 기준 문제예요."
 },
 {
 "no": 96,

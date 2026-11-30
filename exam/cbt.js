@@ -8,7 +8,7 @@
   var CONF = window.CBT_CONF || { dataBase: 'cbt-data/', imgPrefix: 'cbt-img/', lsKey: 'cbt.v1', layout: 'mobile' };
   var ROOT = document.getElementById('cbt-root');
   var RMAX = 5;
-  var DV = 4;                                 /* 해설·꿀팁 병합 데이터 버전 — 데이터가 바뀌면 올린다 */
+  var DV = 5;                                 /* 해설·꿀팁 병합 데이터 버전 — 데이터가 바뀌면 올린다 */
   var SUBJ = [
     { k: 1, n: '1 전기자기학', s: '전기자기학' },
     { k: 2, n: '2 전력공학', s: '전력공학' },

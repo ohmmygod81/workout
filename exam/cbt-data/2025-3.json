@@ -241,7 +241,7 @@
 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>4</mn></mrow><mrow><msub><mi>&#x003F5;</mi><mn>0</mn></msub></mrow></mfrac></mstyle></mrow></math>"
 ],
 "ans": 3,
-"e": "포아송 방정식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mo>&#x02207;</mo><mn>2</mn></msup><mi>V</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>&#x003C1;</mi></mrow><mrow><msub><mi>&#x003F5;</mi><mn>0</mn></msub></mrow></mfrac></mstyle></mrow></math>에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math>를 대입하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mo>&#x02207;</mo><mn>2</mn></msup><mi>V</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>4</mn><msub><mi>&#x003F5;</mi><mn>0</mn></msub></mrow></math>가 되어",
+"e": "포아송 방정식 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mo>&#x02207;</mo><mn>2</mn></msup><mi>V</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>&#x003C1;</mi></mrow><mrow><msub><mi>&#x003F5;</mi><mn>0</mn></msub></mrow></mfrac></mstyle></mrow></math>에 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>V</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math>를 대입하면 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mo>&#x02207;</mo><mn>2</mn></msup><mi>V</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math>이므로 <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>4</mn><msub><mi>&#x003F5;</mi><mn>0</mn></msub></mrow></math>가 되어 정답은 ③이다.",
 "tip": "포아송 ∇²V=−ρ/ε₀, 여기서 ∇²(x²+y²)=2+2=4 → ρ=−4ε₀. 부호가 마이너스인 게 핵심이라 '포아송은 마이너스'로 외우세요."
 },
 {
@@ -1011,7 +1011,7 @@
 "제2오버슈트 값을 최대오버슈트 값으로 나눈 것이다."
 ],
 "ans": 4,
-"e": "정답은 제2오버슈트 값을 최대오버슈트 값으로 나눈 것이다이다. 감쇠비는 과도응답이 진동하며 감쇠하는 정도를 나타내는 값으로, 인접한 오버슈트의 비인 (제2오버슈트)/(최대오버슈트, 즉 제1오버슈트)로 정의된다.",
+"e": "정답은 제2오버슈트 값을 최대오버슈트 값으로 나눈 것이다. 감쇠비는 과도응답이 진동하며 감쇠하는 정도를 나타내는 값으로, 인접한 오버슈트의 비인 (제2오버슈트)/(최대오버슈트, 즉 제1오버슈트)로 정의된다.",
 "tip": "감쇠비(decay ratio) = 제2오버슈트/최대오버슈트 — 작은 값을 큰 값으로 나눠 1보다 작게 나와야 정상이에요."
 },
 {
