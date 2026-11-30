@@ -391,3 +391,126 @@
 
 /* v3: 지수·아래첨자(10⁻³)가 줄바꿈으로 쪼개지지 않게 */
 #exam-root sup,#exam-root sub{white-space:nowrap;}
+
+/* ══════════════════════════════════════════════════════════
+   v4: ★ 별표(중요 문제) · 한 줄 메모 · 📊 과목별 현황
+   ══════════════════════════════════════════════════════════ */
+#exam-root .qhx{margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;}
+#exam-root .starbtn{display:inline-flex;align-items:center;justify-content:center;width:27px;height:25px;padding:0;
+  border:1.4px solid #e2ddd0;background:#fffdf7;color:#c9c3b2;font-size:15px;line-height:1;
+  cursor:pointer;touch-action:manipulation;transition:color .12s,border-color .12s,background .12s,transform .1s;}
+#exam-root .starbtn span{display:block;transform:translateY(-.5px);}
+#exam-root .starbtn.on{color:#d99b00;border-color:#e8c56a;background:#fff8e4;}
+#exam-root .starbtn:active{transform:scale(.88);}
+#exam-root .memo-btn{height:25px;padding:0 7px;border:1.4px solid #e2ddd0;background:#fffdf7;color:#8a8375;
+  font-size:9.5px;font-weight:900;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  touch-action:manipulation;}
+#exam-root .memo-btn.on{border-color:#e8c56a;background:#fff3d1;color:#8a5a00;}
+#exam-root .rfilt .fb.w3.on{background:#b8860b;border-color:#b8860b;}
+#exam-root .tools .tool.stats{flex:0 0 auto;justify-content:center;padding:0 11px;color:var(--blue);border-color:#c3d4e4;background:#fbfdff;}
+#exam-root .tools .tool.stats:active{background:#f0f6fc;}
+
+/* 한 줄 메모 — 노란 포스트잇 */
+#exam-root .qmemo{margin:9px 0 2px;padding:8px 10px 9px;background:#fffdf2;
+  border:1px solid #f0e4bd;border-left:3px solid #e6c15a;}
+#exam-root .qmemo-txt{margin:0;display:flex;gap:7px;font-size:12.5px;line-height:1.6;color:#4a3d1c;letter-spacing:-.1px;}
+#exam-root .qmemo-txt .mml{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.06em;color:#a9852a;padding-top:3px;}
+#exam-root .qmemo-txt .mmv{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+#exam-root .qmemo-edit{display:flex;gap:6px;align-items:center;margin:0;}
+#exam-root .qmemo-in{flex:1 1 auto;min-width:0;height:34px;padding:0 9px;border:1.4px solid #e3d3a3;background:#fff;
+  font-size:16px;line-height:1.4;color:#2b2b2b;font-family:inherit;border-radius:0;-webkit-appearance:none;}
+#exam-root .qmemo-in:focus{outline:0;border-color:#c9a84a;}
+#exam-root .qmemo-act{display:flex;gap:4px;flex:0 0 auto;}
+#exam-root .qmemo-act button{height:34px;padding:0 9px;font-size:11.5px;font-weight:900;border:1.4px solid #d9c89a;
+  background:#fff;color:#7a5a00;cursor:pointer;font-family:inherit;}
+#exam-root .qmemo-save{background:#7a5a00;color:#fff;border-color:#7a5a00;}
+#exam-root .qmemo-del{color:var(--red);border-color:#e7beb8;background:#fff;}
+#exam-root .qmemo.has.editing .qmemo-txt{display:none;}
+
+/* 📊 현황 — 전체 화면 시트 */
+#exam-root .stat{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;}
+#exam-root .stat[hidden]{display:none;}
+#exam-root .statbox{display:flex;flex-direction:column;height:100%;width:100%;max-width:640px;margin:0 auto;}
+#exam-root .stathead{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) var(--pad) 10px;
+  border-bottom:1px solid var(--hair);background:#fff;}
+#exam-root .stathead b{font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:-.4px;}
+#exam-root .stathead .stmode{font-size:10px;font-weight:800;color:var(--lgray);letter-spacing:-.2px;}
+#exam-root .statx{margin-left:auto;height:30px;padding:0 12px;border:1.5px solid var(--ink);background:#fff;
+  color:var(--ink);font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;}
+#exam-root .statbody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px var(--pad) calc(34px + env(safe-area-inset-bottom));}
+#exam-root .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+#exam-root .snum{border:1px solid var(--hair);background:#fcfcfc;padding:9px 5px;text-align:center;}
+#exam-root .snum b{display:block;font-size:18px;font-weight:900;line-height:1.1;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
+#exam-root .snum b em{font-style:normal;font-size:10px;font-weight:800;color:var(--lgray);}
+#exam-root .snum span{display:block;margin-top:3px;font-size:9px;font-weight:800;color:var(--gray);letter-spacing:-.2px;}
+#exam-root .snum.star b{color:#b8860b;}
+#exam-root .sblock{margin-top:18px;}
+#exam-root .sblock h3{margin:0 0 8px;display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:900;
+  color:var(--ink);letter-spacing:-.3px;}
+#exam-root .sblock h3 em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--lgray);letter-spacing:0;}
+#exam-root .sdist{display:flex;height:9px;background:#f1f1f1;overflow:hidden;}
+#exam-root .sdist i{display:block;height:100%;background:var(--dc,#ccc);}
+#exam-root .d1{--dc:#2563EB;}
+#exam-root .d2{--dc:#16A34A;}
+#exam-root .d3{--dc:#D97706;}
+#exam-root .d4{--dc:#DC2626;}
+#exam-root .d5{--dc:#7C3AED;}
+#exam-root .sleg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:7px;}
+#exam-root .sleg span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;font-weight:800;
+  color:var(--gray);letter-spacing:-.2px;}
+#exam-root .sleg b{font-size:13px;font-weight:900;color:var(--dc,#333);font-variant-numeric:tabular-nums;}
+#exam-root .srow{margin-top:12px;}
+#exam-root .sr1{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+#exam-root .sr1 .sn{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.3px;}
+#exam-root .sr1 .sv{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--gray);
+  font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+#exam-root .sr1 .sv b{color:var(--ink);font-weight:900;}
+#exam-root .sr1 .sv .spct{font-weight:900;color:var(--ink);margin-left:4px;}
+#exam-root .sbd{font-size:9px;font-weight:900;line-height:1;padding:3px 5px;letter-spacing:-.1px;white-space:nowrap;}
+#exam-root .sbd.ok{background:#eef7f1;color:#1f7a50;}
+#exam-root .sbd.warn{background:#fff4e5;color:#b45309;}
+#exam-root .sbd.bad{background:#fdf0ee;color:var(--red);}
+#exam-root .sbd.none{background:#f2f2f2;color:var(--lgray);}
+#exam-root .strack{position:relative;height:7px;margin-top:5px;background:#f1f1f1;}
+#exam-root .strack i{display:block;height:100%;background:#1f7a50;}
+#exam-root .strack i.ok{background:#1f7a50;}
+#exam-root .strack i.warn{background:#D97706;}
+#exam-root .strack i.bad{background:var(--red);}
+#exam-root .strack .tm{position:absolute;top:-2px;bottom:-2px;width:1px;background:rgba(17,17,17,.18);}
+#exam-root .strack .tm40{left:40%;}
+#exam-root .strack .tm60{left:60%;}
+#exam-root .strack.none{background:repeating-linear-gradient(90deg,#f4f4f4 0 6px,#fbfbfb 6px 12px);}
+#exam-root .sverdict{margin-top:18px;padding:10px 12px;border-left:3px solid var(--lgray);background:#fafafa;
+  font-size:12px;line-height:1.65;color:var(--gray);letter-spacing:-.2px;}
+#exam-root .sverdict b{color:var(--ink);font-weight:900;}
+#exam-root .sverdict.ok{border-left-color:#1f7a50;background:#f4faf6;}
+#exam-root .sverdict.warn{border-left-color:#D97706;background:#fffaf1;}
+#exam-root .sverdict.bad{border-left-color:var(--red);background:#fdf5f4;}
+#exam-root .snote{margin:10px 0 0;font-size:9.5px;line-height:1.6;color:var(--lgray);letter-spacing:-.1px;}
+#exam-root .sdist.none{background:repeating-linear-gradient(90deg,#f2f2f2 0 6px,#fbfbfb 6px 12px);}
+
+/* ── v4 아이패드: 사이드바 필터 4칸 · 📊 현황은 가운데 대화상자 ── */
+#exam-root .rpanel .rfilt .fb{flex:1 1 0;padding:0 2px;font-size:10.5px;}
+#exam-root .rpanel .fb.w3.on{background:#b8860b;border-color:#b8860b;}
+#exam-root .rpanel .tool.stats{color:var(--blue);border-color:#c3d4e4;background:#fbfdff;justify-content:center;}
+#exam-root .rpanel .tool.stats .tb{flex:0 1 auto;}
+#exam-root .stat{background:rgba(20,24,30,.35);align-items:center;justify-content:center;padding:22px;}
+#exam-root .statbox{background:#fff;height:auto;max-height:86vh;width:min(820px,92vw);border:1px solid #d8d8d8;
+  box-shadow:0 24px 60px rgba(0,0,0,.22);margin:0;}
+#exam-root .stathead{padding:16px 24px 12px;}
+#exam-root .stathead b{font-size:18px;}
+#exam-root .stathead .stmode{font-size:11px;}
+#exam-root .statbody{padding:16px 24px 26px;}
+#exam-root .snum b{font-size:21px;}
+#exam-root .snum span{font-size:10px;}
+#exam-root .sblock{margin-top:20px;}
+#exam-root .sblock h3{font-size:13px;}
+#exam-root .sleg b{font-size:14px;}
+#exam-root .sr1 .sn{font-size:13.5px;}
+#exam-root .sr1 .sv{font-size:11.5px;}
+#exam-root .strack{height:9px;}
+#exam-root .sverdict{font-size:13px;}
+#exam-root .qmeta .memo-btn,#exam-root .qmeta .starbtn{}
+#exam-root .strack.none .tm{display:none;}

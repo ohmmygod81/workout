@@ -20,7 +20,7 @@
   var SUBJ = [], DATA = {}, IDX = {};
   var S = {
     sid: null, part: {}, ans: {}, y: {}, no: {},
-    rnd: {}, tries: {}, wcnt: {}, wl: {}, skip: {}, wf: 0, wr: 0, mig: 0
+    rnd: {}, tries: {}, wcnt: {}, wl: {}, skip: {}, star: {}, memo: {}, wf: 0, wr: 0, mig: 0
   };
   var ready = false, saveT = 0, toastT = 0;
 
@@ -32,7 +32,8 @@
         S.sid = o.sid || null; S.part = o.part || {}; S.ans = o.ans || {};
         S.y = o.y || {}; S.no = o.no || {};
         S.rnd = o.rnd || {}; S.tries = o.tries || {}; S.wcnt = o.wcnt || {};
-        S.wl = o.wl || {}; S.skip = o.skip || {}; S.wf = 0; S.mig = o.mig ? 1 : 0;
+        S.wl = o.wl || {}; S.skip = o.skip || {}; S.star = o.star || {}; S.memo = o.memo || {};
+        S.wf = 0; S.mig = o.mig ? 1 : 0;
       }
     } catch (e) { }
   }
@@ -80,6 +81,17 @@
     var m = S.wl[sid] || {}, n = 0;
     for (var k in m) if (m[k]) n++;
     return n;
+  }
+  /* ★ 별표(중요 문제) · 한 줄 메모 — 문항 번호로 S.star/S.memo에 담아 동기화에 함께 실린다 */
+  function starOf(sid, no) { return !!((S.star[sid] || {})[no]); }
+  function starCount(sid) {
+    var m = S.star[sid] || {}, n = 0;
+    for (var k in m) if (m[k]) n++;
+    return n;
+  }
+  function memoOf(sid, no) {
+    var v = (S.memo[sid] || {})[no];
+    return (v === undefined || v === null) ? '' : String(v);
   }
   function totalWrong() {
     var n = 0;
@@ -198,6 +210,109 @@
     return val;
   }
 
+  /* ── ★ 별표 · 한 줄 메모 ── */
+  function starHTML(sid, no) {
+    var on = starOf(sid, no);
+    return '<button type="button" class="starbtn' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') +
+      '" aria-label="별표" title="별표 · 중요 문제로 표시"><span aria-hidden="true">★</span></button>';
+  }
+  function memoBtnHTML(sid, no) {
+    var t = memoOf(sid, no);
+    return '<button type="button" class="memo-btn' + (t ? ' on' : '') + '" aria-expanded="false" ' +
+      'aria-label="한 줄 메모" title="한 줄 메모">' + (t ? '메모 있음' : '메모') + '</button>';
+  }
+  function memoHTML(sid, no) {
+    var t = memoOf(sid, no);
+    return '<div class="qmemo' + (t ? ' has' : '') + '"' + (t ? '' : ' hidden') + '>' +
+      '<p class="qmemo-txt"><span class="mml">메모</span><span class="mmv">' + esc(t) + '</span></p>' +
+      '<form class="qmemo-edit" hidden><input class="qmemo-in" type="text" maxlength="140" ' +
+      'placeholder="이 문제 한 줄 메모" autocomplete="off" enterkeyhint="done" aria-label="한 줄 메모">' +
+      '<span class="qmemo-act"><button type="submit" class="qmemo-save">저장</button>' +
+      '<button type="button" class="qmemo-del">삭제</button></span></form></div>';
+  }
+  function paintStarMemo(qEl) {
+    var sid = qEl.dataset.sid, no = qEl.dataset.no;
+    var t = memoOf(sid, no), on = starOf(sid, no);
+    var st = qEl.querySelector('.starbtn');
+    if (st) { st.classList.toggle('on', on); st.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    var mb = qEl.querySelector('.memo-btn');
+    if (mb) { mb.classList.toggle('on', !!t); mb.textContent = t ? '메모 있음' : '메모'; }
+    var box = qEl.querySelector('.qmemo');
+    if (!box) return;
+    box.classList.toggle('has', !!t);
+    var v = box.querySelector('.mmv');
+    if (v) v.textContent = t;
+    if (!box.classList.contains('editing')) box.hidden = !t;
+  }
+  function cardsOf(sid, no) {
+    return document.querySelectorAll('.q[data-sid="' + sid + '"][data-no="' + no + '"]');
+  }
+  function setStar(sid, no, on) {
+    if (!S.star[sid]) S.star[sid] = {};
+    if (on) S.star[sid][no] = 1; else delete S.star[sid][no];
+    var cards = cardsOf(sid, no);
+    for (var i = 0; i < cards.length; i++) paintStarMemo(cards[i]);
+    saveNow();
+    syPush();
+    updateChrome();
+    if (S.wf === 3) applyFilters(S.sid);
+    toast(on ? '★ 별표했어요 · ★ 탭에서 모아 볼 수 있어요' : '별표를 풀었어요');
+  }
+  function setMemo(sid, no, text, silent) {
+    text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (!S.memo[sid]) S.memo[sid] = {};
+    if (text) S.memo[sid][no] = text; else delete S.memo[sid][no];
+    var cards = cardsOf(sid, no);
+    for (var i = 0; i < cards.length; i++) paintStarMemo(cards[i]);
+    saveNow();
+    syPush();
+    if (!silent) toast(text ? '메모를 저장했어요' : '메모를 지웠어요');
+  }
+  var MEMOLOCK = 0, MEMOACT = 0;
+  function openMemo(qEl) {
+    var box = qEl.querySelector('.qmemo');
+    if (!box) return;
+    var others = APP.querySelectorAll('.qmemo.editing');
+    for (var i = 0; i < others.length; i++) {
+      if (others[i] === box) continue;
+      var oq = others[i].closest('.q');
+      if (oq) commitMemo(oq);
+    }
+    box.hidden = false;
+    box.classList.add('editing');
+    var form = box.querySelector('.qmemo-edit');
+    if (form) form.hidden = false;
+    var inp = box.querySelector('.qmemo-in');
+    if (inp) inp.value = memoOf(qEl.dataset.sid, qEl.dataset.no);
+    var btn = qEl.querySelector('.memo-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (inp) setTimeout(function () {
+      try { inp.focus(); var l = inp.value.length; inp.setSelectionRange(l, l); } catch (e) { }
+    }, 30);
+  }
+  function closeMemo(qEl) {
+    var box = qEl.querySelector('.qmemo');
+    if (!box || !box.classList.contains('editing')) return;
+    MEMOLOCK = 1;
+    box.classList.remove('editing');
+    var form = box.querySelector('.qmemo-edit');
+    if (form) form.hidden = true;
+    var inp = box.querySelector('.qmemo-in');
+    if (inp) inp.blur();
+    var btn = qEl.querySelector('.memo-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    paintStarMemo(qEl);
+    MEMOLOCK = 0;
+  }
+  function commitMemo(qEl) {
+    if (MEMOLOCK) return;
+    var inp = qEl.querySelector('.qmemo-in');
+    if (!inp) return;
+    var changed = String(inp.value).replace(/\s+/g, ' ').trim().slice(0, 140) !== memoOf(qEl.dataset.sid, qEl.dataset.no);
+    setMemo(qEl.dataset.sid, qEl.dataset.no, inp.value, !changed);
+    closeMemo(qEl);
+  }
+
   function qHTML(sid, q, pre) {
     var n = pad3(q.no), p = pre || '';
     var h = [];
@@ -207,7 +322,8 @@
     h.push('<div class="qhead">');
     h.push('<div class="qh1"><span class="pnum"><span class="z">' + n.slice(0, 2) +
       '</span><span class="r">' + n.slice(2) + '</span></span>' +
-      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') + '</div>');
+      (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') +
+      '<span class="qhx">' + starHTML(sid, q.no) + memoBtnHTML(sid, q.no) + '</span></div>');
     h.push('<div class="qh2">' + stepsHTML(sid, q.no) + '<span class="qmeta"></span></div>');
     h.push('</div>');
     h.push('<div class="qtext">' + q.qtext + '</div>');
@@ -227,6 +343,7 @@
       '<span class="n">다시 확인해 보세요 ✕</span><span class="hint">오른쪽 <b>해설 보기</b>에서 풀이를 확인하세요</span>' +
       '<span class="vact" hidden><span class="vt2">오답 목록에서 뺄까요?</span>' +
       '<button type="button" class="vclr">해제</button><button type="button" class="vkeep">유지</button></span></div>');
+    h.push(memoHTML(sid, q.no));
     h.push('</div>');
     /* 우: 해설 카드 */
     h.push('<div class="qside"><details class="sol"><summary>' +
@@ -357,8 +474,10 @@
       var qs = sec.querySelectorAll('.q'), any = 0;
       for (var j = 0; j < qs.length; j++) {
         var no = qs[j].dataset.no;
-        var hide = (wf === 1 && !inWl(sid, no)) || (wf === 2 && !inSkip(sid, no)) ||
-                   (wf !== 2 && inSkip(sid, no));      /* Skip한 문제는 전체·틀린에서 숨김 */
+        var hide;
+        if (wf === 3) hide = !starOf(sid, no);              /* ★ 탭은 빼둔(Skip) 문제도 함께 보여 준다 */
+        else hide = (wf === 1 && !inWl(sid, no)) || (wf === 2 && !inSkip(sid, no)) ||
+                    inSkip(sid, no);      /* Skip한 문제는 전체·틀린에서 숨김 */
         if (qs[j].classList.contains('hide') !== hide) qs[j].classList.toggle('hide', hide);
         if (!hide) any = 1;
       }
@@ -381,7 +500,7 @@
   }
 
   function setFilter(w) {
-    S.wf = (w === 1 || w === 2) ? w : 0;
+    S.wf = (w === 1 || w === 2 || w === 3) ? w : 0;
     if (S.wr) exitWrongView(true);
     applyFilters(S.sid);
     updateChrome();
@@ -392,6 +511,9 @@
     } else if (S.wf === 2) {
       var ns = skipCount(S.sid);
       toast(ns ? ('Skip한 문제만 보는 중 · ' + ns + '문제') : '이 과목엔 Skip한 문제가 없어요 · 문제 오른쪽 Skip을 눌러 보세요');
+    } else if (S.wf === 3) {
+      var nst = starCount(S.sid);
+      toast(nst ? ('★ 별표한 문제만 보는 중 · ' + nst + '문제') : '이 과목엔 별표한 문제가 없어요 · 문제 오른쪽 ☆를 눌러 보세요');
     }
   }
 
@@ -422,6 +544,7 @@
     var el = qEl.querySelector('.qmeta');
     if (el) el.innerHTML = metaHTML(qEl.dataset.sid, qEl.dataset.no, qEl.id.indexOf('w-') === 0);
     paintSteps(qEl);
+    paintStarMemo(qEl);
   }
 
   /* 회독 칸 클릭: 누르면 그 회독수로, 같은 마지막 칸을 다시 누르면 한 칸 줄어든다 */
@@ -643,6 +766,8 @@
     if (fwcntEl) fwcntEl.textContent = pg.wrong;
     var fscntEl = $('fscnt');
     if (fscntEl) fscntEl.textContent = skipCount(sid);
+    var fstcntEl = $('fstcnt');
+    if (fstcntEl) fstcntEl.textContent = starCount(sid);
     if (sallp) sallp.textContent = pg.done + '/' + pg.total;
     markChips(sid);
     markParts(sid);
@@ -669,10 +794,13 @@
       var wopen = 0, wlMap = S.wl[sid] || {};
       for (var wk in wlMap) if (wlMap[wk] && !inSkip(sid, wk)) wopen++;
       var allSkipped = (S.wf === 1 && pg.wrong > 0 && wopen === 0);
+      var starNone = (S.wf === 3 && starCount(sid) === 0);
       emp.innerHTML = allSkipped
         ? '틀린 문제는 모두 <b>Skip</b>해 두었어요.<br>‘Skip’ 탭에서 다시 볼 수 있어요.'
-        : '이 과목엔 아직 틀린 문제가 없어요.<br>문제를 풀어 틀리면 자동으로 모아 둘게요.';
-      emp.hidden = !(none || allSkipped);
+        : (S.wf === 3
+          ? '아직 <b>별표</b>한 문제가 없어요.<br>문제 위 헤더의 <b>☆</b>를 누르면 중요 문제로 표시돼요.'
+          : '이 과목엔 아직 틀린 문제가 없어요.<br>문제를 풀어 틀리면 자동으로 모아 둘게요.');
+      emp.hidden = !(none || allSkipped || starNone);
     }
   }
 
@@ -795,6 +923,24 @@
 
     document.addEventListener('click', function (e) {
       if (!APP || !APP.contains(e.target)) return;   /* CBT 모드 클릭은 건드리지 않는다 */
+      var sb = e.target.closest('.starbtn');
+      if (sb) {
+        var qs0 = sb.closest('.q');
+        if (qs0) setStar(qs0.dataset.sid, qs0.dataset.no, !starOf(qs0.dataset.sid, qs0.dataset.no));
+        return;
+      }
+      var mb = e.target.closest('.memo-btn');
+      if (mb) {
+        var qm = mb.closest('.q');
+        if (qm) { if (qm.querySelector('.qmemo.editing')) closeMemo(qm); else openMemo(qm); }
+        return;
+      }
+      var mdel = e.target.closest('.qmemo-del');
+      if (mdel) {
+        var qd = mdel.closest('.q');
+        if (qd) { setMemo(qd.dataset.sid, qd.dataset.no, ''); closeMemo(qd); }
+        return;
+      }
       var rs = e.target.closest('.rsb');
       if (rs) { stepClick(rs); return; }
       var ch = e.target.closest('.ch');
@@ -833,6 +979,45 @@
       if (go) { exitWrongView(false); }
     });
 
+    /* 한 줄 메모 — 엔터(제출)·포커스 해제로 즉시 저장 */
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (!f || !f.classList || !f.classList.contains('qmemo-edit')) return;
+      if (!APP || !APP.contains(f)) return;          /* 📝 CBT 모드의 메모는 CBT 앱이 처리 */
+      e.preventDefault();
+      var q = f.closest('.q');
+      if (q) commitMemo(q);
+    });
+    document.addEventListener('focusout', function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains('qmemo-in')) return;
+      if (!APP || !APP.contains(t)) return;
+      if (MEMOACT) return;                 /* 삭제 버튼을 누른 순간의 포커스 해제 — 버튼이 처리한다 */
+      var q = t.closest('.q');
+      if (q) commitMemo(q);
+    });
+    function memoAct(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('.qmemo-del')) {
+        MEMOACT = 1;
+        setTimeout(function () { MEMOACT = 0; }, 600);
+      }
+    }
+    document.addEventListener('mousedown', memoAct, true);
+    document.addEventListener('touchstart', memoAct, true);
+
+    var stn = $('sbtn');
+    if (stn) stn.addEventListener('click', openStat);
+    var stx = $('statx');
+    if (stx) stx.addEventListener('click', closeStat);
+    var statEl = $('stat');
+    if (statEl) statEl.addEventListener('click', function (e) {
+      if (e.target === statEl) closeStat();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && statEl && !statEl.hidden) closeStat();
+    });
+
     var st = 0;
     window.addEventListener('scroll', function () {
       if (st) return;
@@ -847,6 +1032,108 @@
   }
 
   /* ══════════════════════════════════════════════════════════
+     📊 과목별 현황 — 이번 회독에 고른 답 기준 정답률 · 회독 분포 · Skip · ★
+     ══════════════════════════════════════════════════════════ */
+  function rateCls(r) { return r >= 60 ? 'ok' : (r >= 40 ? 'warn' : 'bad'); }
+  function rateLabel(r) { return r >= 60 ? '합격권' : (r >= 40 ? '보완 필요' : '과락 주의'); }
+
+  function statData() {
+    var per = [], tot = { q: 0, att: 0, ok: 0, skip: 0, star: 0 }, dist = [0, 0, 0, 0, 0, 0];
+    SUBJ.forEach(function (s) {
+      var qs = DATA[s.id] || [], map = S.ans[s.id] || {}, att = 0, ok = 0;
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i], v = +map[q.no] || 0;
+        if (v) { att++; if (v === q.ans) ok++; }
+        dist[rqOf(s.id, q.no)]++;
+        if (inSkip(s.id, q.no)) tot.skip++;
+        if (starOf(s.id, q.no)) tot.star++;
+      }
+      per.push({ name: s.name, total: qs.length, att: att, ok: ok });
+      tot.q += qs.length; tot.att += att; tot.ok += ok;
+    });
+    tot.rate = tot.att ? tot.ok / tot.att * 100 : null;
+    return { per: per, tot: tot, dist: dist };
+  }
+
+  function statHTML() {
+    var d = statData(), t = d.tot, dist = d.dist, h = [], i, r;
+    h.push('<div class="sgrid">');
+    h.push('<div class="snum"><b>' + t.q + '</b><span>총 문제</span></div>');
+    h.push('<div class="snum"><b>' + t.att + '</b><span>푼 문제 · 전체 ' +
+      (t.q ? Math.round(t.att / t.q * 100) : 0) + '%</span></div>');
+    h.push('<div class="snum"><b>' + t.skip + '</b><span>Skip</span></div>');
+    h.push('<div class="snum star"><b>' + t.star + '</b><span>★ 별표</span></div>');
+    h.push('</div>');
+
+    /* 회독 진행 분포 */
+    var marked = (dist[1] || 0) + (dist[2] || 0) + (dist[3] || 0) + (dist[4] || 0) + (dist[5] || 0);
+    h.push('<section class="sblock"><h3>회독 진행 <em>1회독 이상 · 최대 5회독' +
+      ((t.q && marked < t.q) ? ' · 미착수 ' + (t.q - marked) : '') + '</em></h3><div class="sdist' +
+      (marked ? '' : ' none') + '">');
+    for (r = 1; r <= RMAX; r++) {
+      var w = t.q ? (dist[r] / t.q * 100) : 0;
+      h.push('<i class="d' + r + '" style="width:' + w.toFixed(2) + '%" title="' + r + '회독 ' + dist[r] + '문제"></i>');
+    }
+    h.push('</div><div class="sleg">');
+    for (r = 1; r <= RMAX; r++) h.push('<span class="d' + r + '"><b>' + dist[r] + '</b>' + r + '회독</span>');
+    h.push('</div></section>');
+
+    /* 과목별 정답률 */
+    h.push('<section class="sblock"><h3>과목별 정답률 <em>이번 회독에 고른 답 기준</em></h3>');
+    for (i = 0; i < d.per.length; i++) {
+      var p = d.per[i], has = p.att > 0, rate = has ? p.ok / p.att * 100 : null, cls = has ? rateCls(rate) : 'none';
+      h.push('<div class="srow">');
+      h.push('<div class="sr1"><span class="sn">' + esc(p.name) + '</span>');
+      if (has) {
+        h.push('<span class="sv">정답 <b>' + p.ok + '</b> / 풀이 <b>' + p.att + '</b><span class="spct">' +
+          Math.round(rate) + '%</span></span>');
+        h.push('<span class="sbd ' + cls + '">' + rateLabel(rate) + '</span>');
+      } else {
+        h.push('<span class="sv">— 미풀이 <b>0</b> / <b>' + p.total + '</b></span>');
+        h.push('<span class="sbd none">—</span>');
+      }
+      h.push('</div><div class="strack' + (has ? '' : ' none') + '">');
+      if (has) h.push('<i class="' + cls + '" style="width:' + Math.max(1, rate).toFixed(1) + '%"></i>');
+      h.push('<span class="tm tm40" aria-hidden="true"></span><span class="tm tm60" aria-hidden="true"></span></div></div>');
+    }
+    h.push('</section>');
+
+    /* 한 줄 판정 */
+    var un = [], worst = null, minR = null;
+    d.per.forEach(function (p) {
+      if (!p.att) { un.push(p); return; }
+      var rr = p.ok / p.att * 100;
+      if (minR === null || rr < minR) { minR = rr; worst = p; }
+    });
+    var avg = t.rate, vc = 'warn', vtext;
+    if (!t.att) { vc = 'none'; vtext = '아직 푼 문제가 없어요 · 문제를 풀면 과목별 정답률이 여기에 쌓여요.'; }
+    else if (minR < 40) { vc = 'bad'; vtext = '<b>' + esc(worst.name) + ' ' + Math.round(minR) + '%</b> 과락 주의 · 평균 ' + Math.round(avg) + '%'; }
+    else if (un.length) { vc = 'warn'; vtext = '평균 <b>' + Math.round(avg) + '%</b> · 미풀이 ' + un.length + '과목(' +
+      un.slice(0, 3).map(function (p) { return esc(p.name); }).join('·') +
+      (un.length > 3 ? ' 외 ' + (un.length - 3) : '') + ') → 판정 보류'; }
+    else if (avg < 60) { vc = 'warn'; vtext = '평균 <b>' + Math.round(avg) + '%</b> · 전 과목 40% 이상이나 평균 60% 미만 → 보완 필요'; }
+    else { vc = 'ok'; vtext = '평균 <b>' + Math.round(avg) + '%</b> · 전 과목 40% 이상 → <b>합격권</b>'; }
+    h.push('<div class="sverdict ' + vc + '">' + vtext + '</div>');
+    h.push('<p class="snote">정답률 = 이번 회독에서 고른 답이 정답인 문항 ÷ 이번 회독에서 푼 문항 · 40% 미만 과락 주의 / 40~59% 보완 필요 / 60% 이상 합격권</p>');
+    return h.join('');
+  }
+
+  function openStat() {
+    var el = $('stat'), body = $('statbody');
+    if (!el) return;
+    if (body) body.innerHTML = statHTML();
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (body) body.scrollTop = 0;
+  }
+  function closeStat() {
+    var el = $('stat');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ══════════════════════════════════════════════════════════
      실시간 동기화 — Firebase Realtime Database REST
      경로: exam_sync_v1/choi_exam  (코팅반 데이터와 완전히 분리된 경로만 사용)
      아이폰·아이패드 두 기기가 같은 진행 기록(rnd·ans·tries·wcnt·wl)을 공유한다.
@@ -855,8 +1142,8 @@
        · 상태 변경 → localStorage 즉시 + 420ms 디바운스 PUT
      ══════════════════════════════════════════════════════════ */
   var SYURL = 'https://hoho-a270e-default-rtdb.firebaseio.com/exam_sync_v1/choi_exam';
-  var SYKEYS = ['rnd', 'ans', 'tries', 'wcnt', 'wl', 'skip'];
-  var SYQK = { ans: 1, tries: 1, wcnt: 1, wl: 1, skip: 1 };   /* 문항번호 키를 쓰는 맵만 'q' 접두어로 감싼다 */
+  var SYKEYS = ['rnd', 'ans', 'tries', 'wcnt', 'wl', 'skip', 'star', 'memo'];
+  var SYQK = { ans: 1, tries: 1, wcnt: 1, wl: 1, skip: 1, star: 1, memo: 1 };   /* 문항번호 키를 쓰는 맵만 'q' 접두어로 감싼다 */
   var SYLK = LSKEY + '.sync';
   var SY = {
     upd: 0, dev: '', ready: false, es: null, badge: null, state: '',
