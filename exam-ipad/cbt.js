@@ -384,7 +384,8 @@
       var art0 = rs.closest('.q');
       var ex0 = art0.dataset.ex, no0 = +art0.dataset.no;
       var cur = level(ex0, no0), want = +rs.dataset.r;
-      var checked = setLevel(ex0, no0, want <= cur ? want - 1 : want);
+      /* 같은 칸을 다시 누르면 한 칸 줄이고, 다른 칸을 누르면 그 회독수로 맞춘다(525 앱과 동일) */
+      var checked = setLevel(ex0, no0, want === cur ? cur - 1 : want);
       /* 오답 모아보기에서 회독을 체크하면 그 문제를 오답 목록에서 바로 뺀다 */
       if (checked && S.wv) {
         delete S.wrong[key(ex0, no0)];
