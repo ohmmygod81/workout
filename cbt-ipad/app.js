@@ -54,11 +54,19 @@
     }
     return o;
   }
-  function loadExam(id) {
+  function loadExam(id, tryn) {
     if (DATA[id]) return Promise.resolve(DATA[id]);
+    tryn = tryn || 0;
     return fetch(CONF.dataBase + id + '.json?v=1', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (o) { DATA[id] = fixImg(o); return DATA[id]; });
+      .then(function (o) { DATA[id] = fixImg(o); return DATA[id]; })
+      .catch(function (e) {
+        if (tryn < 2) {                       /* 깃허브 페이지 503 등 일시 오류는 한두 번 더 */
+          return new Promise(function (res) { setTimeout(res, 700 * (tryn + 1)); })
+            .then(function () { return loadExam(id, tryn + 1); });
+        }
+        throw e;
+      });
   }
   function loadAll() {
     return Promise.all(INDEX.map(function (e) { return loadExam(e.id); }));
@@ -307,7 +315,7 @@
       else {
         main.innerHTML = '<div class="loading">문제 데이터를 불러오는 중…</div>';
         loadExam(S.ex).then(function () { renderExam(); window.scrollTo(0, 0); })
-          .catch(function () { main.innerHTML = '<div class="loading">데이터를 불러오지 못했어요.</div>'; });
+          .catch(function () { main.innerHTML = '<div class="qempty">데이터를 불러오지 못했어요.<br>잠시 뒤 다시 눌러 주세요.</div>'; });
       }
       return;
     }
