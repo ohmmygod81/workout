@@ -448,9 +448,7 @@
     if (!qEl) return;
     var sid = qEl.dataset.sid, no = qEl.dataset.no, i = +btn.dataset.i, ans = +qEl.dataset.ans;
     if (!S.ans[sid]) S.ans[sid] = {};
-    /* 처음 푸는 문제인지는 ‘보기 선택’과 ‘회독 기록’ 둘 다로 판단 — 회독 체크로 보기 선택이
-       지워진 뒤 다시 풀어도 누적 오답 횟수가 부풀지 않는다 */
-    var first = !S.ans[sid][no] && !(+((S.tries[sid] || {})[no]) > 0);
+    var first = !S.ans[sid][no];      /* 이번 회독에서 처음 고른 답이면 누적 오답 횟수를 올린다 */
     S.ans[sid][no] = i;
     if (first) {
       /* 처음 풀면 최소 1회독을 자동으로 채운다(이미 2회독 이상 표시돼 있으면 그대로 둔다) */
