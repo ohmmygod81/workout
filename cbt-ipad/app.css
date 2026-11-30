@@ -23,7 +23,7 @@ button{font-family:inherit;}
 .topbar{
   position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;
   border-right:1px solid var(--hair);background:#fbfbfb;
-  padding:calc(env(safe-area-inset-top) + 18px) 18px 20px calc(env(safe-area-inset-left) + 18px);
+  padding:calc(env(safe-area-inset-top) + 14px) 16px 16px calc(env(safe-area-inset-left) + 16px);
   -webkit-overflow-scrolling:touch;
 }
 .brand{position:relative;}
@@ -31,14 +31,14 @@ button{font-family:inherit;}
 .brand h1{margin:3px 0 0;font-size:21px;line-height:1.2;font-weight:900;color:var(--ink);letter-spacing:-.7px;}
 .brand h1 .cnt{font-size:11px;font-weight:800;color:#fff;background:var(--red);padding:2px 6px;
   margin-left:7px;vertical-align:3px;letter-spacing:0;font-variant-numeric:tabular-nums;}
-.sideh{margin:20px 0 7px;font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--lgray);}
+.sideh{margin:16px 0 6px;font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--lgray);}
 .sideh b{color:var(--ink);letter-spacing:0;font-size:11px;}
 
 /* 회차: 2열 그리드 */
-.exbar{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,34px);grid-auto-flow:column;gap:5px;}
+.exbar{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,30px);grid-auto-flow:column;gap:4px;}
 .exbar .ex{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  height:34px;padding:0 6px;border:1.4px solid #dcdcdc;background:#fff;color:#3a3a3a;
-  font-size:12.5px;font-weight:800;letter-spacing:-.3px;touch-action:manipulation;}
+  height:30px;padding:0 6px;border:1.4px solid #dcdcdc;background:#fff;color:#3a3a3a;
+  font-size:12px;font-weight:800;letter-spacing:-.3px;touch-action:manipulation;}
 .exbar .ex .y{font-size:9.5px;font-weight:800;color:var(--lgray);letter-spacing:0;font-variant-numeric:tabular-nums;}
 .exbar .ex.on{background:var(--ink);border-color:var(--ink);color:#fff;}
 .exbar .ex.on .y{color:#c9c9c9;}
@@ -48,11 +48,11 @@ button{font-family:inherit;}
 
 /* 과목: 세로 목록 */
 .subbar{display:flex;flex-direction:column;gap:4px;}
-.subbar .sb{display:flex;align-items:center;height:34px;padding:0 11px;border:1.4px solid #dcdcdc;background:#fff;
+.subbar .sb{display:flex;align-items:center;height:32px;padding:0 11px;border:1.4px solid #dcdcdc;background:#fff;
   color:#3a3a3a;font-size:13px;font-weight:800;letter-spacing:-.4px;text-align:left;touch-action:manipulation;}
 .subbar .sb.on{background:var(--ink);border-color:var(--ink);color:#fff;}
 
-.fbar{display:flex;gap:5px;margin-top:16px;}
+.fbar{display:flex;gap:5px;margin-top:12px;}
 .fbar .fb{flex:1 1 0;height:34px;border:1.4px solid #dcdcdc;background:#fff;color:#3a3a3a;
   font-size:12.5px;font-weight:800;letter-spacing:-.3px;touch-action:manipulation;}
 .fbar .fb.on{background:var(--ink);border-color:var(--ink);color:#fff;}
@@ -61,7 +61,7 @@ button{font-family:inherit;}
 .wbtn{width:100%;margin-top:6px;height:36px;border:1.4px solid var(--ink);background:#fff;color:var(--ink);
   font-size:12.5px;font-weight:900;letter-spacing:-.3px;touch-action:manipulation;}
 .wbtn b{color:var(--red);font-variant-numeric:tabular-nums;}
-.pbox{margin-top:14px;display:flex;align-items:center;gap:9px;}
+.pbox{margin-top:12px;display:flex;align-items:center;gap:9px;}
 .pbar{flex:1 1 auto;height:4px;background:#e8e8e8;}
 .pbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .28s ease;}
 .pbox span{font-size:10.5px;font-weight:800;color:var(--lgray);font-variant-numeric:tabular-nums;}
