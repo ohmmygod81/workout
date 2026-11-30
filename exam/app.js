@@ -669,7 +669,17 @@
     updateTOC(s);
     updatePartHeads(sid);
     var emp = root.querySelector('.book[data-sid="' + sid + '"] .wempty');
-    if (emp) emp.hidden = !(S.wf === 1 && pg.wrong === 0);
+    if (emp) {
+      /* 틀린 탭이 비는 경우는 두 가지 — 틀린 문제가 아예 없을 때, 아니면 틀린 문제를 모두 Skip 했을 때 */
+      var none = (S.wf === 1 && pg.wrong === 0);
+      var wopen = 0, wlMap = S.wl[sid] || {};
+      for (var wk in wlMap) if (wlMap[wk] && !inSkip(sid, wk)) wopen++;
+      var allSkipped = (S.wf === 1 && pg.wrong > 0 && wopen === 0);
+      emp.innerHTML = allSkipped
+        ? '틀린 문제는 모두 <b>Skip</b>해 두었어요.<br>‘Skip’ 탭에서 다시 볼 수 있어요.'
+        : '이 과목엔 아직 틀린 문제가 없어요.<br>문제를 풀어 틀리면 자동으로 모아 둘게요.';
+      emp.hidden = !(none || allSkipped);
+    }
   }
 
   /* ── 과목 전환 ── */

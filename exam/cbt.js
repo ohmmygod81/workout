@@ -228,7 +228,7 @@
         '</span><span class="sc">' + list.length + '문제</span></div>');
       for (var j = 0; j < list.length; j++) h.push(qHTML(S.ex, list[j]));
     }
-    if (!shown) h.push('<div class="qempty">' + (S.filt === 1 ? '이 회차에 틀린 문제가 없어요.' : S.filt === 2 ? 'Skip한 문제가 없어요.<br>문제 아래 <b>Skip</b>을 누르면 쉬운 문제를 여기로 모아 둘 수 있어요.' : '표시할 문제가 없어요.') + '</div>');
+    if (!shown) h.push('<div class="qempty">' + (S.filt === 1 ? (exw ? '틀린 문제는 모두 <b>Skip</b>해 두었어요.<br>‘Skip’ 탭에서 다시 볼 수 있고, 틀린 개수에는 그대로 잡힙니다.' : '이 회차에 틀린 문제가 없어요.') : S.filt === 2 ? 'Skip한 문제가 없어요.<br>문제 아래 <b>Skip</b>을 누르면 쉬운 문제를 여기로 모아 둘 수 있어요.' : '표시할 문제가 없어요.') + '</div>');
     main.innerHTML = h.join('');
     chrome();
   }
