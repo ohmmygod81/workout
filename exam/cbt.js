@@ -353,7 +353,7 @@
       }
       if (!list.length) continue;
       shown += list.length;
-      h.push('<div class="subhead"><span class="sn">' + sk + '과목</span><span class="st">' + SUBJNAME[sk] +
+      h.push('<div class="subhead"><span class="stsub">' + sk + '과목</span><span class="st">' + SUBJNAME[sk] +
         '</span><span class="sc">' + list.length + '문제</span></div>');
       for (var j = 0; j < list.length; j++) h.push(qHTML(S.ex, list[j]));
     }
@@ -659,41 +659,41 @@
 
   function statHTML(scope) {
     var d = statData(scope), t = d.tot, dist = d.dist, h = [], i, r;
-    h.push('<div class="sgrid">');
-    h.push('<div class="snum"><b>' + t.q.toLocaleString() + '</b><span>총 문제</span></div>');
-    h.push('<div class="snum"><b>' + t.att + '</b><span>푼 문제 · 전체 ' +
+    h.push('<div class="stgrid">');
+    h.push('<div class="stnum"><b>' + t.q.toLocaleString() + '</b><span>총 문제</span></div>');
+    h.push('<div class="stnum"><b>' + t.att + '</b><span>푼 문제 · 전체 ' +
       (t.q ? Math.round(t.att / t.q * 100) : 0) + '%</span></div>');
-    h.push('<div class="snum"><b>' + t.skip + '</b><span>Skip</span></div>');
-    h.push('<div class="snum star"><b>' + t.star + '</b><span>★ 별표</span></div>');
+    h.push('<div class="stnum"><b>' + t.skip + '</b><span>Skip</span></div>');
+    h.push('<div class="stnum star"><b>' + t.star + '</b><span>★ 별표</span></div>');
     h.push('</div>');
 
     var marked = (dist[1] || 0) + (dist[2] || 0) + (dist[3] || 0) + (dist[4] || 0) + (dist[5] || 0);
-    h.push('<section class="sblock"><h3>회독 진행 <em>1회독 이상 · 최대 5회독' +
-      ((t.q && marked < t.q) ? ' · 미착수 ' + (t.q - marked) : '') + '</em></h3><div class="sdist' +
+    h.push('<section class="stblock"><h3>회독 진행 <em>1회독 이상 · 최대 5회독' +
+      ((t.q && marked < t.q) ? ' · 미착수 ' + (t.q - marked) : '') + '</em></h3><div class="stdist' +
       (marked ? '' : ' none') + '">');
     for (r = 1; r <= RMAX; r++) {
       var w = t.q ? (dist[r] / t.q * 100) : 0;
       h.push('<i class="d' + r + '" style="width:' + w.toFixed(2) + '%" title="' + r + '회독 ' + dist[r] + '문제"></i>');
     }
-    h.push('</div><div class="sleg">');
+    h.push('</div><div class="stleg">');
     for (r = 1; r <= RMAX; r++) h.push('<span class="d' + r + '"><b>' + dist[r] + '</b>' + r + '회독</span>');
     h.push('</div></section>');
 
-    h.push('<section class="sblock"><h3>과목별 정답률 <em>' +
+    h.push('<section class="stblock"><h3>과목별 정답률 <em>' +
       (scope === 'all' ? '22회차 누적 · 고른 답 기준' : '이번 회차에 고른 답 기준') + '</em></h3>');
     for (i = 0; i < d.per.length; i++) {
       var p = d.per[i], has = p.att > 0, rate = has ? p.ok / p.att * 100 : null, cls = has ? rateCls(rate) : 'none';
-      h.push('<div class="srow">');
-      h.push('<div class="sr1"><span class="sn">' + escHTML(p.name) + '</span>');
+      h.push('<div class="strow">');
+      h.push('<div class="sthead"><span class="stsub">' + escHTML(p.name) + '</span>');
       if (has) {
-        h.push('<span class="sv">정답 <b>' + p.ok + '</b> / 풀이 <b>' + p.att + '</b><span class="spct">' +
+        h.push('<span class="stval">정답 <b>' + p.ok + '</b> / 풀이 <b>' + p.att + '</b><span class="stpct">' +
           Math.round(rate) + '%</span></span>');
-        h.push('<span class="sbd ' + cls + '">' + rateLabel(rate) + '</span>');
+        h.push('<span class="stbadge ' + cls + '">' + rateLabel(rate) + '</span>');
       } else {
-        h.push('<span class="sv">— 미풀이 <b>0</b> / <b>' + p.total + '</b></span>');
-        h.push('<span class="sbd none">—</span>');
+        h.push('<span class="stval">— 미풀이 <b>0</b> / <b>' + p.total + '</b></span>');
+        h.push('<span class="stbadge none">—</span>');
       }
-      h.push('</div><div class="strack' + (has ? '' : ' none') + '">');
+      h.push('</div><div class="stbar' + (has ? '' : ' none') + '">');
       if (has) h.push('<i class="' + cls + '" style="width:' + Math.max(1, rate).toFixed(1) + '%"></i>');
       h.push('<span class="tm tm40" aria-hidden="true"></span><span class="tm tm60" aria-hidden="true"></span></div></div>');
     }
@@ -713,8 +713,8 @@
       (un.length > 3 ? ' 외 ' + (un.length - 3) : '') + ') → 판정 보류'; }
     else if (avg < 60) { vc = 'warn'; vtext = '평균 <b>' + Math.round(avg) + '%</b> · 전 과목 40% 이상이나 평균 60% 미만 → 보완 필요'; }
     else { vc = 'ok'; vtext = '평균 <b>' + Math.round(avg) + '%</b> · 전 과목 40% 이상 → <b>합격권</b>'; }
-    h.push('<div class="sverdict ' + vc + '">' + vtext + '</div>');
-    h.push('<p class="snote">정답률 = 고른 답이 정답인 문항 ÷ 푼 문항 · 40% 미만 과락 주의 / 40~59% 보완 필요 / 60% 이상 합격권</p>');
+    h.push('<div class="stverdict ' + vc + '">' + vtext + '</div>');
+    h.push('<p class="stnote">정답률 = 고른 답이 정답인 문항 ÷ 푼 문항 · 40% 미만 과락 주의 / 40~59% 보완 필요 / 60% 이상 합격권</p>');
     return h.join('');
   }
 
