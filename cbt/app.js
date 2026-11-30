@@ -5,6 +5,7 @@
 
   var CONF = window.CBT_CONF || { dataBase: 'data/', imgPrefix: 'img/', lsKey: 'cbt.v1', layout: 'mobile' };
   var RMAX = 5;
+  var DV = 2;                                 /* 해설·꿀팁 병합 데이터 버전 — 데이터가 바뀌면 올린다 */
   var SUBJ = [
     { k: 1, n: '1 전기자기학', s: '전기자기학' },
     { k: 2, n: '2 전력공학', s: '전력공학' },
@@ -57,7 +58,7 @@
   function loadExam(id, tryn) {
     if (DATA[id]) return Promise.resolve(DATA[id]);
     tryn = tryn || 0;
-    return fetch(CONF.dataBase + id + '.json?v=1', { cache: 'force-cache' })
+    return fetch(CONF.dataBase + id + '.json?v=' + DV, { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (o) { DATA[id] = fixImg(o); return DATA[id]; })
       .catch(function (e) {
@@ -132,6 +133,7 @@
 
   function qHTML(ex, q, pre) {
     var k = key(ex, q.no), sel = +S.sel[k] || 0, isW = !!S.wrong[k];
+    var hasE = !!(q.e && q.e.trim()), hasT = !!(q.tip && q.tip.trim());
     var cls = 'q' + (level(ex, q.no) >= RMAX ? ' master' : '');
     var h = ['<article class="' + cls + '" id="' + (pre || '') + ex + '-q' + String(q.no).padStart(3, '0') +
       '" data-ex="' + ex + '" data-no="' + q.no + '" data-ans="' + q.ans + '">'];
@@ -157,13 +159,16 @@
     h.push('<span class="res' + (sel ? (sel === q.ans ? ' ok' : ' no') : '') + '">' +
       (sel ? (sel === q.ans ? '정답 ' + ROUND[q.ans - 1] : '내 답 ' + ROUND[sel - 1] + ' · 정답 ' + ROUND[q.ans - 1]) : '') + '</span>');
     h.push('<span class="sp"></span>');
-    if (q.e) h.push('<button type="button" class="tbtn expbtn' + (sel ? ' on' : '') + '" data-act="exp">해설</button>');
+    if (hasE || hasT) h.push('<button type="button" class="tbtn expbtn' + (sel ? ' on' : '') + '" data-act="exp">해설</button>');
     if (isW) h.push('<button type="button" class="tbtn wclr" data-act="wclr">오답 해제</button>');
     h.push('</div>');
-    if (q.e) {
-      var long = q.e.replace(/<[^>]+>/g, '').length > 420;
-      h.push('<div class="expl' + (long ? ' long' : '') + '"' + (sel ? '' : ' hidden') + '><span class="eh">해설</span>' + q.e +
+    if (hasE || hasT) {
+      var long = hasE && q.e.replace(/<[^>]+>/g, '').length > 420;
+      h.push('<div class="xwrap"' + (sel ? '' : ' hidden') + '>');
+      if (hasE) h.push('<div class="expl' + (long ? ' long' : '') + '"><span class="eh">해설</span>' + q.e +
         (long ? '<button type="button" class="more" data-act="more">해설 더 보기</button>' : '') + '</div>');
+      if (hasT) h.push('<div class="tipbox"><span class="th">💡 문제 푸는 꿀팁</span>' + q.tip + '</div>');
+      h.push('</div>');
     }
     h.push('</article>');
     return h.join('');
@@ -277,7 +282,8 @@
     if (badge) { badge.className = 'badge' + (sel ? (sel === ans ? ' ok' : ' no') : ''); badge.textContent = sel ? (sel === ans ? '정답' : '오답') : ''; }
     var res = el.querySelector('.res');
     if (res) { res.className = 'res' + (sel ? (sel === ans ? ' ok' : ' no') : ''); res.textContent = sel ? (sel === ans ? '정답 ' + ROUND[ans - 1] : '내 답 ' + ROUND[sel - 1] + ' · 정답 ' + ROUND[ans - 1]) : ''; }
-    var ex = el.querySelector('.expl'); if (ex && sel) ex.hidden = false;
+    var xw = el.querySelector('.xwrap');
+    if (xw && sel) { xw.hidden = false; var eb = el.querySelector('.expbtn'); if (eb) eb.classList.add('on'); }
   }
   function findQ(ex, no) {
     var d = DATA[ex]; if (!d) return null;
@@ -339,7 +345,7 @@
     if (act) {
       var art = act.closest('.q');
       if (act.dataset.act === 'exp') {
-        var e = art.querySelector('.expl');
+        var e = art.querySelector('.xwrap') || art.querySelector('.expl');
         if (e) { e.hidden = !e.hidden; act.classList.toggle('on', !e.hidden); }
       } else if (act.dataset.act === 'more') {
         var box = act.closest('.expl');
@@ -496,7 +502,7 @@
   function boot() {
     renderSubbar();
     syStart();
-    fetch(CONF.dataBase + 'index.json?v=1', { cache: 'force-cache' })
+    fetch(CONF.dataBase + 'index.json?v=' + DV, { cache: 'force-cache' })
       .then(function (r) { return r.json(); })
       .then(function (list) {
         INDEX = list;
