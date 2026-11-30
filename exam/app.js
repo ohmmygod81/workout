@@ -6,10 +6,11 @@
 
   var MARK = ['①', '②', '③', '④'];
   var LSKEY = 'exam.v1';
+  var APP = document.getElementById('exam-root');   /* 이 앱의 루트 — 한 페이지 안의 CBT 앱과 분리 */
   function $(id) { return document.getElementById(id); }
   var root = $('books'), wview = $('wview');
   var subjbar = $('subjbar'), chipsEl = $('chips');
-  var tocEl = $('toc'), tocSum = $('tocsum'), tocBox = document.querySelector('.toc');
+  var tocEl = $('toc'), tocSum = $('tocsum'), tocBox = APP.querySelector('.toc');
   var leadEl = $('lead'), cntEl = $('hcnt');
   var rnorm = $('rnorm'), rwrong = $('rwrong');
   var rnumEl = $('rnum'), rprogEl = $('rprog'), pbarEl = $('pbarfill'), fwcntEl = $('fwcnt');
@@ -587,7 +588,7 @@
       if (tnoteEl) tnoteEl.hidden = true;
       if (tocBox) tocBox.hidden = true;
       if (chipsEl) chipsEl.hidden = true;
-      var pb0 = document.querySelector('.rbar .pbar');
+      var pb0 = APP.querySelector('.rbar .pbar');
       if (pb0) pb0.hidden = true;
       return;
     }
@@ -597,7 +598,7 @@
     if (tnoteEl) tnoteEl.hidden = false;
     if (tocBox) tocBox.hidden = false;
     if (chipsEl) chipsEl.hidden = false;
-    var pb1 = document.querySelector('.rbar .pbar');
+    var pb1 = APP.querySelector('.rbar .pbar');
     if (pb1) pb1.hidden = false;
     var r = rndOf(sid), pg = progOf(sid), top = r >= RMAX;
     if (rnumEl) rnumEl.textContent = r;
@@ -672,10 +673,10 @@
   }
 
   function setHH() {
-    var tb = document.querySelector('.topbar');
+    var tb = APP ? APP.querySelector('.topbar') : null;
     if (!tb) return;
     headH = Math.round(tb.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--hh', headH + 'px');
+    APP.style.setProperty('--hh', headH + 'px');
   }
 
   /* ── 이벤트 ── */
@@ -728,6 +729,7 @@
     if (wb) wb.addEventListener('click', function () { openWrongView(); });
 
     document.addEventListener('click', function (e) {
+      if (!APP || !APP.contains(e.target)) return;   /* CBT 모드 클릭은 건드리지 않는다 */
       var rs = e.target.closest('.rsb');
       if (rs) { stepClick(rs); return; }
       var ch = e.target.closest('.ch');
@@ -797,7 +799,7 @@
 
   /* ── 상태 배지(상단 브랜드 줄 오른쪽) ── */
   function syBuildBadge() {
-    var host = document.querySelector('.brand') || document.querySelector('.sbrand') || document.body;
+    var host = (APP && (APP.querySelector('.brand') || APP.querySelector('.sbrand'))) || document.body;
     var b = document.createElement('div');
     b.id = 'syncbadge';
     b.className = 'syncbadge conn';

@@ -1,0 +1,37 @@
+/* 한 페이지 = 두 앱(⚡전기치트키 525 · 📝CBT 2,000) 공통 껍데기
+   아이패드 에어 가로모드 1180×820 — 모드 탭은 좌측 사이드바 맨 위에 붙는다. */
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden;color-scheme:light;height:100%;}
+html,body{margin:0;padding:0;background:#fff;height:100%;}
+body{
+  color:#242424;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.7; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;}
+a{color:inherit;}
+button{font-family:inherit;}
+
+/* ── 모드 전환 탭 (두 앱 사이드바 공통 · 셸이 한 번에 제어) ── */
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 10px;}
+.mtabs .mt{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 4px;
+  border:1.5px solid #dcdcdc;background:#fff;color:#3a3a3a;border-radius:0;
+  font-size:10px;font-weight:900;letter-spacing:-.4px;line-height:1;
+  font-family:inherit;white-space:nowrap;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.mtabs .mt b{font-weight:900;color:#9a9a9a;font-variant-numeric:tabular-nums;letter-spacing:0;}
+.mtabs .mt.on{background:#111;border-color:#111;color:#fff;}
+.mtabs .mt.on b{color:#c9c9c9;}
+.mtabs .mt:active{background:#f2f2f2;}
+.mtabs .mt.on:active{background:#111;}
+
+/* 동기화 배지가 모드 탭과 겹치지 않게 사이드바 블록 아래쪽으로 */
+#exam-root .syncbadge,#cbt-root .syncbadge{top:auto;bottom:2px;right:11px;}
+
+/* 두 앱의 사이드바 폭을 같게 맞춰 모드를 오갈 때 본문이 흔들리지 않게 */
+#cbt-root{--side:238px;}

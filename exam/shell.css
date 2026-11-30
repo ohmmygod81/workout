@@ -1,0 +1,31 @@
+/* 한 페이지 = 두 앱(⚡전기치트키 525 · 📝CBT 2,000) 공통 껍데기
+   아이폰 15 프로 393×852 기준 — 모드 탭은 각 앱 헤더 첫 줄에 붙어 헤더 높이를 거의 늘리지 않는다. */
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden;color-scheme:light;}
+html,body{margin:0;padding:0;background:#fff;}
+body{
+  color:#2b2b2b;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.7; word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;}
+button{font-family:inherit;}
+
+/* ── 모드 전환 탭 (두 앱 헤더 공통 · 같은 .mt 집합을 셸이 한 번에 제어) ── */
+.mtabs{display:flex;align-items:center;gap:4px;margin:0 0 3px;}
+.mtabs .mt{
+  display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;
+  border:1.5px solid #dcdcdc;background:#fff;color:#3a3a3a;border-radius:0;
+  font-size:10.5px;font-weight:900;letter-spacing:-.3px;line-height:1;
+  font-family:inherit;white-space:nowrap;touch-action:manipulation;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.mtabs .mt b{font-weight:900;color:#9a9a9a;font-variant-numeric:tabular-nums;letter-spacing:0;}
+.mtabs .mt.on{background:#111;border-color:#111;color:#fff;}
+.mtabs .mt.on b{color:#c9c9c9;}
+.mtabs .mt:active{background:#f2f2f2;}
+.mtabs .mt.on:active{background:#111;}

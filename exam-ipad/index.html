@@ -5,21 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<title>전기기사 핵심기출 · 아이패드 가로모드</title>
+<title>전기기사 기출 · 핵심기출 525 + CBT 2,000 · 아이패드</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="전기기사 기출 iPad">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="전기기사 필기 핵심기출 통합 — 아이패드 에어 가로모드용. 좌측 과목·PART 목차 사이드바 + 문제·해설 2단, 보기 즉시 채점">
+<meta name="description" content="전기기사 필기 한 앱(아이패드 에어 가로모드) — ⚡ 전기치트키 525 + 📝 CBT 기출 2,000 · 좌측 사이드바에서 모드·과목·회차 전환">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="cbt.css?v=1">
+<link rel="stylesheet" href="shell.css?v=1">
 </head>
 <body>
+<!-- ══════════ ⚡ 전기치트키 525 ══════════ -->
+<div id="exam-root" class="approot">
 <aside class="side">
   <div class="sbrand">
+    <nav class="mtabs" aria-label="문제 모드 선택">
+      <button type="button" class="mt on" data-mode="exam" aria-pressed="true">⚡ 전기치트키 <b>525</b></button>
+      <button type="button" class="mt" data-mode="cbt" aria-pressed="false">📝 CBT 기출 <b>2,000</b></button>
+    </nav>
     <div class="skick">전기기사 필기 · 통합</div>
     <h1>핵심 기출<b id="hcnt">525</b></h1>
     <p class="snote">아이패드 에어 가로모드판</p>
@@ -66,6 +74,46 @@
   <span>배러데이 소현쌤 「전기기사 필기 치트키」 강의 기반 개인 복습 정리본</span>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=6"></script>
+</div>
+
+<!-- ══════════ 📝 CBT 기출 2,000 ══════════ -->
+<div id="cbt-root" class="approot" hidden>
+<div class="app">
+  <aside class="topbar">
+    <div class="brand">
+      <nav class="mtabs" aria-label="문제 모드 선택">
+        <button type="button" class="mt" data-mode="exam" aria-pressed="false">⚡ 전기치트키 <b>525</b></button>
+        <button type="button" class="mt on" data-mode="cbt" aria-pressed="true">📝 CBT 기출 <b>2,000</b></button>
+      </nav>
+      <div class="kick">전기기사 필기 · 2016~2022 기출</div>
+      <h1>기출 CBT<span class="cnt" id="c-hcnt">2,000</span></h1>
+    </div>
+    <div class="pbox"><div class="pbar"><i id="c-pfill"></i></div><span id="c-ptext">0/100</span></div>
+    <div class="sideh">회차 <b id="c-exnow"></b></div>
+    <nav class="exbar" id="c-exbar" aria-label="회차 선택"></nav>
+    <div class="sideh">과목</div>
+    <div class="subbar" id="c-subbar" role="group" aria-label="과목 필터"></div>
+    <div class="fbar">
+      <button type="button" class="fb on" data-f="0">전체</button>
+      <button type="button" class="fb w1" data-f="1">틀린 <b id="c-fwc">0</b></button>
+    </div>
+    <button type="button" class="wbtn" id="c-wbtn">오답 모아보기 <b id="c-wn">0</b></button>
+  </aside>
+  <main id="c-main"><div class="loading">문제 데이터를 불러오는 중…</div></main>
+</div>
+<div class="sheet" id="c-sheet" hidden>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-label="오답 모아보기">
+    <div class="shead"><b>오답 모아보기</b><span id="c-scnt">0문제</span>
+      <button type="button" class="clr" id="c-wclear">오답 전체 해제</button>
+      <button type="button" class="xbtn" id="c-wback">닫기</button></div>
+    <div class="sbody" id="c-wbody"></div>
+  </div>
+</div>
+</div>
+
+<script>window.CBT_CONF = { dataBase: '../exam/cbt-data/', imgPrefix: '../exam/cbt-img/', lsKey: 'cbt.ipad.v1', layout: 'ipad' };</script>
+<script src="app.js?v=7"></script>
+<script src="cbt.js?v=1"></script>
+<script src="shell.js?v=1"></script>
 </body>
 </html>

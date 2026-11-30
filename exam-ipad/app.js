@@ -6,6 +6,7 @@
 
   var MARK = ['①', '②', '③', '④'];
   var LSKEY = 'exam.ipad.v1';
+  var APP = document.getElementById('exam-root');   /* 이 앱의 루트 — 한 페이지 안의 CBT 앱과 분리 */
   function $(id) { return document.getElementById(id); }
   var root = $('books'), wview = $('wview');
   var ssubj = $('ssubj'), snav = $('snparts'), sall = $('sall'), sallp = $('sallp');
@@ -602,13 +603,13 @@
     if (S.wr) {
       rnorm.hidden = true; rwrong.hidden = false;
       if (rwcntEl) rwcntEl.textContent = tot + '문제';
-      var pb0 = document.querySelector('.rpanel .pbar');
+      var pb0 = APP.querySelector('.rpanel .pbar');
       if (pb0) pb0.hidden = true;
       if (chiprow) chiprow.hidden = true;
       return;
     }
     rnorm.hidden = false; rwrong.hidden = true;
-    var pb1 = document.querySelector('.rpanel .pbar');
+    var pb1 = APP.querySelector('.rpanel .pbar');
     if (pb1) pb1.hidden = false;
     if (chiprow) chiprow.hidden = false;
     var fbs = rnorm.querySelectorAll('.fb');
@@ -736,6 +737,7 @@
     });
 
     document.addEventListener('click', function (e) {
+      if (!APP || !APP.contains(e.target)) return;   /* CBT 모드 클릭은 건드리지 않는다 */
       var rs = e.target.closest('.rsb');
       if (rs) { stepClick(rs); return; }
       var ch = e.target.closest('.ch');
@@ -808,7 +810,7 @@
 
   /* ── 상태 배지(상단 브랜드 줄 오른쪽) ── */
   function syBuildBadge() {
-    var host = document.querySelector('.brand') || document.querySelector('.sbrand') || document.body;
+    var host = (APP && (APP.querySelector('.brand') || APP.querySelector('.sbrand'))) || document.body;
     var b = document.createElement('div');
     b.id = 'syncbadge';
     b.className = 'syncbadge conn';
