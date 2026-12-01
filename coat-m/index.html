@@ -219,6 +219,8 @@ main{
   background:rgba(59,130,246,.10); border:1px solid rgba(59,130,246,.18);
   padding:2px 9px; border-radius:999px;
 }
+.shift-chip.is-day{color:#b45309; background:rgba(245,158,11,.13); border-color:rgba(245,158,11,.24);}
+.shift-chip.is-night{color:#4338ca; background:rgba(79,70,229,.10); border-color:rgba(79,70,229,.20);}
 .it-title{
   font-size:14.5px; font-weight:800; color:var(--text); line-height:1.35;
   margin-bottom:11px; word-break:break-word; letter-spacing:-.2px;
@@ -796,7 +798,7 @@ function renderNoticeList(list){
     <article class="item acc-notice">
       <div class="it-head">
         <span class="it-date">${r.date || ''}</span>
-        ${r.shift ? `<span class="shift-chip">${r.shift}</span>` : ''}
+        ${r.shift ? `<span class="shift-chip ${r.shift==='주간'?'is-day':(r.shift==='야간'?'is-night':'')}">${r.shift}</span>` : ''}
       </div>
       <div class="notice-text">${(r.content || '').replace(/\n/g, '<br>')}</div>
     </article>
