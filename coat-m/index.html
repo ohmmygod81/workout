@@ -315,7 +315,17 @@ main{
 .btn-back:active{background:rgba(79,70,229,.18);}
 
 /* ═══════════ CALENDAR ═══════════ */
-.cal-panel{padding:14px; margin-bottom:10px;}
+.cal-panel{padding:14px; margin-bottom:10px;
+  /* 좌우 스와이프로 월 이동 — 세로 스크롤은 브라우저 기본 동작 유지 */
+  touch-action:pan-y;
+}
+.cal-grid.swipe-next{animation:calSlideNext .18s ease-out;}
+.cal-grid.swipe-prev{animation:calSlidePrev .18s ease-out;}
+@keyframes calSlideNext{from{opacity:.35; transform:translateX(14px);} to{opacity:1; transform:none;}}
+@keyframes calSlidePrev{from{opacity:.35; transform:translateX(-14px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){
+  .cal-grid.swipe-next,.cal-grid.swipe-prev{animation:none;}
+}
 .cal-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
 .cal-title{font-size:15.5px; font-weight:800; letter-spacing:-.4px; color:var(--text);}
 .cal-nav{
@@ -1009,7 +1019,81 @@ function calMove(dir){
   if(calMonth < 0) { calMonth = 11; calYear--; }
   if(calMonth > 11){ calMonth = 0;  calYear++; }
   renderCalendar();
+  animateCalSwap(dir);
 }
+
+// 월이 바뀐 방향으로 살짝 밀리는 느낌만 준다 (레이아웃·스크롤에는 영향 없음)
+function animateCalSwap(dir){
+  const grid = document.querySelector('#view-calendar .cal-grid');
+  if(!grid || !grid.animate) return;
+  const cls = dir > 0 ? 'swipe-next' : 'swipe-prev';
+  grid.classList.remove('swipe-next','swipe-prev');
+  void grid.offsetWidth;          // 애니메이션 재시작
+  grid.classList.add(cls);
+  setTimeout(()=>grid.classList.remove(cls), 260);
+}
+
+// ── 달력 좌우 스와이프로 월 이동 (터치) ──
+// 왼쪽 스와이프 = 다음 달(›), 오른쪽 스와이프 = 이전 달(‹)
+// 세로 스크롤·짧은 탭(날짜 선택)에는 반응하지 않고, 스와이프 뒤의 click 오발동을 막는다.
+(function initCalSwipe(){
+  const panel = document.querySelector('#view-calendar .cal-panel');
+  if(!panel) return;
+
+  const SWIPE_MIN = 48;       // 가로 최소 이동(px)
+  const RATIO     = 1.4;      // 가로가 세로보다 이만큼 커야 스와이프로 인정
+  const MAX_MS    = 700;      // 이보다 느리면 천천히 끈 것으로 보고 무시
+
+  let sx = 0, sy = 0, st = 0;
+  let tracking = false;       // 손가락이 아직 판정 중
+  let vertical = false;       // 세로 스크롤로 판정됨
+  let suppressClick = false;  // 스와이프 직후 click 차단
+
+  panel.addEventListener('touchstart', e=>{
+    if(e.touches.length !== 1){ tracking = false; vertical = false; return; }
+    const t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; st = Date.now();
+    tracking = true; vertical = false;
+  }, {passive:true});
+
+  panel.addEventListener('touchmove', e=>{
+    if(!tracking || vertical || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    // 세로가 우세해지면 스크롤로 확정하고 이후 판정을 포기한다
+    if(Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ vertical = true; tracking = false; }
+  }, {passive:true});
+
+  panel.addEventListener('touchend', e=>{
+    if(!tracking){ vertical = false; return; }
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if(!t || e.touches.length) return;
+
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    const dt = Date.now() - st;
+
+    if(dt > MAX_MS) return;                       // 길게 누르고 끈 경우
+    if(Math.abs(dx) < SWIPE_MIN) return;           // 짧은 탭 — 날짜 선택 그대로
+    if(Math.abs(dx) <= Math.abs(dy) * RATIO) return; // 세로 우세 — 스크롤
+
+    suppressClick = true;
+    setTimeout(()=>{ suppressClick = false; }, 400);
+    calMove(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  panel.addEventListener('touchcancel', ()=>{ tracking = false; vertical = false; }, {passive:true});
+
+  // 스와이프가 성공했으면 그 자리에서 발생하는 날짜 셀 click만 캡처 단계에서 막는다.
+  // (‹ › 버튼이나 다른 요소의 정상 탭은 막지 않는다.)
+  panel.addEventListener('click', e=>{
+    if(!suppressClick) return;
+    if(!e.target.closest || !e.target.closest('#calBody')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+  }, true);
+})();
 
 // ── 달력 렌더링 ──
 function renderCalendar(){
