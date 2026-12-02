@@ -1182,6 +1182,64 @@ html{overflow-x:hidden;}
   #view-workout .pill{background:rgba(244,83,111,.10);border-color:rgba(244,83,111,.26);}
   #view-workout .eyebrow{color:#E0536C;}
 
+  /* ══════ ①-1 운동 탭 — 월별 운동 달력 ══════ */
+  #view-workout .wcalcard{padding:15px 15px 13px;margin-top:12px;}
+  #view-workout .wch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+  #view-workout .wch .t{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;}
+  #view-workout .wcnt{display:inline-flex;align-items:baseline;gap:3px;font-size:10px;font-weight:800;letter-spacing:-.01em;padding:4px 9px 5px;border-radius:999px;background:rgba(244,83,111,.09);color:#C9304C;border:1px solid rgba(244,83,111,.20);white-space:nowrap;}
+  #view-workout .wcnt b{font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.02em;}
+  #view-workout .wcnt.zero{background:#F2F0E9;color:#8C9099;border-color:#E8E6DF;}
+
+  #view-workout .wcalnav{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+  #view-workout .wmon{flex:1;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:-.035em;color:#1E2022;}
+  #view-workout .wnav{width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:1px solid var(--dk-line);background:#FFFFFF;color:#4A4E55;font-family:inherit;font-size:10px;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-appearance:none;}
+  #view-workout .wnav:active{background:#F2F0E9;}
+  #view-workout .wtoday{height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--dk-line);background:#FFFFFF;color:#4A4E55;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.02em;cursor:pointer;-webkit-appearance:none;}
+  #view-workout .wtoday.on{background:#1E2022;border-color:#1E2022;color:#FFFFFF;}
+
+  #view-workout .wweek{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:2px;}
+  #view-workout .wweek span{text-align:center;font-size:9.5px;font-weight:800;color:#A9ADB4;padding:2px 0;letter-spacing:0;}
+  #view-workout .wweek span:first-child{color:#D4837B;}
+  #view-workout .wweek span:last-child{color:#8AA3CC;}
+  #view-workout .wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  #view-workout .wday{position:relative;height:42px;border:none;background:transparent;border-radius:11px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-appearance:none;}
+  #view-workout .wday .wn{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#2B2E33;letter-spacing:-.02em;line-height:1;transition:background .15s ease, box-shadow .15s ease;}
+  #view-workout .wday.blank{pointer-events:none;}
+  #view-workout .wday.log .wn{background:#F4536F;color:#FFFFFF;box-shadow:0 2px 6px rgba(244,83,111,.30);}
+  #view-workout .wday.chk .wn{background:#22A06B;color:#FFFFFF;box-shadow:0 2px 6px rgba(34,160,107,.28);}
+  #view-workout .wday.today .wn{box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.6px #2F6FD0;}
+  #view-workout .wday.log.today .wn{box-shadow:0 2px 6px rgba(244,83,111,.30),0 0 0 2px #FFFFFF,0 0 0 3.6px #2F6FD0;}
+  #view-workout .wday.chk.today .wn{box-shadow:0 2px 6px rgba(34,160,107,.28),0 0 0 2px #FFFFFF,0 0 0 3.6px #2F6FD0;}
+  #view-workout .wday.sel{background:#F2F0E9;box-shadow:inset 0 0 0 1.4px #E6E1D4;}
+
+  #view-workout .wlegend{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:9px;padding-top:9px;border-top:1px solid #F1EEE6;}
+  #view-workout .wlegend span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#9599A1;letter-spacing:-.01em;}
+  #view-workout .wlegend i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 8px;}
+  #view-workout .wlegend i.lg-log{background:#F4536F;}
+  #view-workout .wlegend i.lg-chk{background:#22A06B;}
+  #view-workout .wlegend i.lg-today{background:#FFFFFF;box-shadow:0 0 0 1.6px #2F6FD0;}
+
+  #view-workout .wdet{margin-top:10px;padding-top:10px;border-top:1px dashed #E9E6DD;}
+  #view-workout .wdhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  #view-workout .wdhead b{font-size:12.5px;font-weight:800;letter-spacing:-.025em;}
+  #view-workout .wdbadge{font-size:8.5px;font-weight:800;padding:2px 6px 3px;border-radius:6px;letter-spacing:-.01em;white-space:nowrap;}
+  #view-workout .wdbadge.b-log{background:rgba(244,83,111,.12);color:#C9304C;}
+  #view-workout .wdbadge.b-chk{background:rgba(34,160,107,.13);color:#187D53;}
+  #view-workout .wdbadge.b-today{background:rgba(47,111,208,.10);color:#2A62C4;}
+  #view-workout .wrows{display:flex;flex-direction:column;gap:4px;margin-top:7px;}
+  #view-workout .wrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:#FAF9F5;border:1px solid #F2F0E9;border-radius:9px;padding:6px 9px 7px;}
+  #view-workout .wrow .nm{font-size:11px;font-weight:700;color:#2B2E33;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #view-workout .wrow .vl{font-size:9.5px;font-weight:800;color:#7A7E86;letter-spacing:-.01em;white-space:nowrap;}
+  #view-workout .wsum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px;font-size:9.5px;font-weight:800;color:#9A9EA6;letter-spacing:-.01em;}
+  #view-workout .wsum b{font-size:11px;font-weight:800;color:#1E2022;}
+  #view-workout .whint{margin-top:6px;font-size:10.5px;font-weight:700;color:#9A9EA6;line-height:1.5;letter-spacing:-.01em;}
+  #view-workout .wact{display:flex;align-items:center;gap:6px;margin-top:8px;}
+  #view-workout .wbtn{height:31px;padding:0 12px;border-radius:9px;border:1px solid #E4E1D8;background:#FFFFFF;color:#4A4E55;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.02em;cursor:pointer;-webkit-appearance:none;}
+  #view-workout .wbtn:active{transform:translateY(.5px);}
+  #view-workout .wbtn.chk{background:#E9F6EF;border-color:#C9E9DA;color:#187D53;}
+  #view-workout .wbtn.undo{background:#FDF0F2;border-color:#F6D6DC;color:#C2415A;}
+  #view-workout .wbtn.done{background:#F2F0E9;border-color:#E8E6DF;color:#8C9099;cursor:default;}
+
   /* ══════ ② 공부 탭 — 크림/옐로우를 베이스에 연결 ══════ */
   body.mode-study{
     --cream:#F6F5F0;
@@ -1273,6 +1331,28 @@ html{overflow-x:hidden;}
       <span class="pill">DAY 01</span>
     </div>
   </header>
+
+  <!-- 월별 운동 달력 -->
+  <section class="card wcalcard" id="viewWorkoutCal" aria-label="운동 달력">
+    <div class="wch">
+      <span class="t">📅 운동 달력</span>
+      <span class="wcnt" id="wkCalCount">11월 운동 <b>1</b>일</span>
+    </div>
+    <div class="wcalnav">
+      <button class="wnav" type="button" id="wkCalPrev" aria-label="이전 달">◀</button>
+      <span class="wmon" id="wkCalMon">2026년 11월</span>
+      <button class="wnav" type="button" id="wkCalNext" aria-label="다음 달">▶</button>
+      <button class="wtoday on" type="button" id="wkCalToday">오늘</button>
+    </div>
+    <div class="wweek" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="wgrid" id="wkCalGrid" role="grid" aria-label="운동한 날 달력"></div>
+    <div class="wlegend">
+      <span><i class="lg-log"></i>기록 있음</span>
+      <span><i class="lg-chk"></i>직접 체크</span>
+      <span><i class="lg-today"></i>오늘</span>
+    </div>
+    <div class="wdet" id="wkCalDet"></div>
+  </section>
 
   <!-- 요약 · 액티비티 링 -->
   <section class="card ringcard">
@@ -3274,6 +3354,202 @@ const PLAN = {"meta":{"start":"2026-11-19","exam":"2027-02-12","applyA":"2027-01
       selDate = t;
       var n = new Date();
       viewY = n.getFullYear(); viewM = n.getMonth();
+      renderAll();
+    }
+  }, 60000);
+})();
+</script>
+
+<script>
+/* ══════ 💪 운동 탭 — 월별 운동 달력 (workout-log.md 내장 기록 + 직접 체크) ══════ */
+(function(){
+  "use strict";
+
+  var WD = ["일","월","화","수","목","금","토"];
+  var KEY = "dk_workout_checks_v1";
+
+  /* workout-log.md 기준 내장 운동 기록 */
+  var LOG = {
+    "2026-11-28": {
+      label: "첫 기록",
+      items: [
+        { name: "스미스 스쿼트", sets: 4, reps: 37, vol: 2280 },
+        { name: "랫풀다운",     sets: 3, reps: 37, vol: 1765 },
+        { name: "오버헤드프레스", sets: 3, reps: 35, vol: 1050 }
+      ],
+      sets: 10, reps: 109, vol: 5095
+    }
+  };
+
+  var CAL, MON, GRID, DET, CNT, BTN_TODAY;
+  try {
+    CAL = document.getElementById("viewWorkoutCal");
+    MON = document.getElementById("wkCalMon");
+    GRID = document.getElementById("wkCalGrid");
+    DET = document.getElementById("wkCalDet");
+    CNT = document.getElementById("wkCalCount");
+    BTN_TODAY = document.getElementById("wkCalToday");
+  } catch(e){}
+  if (!CAL || !GRID || !DET) return;
+
+  /* ---------- 날짜 도우미 ---------- */
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function iso(y, m, d){ return y + "-" + p2(m + 1) + "-" + p2(d); }
+  function todayISO(){ var n = new Date(); return iso(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function parseISO(s){ var a = s.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+  function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ---------- 직접 체크 기록 (localStorage) ---------- */
+  var checks = {};
+  function loadChecks(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && typeof o === "object") checks = o;
+    } catch(e){ checks = {}; }
+  }
+  function saveChecks(){
+    try { localStorage.setItem(KEY, JSON.stringify(checks)); } catch(e){}
+  }
+  function isChecked(ds){ return !!(checks && checks[ds]); }
+  function hasWorkout(ds){ return !!LOG[ds] || isChecked(ds); }
+
+  /* ---------- 상태 ---------- */
+  var TODAY = todayISO();
+  var now = parseISO(TODAY);
+  var viewY = now.getFullYear(), viewM = now.getMonth();
+  var selDate = TODAY;
+
+  /* ---------- 달력 그리기 ---------- */
+  function countOfMonth(y, m){
+    var last = new Date(y, m + 1, 0).getDate(), n = 0;
+    for (var d = 1; d <= last; d++) if (hasWorkout(iso(y, m, d))) n++;
+    return n;
+  }
+
+  function renderCal(){
+    TODAY = todayISO();
+    if (MON) MON.textContent = viewY + "년 " + (viewM + 1) + "월";
+    var n = countOfMonth(viewY, viewM);
+    if (CNT){
+      CNT.className = "wcnt" + (n ? "" : " zero");
+      CNT.innerHTML = (viewM + 1) + "월 운동 <b>" + n + "</b>일";
+    }
+    if (BTN_TODAY){
+      var isCur = (viewY === parseISO(TODAY).getFullYear() && viewM === parseISO(TODAY).getMonth());
+      BTN_TODAY.className = "wtoday" + (isCur ? " on" : "");
+    }
+
+    var lead = new Date(viewY, viewM, 1).getDay();
+    var last = new Date(viewY, viewM + 1, 0).getDate();
+    var h = "";
+    for (var b = 0; b < lead; b++) h += '<div class="wday blank"><span class="wn"></span></div>';
+    for (var d = 1; d <= last; d++){
+      var ds = iso(viewY, viewM, d);
+      var isLog = !!LOG[ds], isChk = !isLog && isChecked(ds);
+      var cls = "wday";
+      if (isLog) cls += " log";
+      if (isChk) cls += " chk";
+      if (ds === TODAY) cls += " today";
+      if (ds === selDate) cls += " sel";
+      var lab = (viewM + 1) + "월 " + d + "일 (" + WD[new Date(viewY, viewM, d).getDay()] + ")";
+      if (isLog) lab += " · 운동 기록 있음";
+      else if (isChk) lab += " · 운동 완료 체크";
+      h += '<button type="button" class="' + cls + '" data-d="' + ds + '" aria-label="' + lab + '"'
+         + (ds === selDate ? ' aria-current="date"' : '') + '><span class="wn">' + d + '</span></button>';
+    }
+    GRID.innerHTML = h;
+  }
+
+  /* ---------- 선택한 날 상세 ---------- */
+  function renderDetail(){
+    if (!selDate){
+      DET.innerHTML = '<div class="whint">달력에서 날짜를 탭하면 그날 운동 기록이 보여요.</div>';
+      return;
+    }
+    var d = parseISO(selDate);
+    var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate(), dow = WD[d.getDay()];
+    var head = '<div class="wdhead"><b>' + m + "월 " + dd + "일 (" + dow + ")</b>";
+    if (selDate === TODAY) head += '<span class="wdbadge b-today">오늘</span>';
+    var rec = LOG[selDate];
+    if (rec){ head += '<span class="wdbadge b-log">기록 있음</span>'; }
+    else if (isChecked(selDate)){ head += '<span class="wdbadge b-chk">직접 체크</span>'; }
+    head += "</div>";
+
+    var body = "";
+    if (rec){
+      var rows = "";
+      rec.items.forEach(function(it){
+        rows += '<div class="wrow"><span class="nm">' + it.name + '</span>'
+             +  '<span class="vl">' + it.sets + "세트 · " + it.reps + "회 · " + num(it.vol) + 'kg</span></div>';
+      });
+      body += '<div class="wrows">' + rows + '</div>';
+      body += '<div class="wsum"><span>' + rec.items.length + "종목 · " + rec.sets + "세트 · " + rec.reps + '회</span>'
+           +  '<b>총 ' + num(rec.vol) + 'kg</b></div>';
+    } else if (isChecked(selDate)){
+      body += '<div class="whint">운동을 마치고 직접 체크해 둔 날이에요. 세트 기록은 없습니다.</div>'
+           +  '<div class="wact"><button type="button" class="wbtn undo" data-act="toggle" data-d="' + selDate + '">체크 해제</button></div>';
+    } else if (selDate > TODAY){
+      body += '<div class="whint">아직 오지 않은 날이에요. 운동을 마친 뒤 체크할 수 있어요.</div>';
+    } else {
+      body += '<div class="whint">이 날은 운동 기록이 없어요. 운동을 마쳤다면 완료로 체크해 두세요.</div>'
+           +  '<div class="wact"><button type="button" class="wbtn chk" data-act="toggle" data-d="' + selDate + '">＋ 운동 완료 체크</button></div>';
+    }
+    DET.innerHTML = head + body;
+  }
+
+  function renderAll(){ renderCal(); renderDetail(); }
+
+  /* ---------- 동작 ---------- */
+  function moveMonth(delta){
+    viewM += delta;
+    if (viewM < 0){ viewM = 11; viewY--; }
+    if (viewM > 11){ viewM = 0; viewY++; }
+    var sd = selDate ? parseISO(selDate) : null;
+    if (!sd || sd.getFullYear() !== viewY || sd.getMonth() !== viewM) selDate = null;
+    renderAll();
+  }
+
+  var prev = document.getElementById("wkCalPrev");
+  var next = document.getElementById("wkCalNext");
+  if (prev) prev.addEventListener("click", function(){ moveMonth(-1); });
+  if (next) next.addEventListener("click", function(){ moveMonth(1); });
+  if (BTN_TODAY) BTN_TODAY.addEventListener("click", function(){
+    var n = parseISO(todayISO());
+    viewY = n.getFullYear(); viewM = n.getMonth();
+    selDate = todayISO();
+    renderAll();
+  });
+
+  GRID.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".wday") : null;
+    if (!b || !b.getAttribute("data-d")) return;
+    selDate = b.getAttribute("data-d");
+    renderAll();
+  });
+
+  DET.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-act=toggle]") : null;
+    if (!b) return;
+    var ds = b.getAttribute("data-d");
+    if (!ds) return;
+    if (isChecked(ds)) delete checks[ds];
+    else checks[ds] = 1;
+    saveChecks();
+    renderAll();
+  });
+
+  loadChecks();
+  renderAll();
+
+  /* 날짜가 바뀌면 오늘 표시·월이 따라간다 */
+  setInterval(function(){
+    var t = todayISO();
+    if (t !== TODAY){
+      var wasCur = (parseISO(TODAY).getFullYear() === viewY && parseISO(TODAY).getMonth() === viewM);
+      TODAY = t;
+      if (wasCur){ var n = parseISO(t); viewY = n.getFullYear(); viewM = n.getMonth(); }
+      if (selDate === null) selDate = t;
       renderAll();
     }
   }, 60000);
