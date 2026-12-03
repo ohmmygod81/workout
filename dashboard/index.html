@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-03.coat.1">
+<meta name="app-build" content="2026-12-03.workout.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -789,6 +789,68 @@ body.mode-workout{
   #view-workout .wbtn.undo{background:#FDF0F2;border-color:#F6D6DC;color:#C2415A;}
   #view-workout .wbtn.done{background:#F2F0E9;border-color:#E8E6DF;color:#8C9099;cursor:default;}
 
+  /* ══════ ①-2 운동 탭 — 날짜별 상세 · 적정 중량 ══════ */
+  #view-workout .ringhead{flex-wrap:wrap;row-gap:3px;}
+  #view-workout .rdate{margin:3px 0 0;font-size:9px;font-weight:800;color:#9298A1;letter-spacing:-.01em;}
+  /* 100% 미만인 날은 링 채움 애니메이션 없이 실제 비율만큼만 채운다 */
+  #view-workout .ringcard:not(.over) .rings circle{animation:none !important;}
+  #view-workout .foot{flex-wrap:wrap;}
+
+  #view-workout .tjust{
+    margin-top:8px;display:inline-flex;align-items:center;font-size:8.5px;font-weight:800;
+    color:#187D53;background:#E9F6EF;border:1px solid #C9E9DA;border-radius:6px;
+    padding:2px 6px 3px;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #view-workout .tjust.none{color:#8C9099;background:#F2F0E9;border-color:#E8E6DF;}
+  #view-workout .ex-tgtrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-3px 0 9px;}
+  #view-workout .ex-tgt{
+    display:inline-flex;align-items:center;font-size:8.5px;font-weight:800;
+    color:#187D53;background:#E9F6EF;border:1px solid #C9E9DA;border-radius:6px;
+    padding:2px 6px 3px;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #view-workout .ex-tgtn{font-size:8.5px;font-weight:700;color:#A9ADB4;letter-spacing:-.01em;}
+
+  #view-workout .wnote{
+    margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:9.5px;font-weight:700;color:#7A7E86;letter-spacing:-.01em;line-height:1.5;
+  }
+  #view-workout .wnote b{color:#1E2022;font-weight:800;}
+  #view-workout .wlink{
+    border:none;background:rgba(47,111,208,.10);color:#2A62C4;font-family:inherit;
+    font-size:9.5px;font-weight:800;padding:3px 7px 4px;border-radius:6px;cursor:pointer;
+    -webkit-appearance:none;letter-spacing:-.01em;white-space:nowrap;
+  }
+
+  /* ── 적정 중량 가이드 ── */
+  #view-workout .sec-head h2 .gem{font-size:13px;line-height:1;}
+  #view-workout .wguide{padding:13px 14px 10px;}
+  #view-workout .wgtabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    background:var(--sub);border-radius:12px;padding:4px;margin-bottom:4px;
+  }
+  #view-workout .wgtab{
+    display:flex;flex-direction:column;align-items:center;gap:1px;border:none;background:transparent;
+    border-radius:9px;padding:7px 2px 6px;font-family:inherit;font-size:11.5px;font-weight:800;
+    letter-spacing:-.02em;color:#7A7E86;cursor:pointer;-webkit-appearance:none;
+  }
+  #view-workout .wgtab small{font-size:8px;font-weight:700;color:#A9ADB4;letter-spacing:-.01em;}
+  #view-workout .wgtab.on{background:#FFFFFF;color:#1E2022;box-shadow:0 1px 3px rgba(46,38,18,.14);}
+  #view-workout .wgtab.on small{color:#8C9099;}
+  #view-workout .wgitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 1px;border-bottom:1px dashed #EFEDE5;}
+  #view-workout .wgitem:last-child{border-bottom:none;}
+  #view-workout .wgn{
+    font-size:12px;font-weight:700;color:#2B2E33;letter-spacing:-.02em;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  #view-workout .wgn i{font-style:normal;font-size:8px;font-weight:600;color:#B3B7BE;margin-left:4px;letter-spacing:.02em;}
+  #view-workout .wgv{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right;}
+  #view-workout .wgv b{font-size:11.5px;font-weight:800;color:#2F6FD0;letter-spacing:-.02em;white-space:nowrap;}
+  #view-workout .wgv em{
+    font-style:normal;font-size:8px;font-weight:800;color:#187D53;background:#E9F6EF;
+    border-radius:5px;padding:1px 5px 2px;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #view-workout .wgv em.new{color:#8C9099;background:#F2F0E9;}
+
 
   /* ══════ ③ 일상 탭 — 같은 베이스 위에 코랄·블루·민트 ══════ */
   body.mode-life{background:var(--dk-bg);color:var(--dk-ink);}
@@ -838,7 +900,7 @@ body.mode-workout{
    — 무한 새로고침이 생기지 않도록 시간·횟수 제한을 둔다 ══════ */
 (function(){
   "use strict";
-  var BUILD = "2026-12-03.coat.1";
+  var BUILD = "2026-12-03.workout.1";
   var K_LAST = "dk_reload_ts_v1", K_TRY = "dk_build_try_v1", K_SCROLL = "dk_scroll_v1";
   var GAP = 2000;   /* 직전 새로고침 후 2초 이내 재실행 방지 */
 
@@ -938,14 +1000,14 @@ body.mode-workout{
   <header class="hero">
     <div class="hero-top">
       <span class="eyebrow">WORKOUT LOG</span>
-      <span class="date">2026.12.02 (수)</span>
+      <span class="date" id="wkHeroDate">2026.12.02 (수)</span>
     </div>
     <div class="hero-title">
       <div>
-        <h1>오늘의 운동</h1>
-        <p class="sub">4종목 16세트 · 총 201회</p>
+        <h1 id="wkHeroTitle">운동 기록</h1>
+        <p class="sub" id="wkHeroSub">4종목 16세트 · 총 201회</p>
       </div>
-      <span class="pill">DAY 02</span>
+      <span class="pill" id="wkHeroPill">DAY 02</span>
     </div>
   </header>
 
@@ -972,14 +1034,15 @@ body.mode-workout{
   </section>
 
   <!-- 요약 · 액티비티 링 -->
-  <section class="card ringcard over">
+  <section class="card ringcard over" id="wkRingCard">
     <div class="ringhead">
-      <span class="t">오늘의 링</span>
-      <span class="s over">🔥 3개 목표 모두 초과</span>
+      <span class="t" id="wkRingTitle">운동 링</span>
+      <span class="s over" id="wkRingS">🔥 3개 목표 모두 초과</span>
     </div>
+    <div class="rdate" id="wkRingTag">2026.12.02 · DAY 02 기록</div>
 
     <div class="ringwrap">
-      <svg class="rings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 119%, 세트 133%, 총 횟수 168% 달성 — 세 목표 모두 100% 초과">
+      <svg class="rings" id="wkRings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 119%, 세트 133%, 총 횟수 168% 달성 — 세 목표 모두 100% 초과">
         <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round" stroke-width="11">
           <circle cx="70" cy="70" r="60" stroke="rgba(244,83,111,.18)"/>
           <circle cx="70" cy="70" r="44" stroke="rgba(79,175,70,.16)"/>
@@ -989,10 +1052,10 @@ body.mode-workout{
           <circle class="r3" cx="70" cy="70" r="28" stroke="#12A0CE" stroke-dasharray="175.93" stroke-dashoffset="0"/>
         </g>
       </svg>
-      <div class="ringmid"><b>7,129</b><small>kg 총 볼륨</small></div>
+      <div class="ringmid"><b id="wkRingVol">7,129</b><small>kg 총 볼륨</small></div>
     </div>
 
-    <div class="ringstats">
+    <div class="ringstats" id="wkRingStats">
       <div class="rs">
         <span class="rl"><i class="d1"></i>총 볼륨</span>
         <b>7,129<em>kg</em></b>
@@ -1015,9 +1078,9 @@ body.mode-workout{
   <section class="sec">
     <div class="sec-head">
       <h2><span class="n n1">1</span>종목별 총 볼륨</h2>
-      <span class="hint">DAY 02 · 무게 × 횟수 합계</span>
+      <span class="hint" id="wkVolHint">DAY 02 · 무게 × 횟수 합계</span>
     </div>
-    <div class="card pad">
+    <div class="card pad" id="wkVolBody">
       <div class="vrow">
         <div class="vtop">
           <span class="vname">시티드로우 머신<i>SEATED ROW</i></span>
@@ -1057,9 +1120,9 @@ body.mode-workout{
   <section class="sec">
     <div class="sec-head">
       <h2><span class="n n2">2</span>종목별 최고 무게</h2>
-      <span class="hint">DAY 02 · 한 세트 기준</span>
+      <span class="hint" id="wkMaxHint">DAY 02 · 한 세트 기준</span>
     </div>
-    <div class="tiles t4">
+    <div class="tiles t4" id="wkMaxTiles">
       <div class="tile">
         <div class="tname"><i class="g1"></i>시티드로우 머신</div>
         <div class="tval c1">47<em>kg</em></div>
@@ -1087,9 +1150,10 @@ body.mode-workout{
   <section class="sec">
     <div class="sec-head">
       <h2><span class="n n3">3</span>세트별 기록</h2>
-      <span class="hint">DAY 02 · 무게 kg × 횟수</span>
+      <span class="hint" id="wkSetsHint">DAY 02 · 무게 kg × 횟수</span>
     </div>
 
+    <div id="wkSets">
     <article class="card ex">
       <div class="ex-top">
         <div class="ex-name"><i class="d1"></i>시티드로우 머신<span>SEATED ROW</span></div>
@@ -1141,15 +1205,16 @@ body.mode-workout{
         <div class="chip"><span class="s">4세트</span><span class="r c4t">15 × 15</span><span class="v">225kg</span></div>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- 4 누적 성장 -->
   <section class="sec">
     <div class="sec-head">
       <h2><span class="n n4">4</span>누적 성장 기록</h2>
-      <span class="hint">총 볼륨 기준 · DAY 01 대비 +39.9%</span>
+      <span class="hint" id="wkGrowHint">총 볼륨 기준 · DAY 01 대비 +39.9%</span>
     </div>
-    <div class="card grow">
+    <div class="card grow" id="wkGrow">
       <div class="g-row">
         <div class="g-day">DAY 01<small>11.28</small></div>
         <div class="g-track"><div class="g-fill" style="width:71.5%"></div></div>
@@ -1172,9 +1237,25 @@ body.mode-workout{
     </div>
   </section>
 
+  <!-- 🏋️ 종목별 적정 중량 가이드 -->
+  <section class="sec" aria-label="종목별 적정 중량 가이드">
+    <div class="sec-head">
+      <h2><span class="gem">🏋️</span>종목별 적정 중량 가이드</h2>
+      <span class="hint">20회×3세트 기준</span>
+    </div>
+    <div class="card wguide">
+      <div class="wgtabs" role="tablist" aria-label="루틴 Day 선택">
+        <button class="wgtab on" type="button" role="tab" aria-selected="true" data-gday="d1">Day 1<small>하체+어깨</small></button>
+        <button class="wgtab" type="button" role="tab" aria-selected="false" data-gday="d2">Day 2<small>가슴+등</small></button>
+        <button class="wgtab" type="button" role="tab" aria-selected="false" data-gday="d3">Day 3<small>이두+삼두</small></button>
+      </div>
+      <div class="wgbody" id="wkGuideBody"></div>
+    </div>
+  </section>
+
   <div class="foot">
-    <span>2026.12.02 · DAY 02 · 총 볼륨 7,129kg (16세트 · 201회)</span>
-    <span class="pill">DAY 02</span>
+    <span id="wkFootText">2026.12.02 · DAY 02 · 총 볼륨 7,129kg (16세트 · 201회)</span>
+    <span class="pill" id="wkFootPill">DAY 02</span>
   </div>
 
 </main>
@@ -2177,35 +2258,83 @@ body.mode-workout{
 </script>
 
 <script>
-/* ══════ 💪 운동 탭 — 월별 운동 달력 (workout-log.md 내장 기록 + 직접 체크) ══════ */
+/* ══════ 💪 운동 탭 — 월별 운동 달력 + 날짜별 상세 (workout-log.md 내장 기록) ══════ */
 (function(){
   "use strict";
 
   var WD = ["일","월","화","수","목","금","토"];
   var KEY = "dk_workout_checks_v1";
 
-  /* workout-log.md 기준 내장 운동 기록 */
+  /* ───────── workout-log.md 기준 날짜별 상세 기록 ─────────
+     items[].setList = [무게 kg, 횟수] · target = [적정 하한, 적정 상한] */
   var LOG = {
     "2026-11-28": {
+      day: "DAY 01",
       label: "첫 기록",
+      goal: { vol: 5000, sets: 10, reps: 100 },
       items: [
-        { name: "스미스 스쿼트", sets: 4, reps: 37, vol: 2280 },
-        { name: "랫풀다운",     sets: 3, reps: 37, vol: 1765 },
-        { name: "오버헤드프레스", sets: 3, reps: 35, vol: 1050 }
-      ],
-      sets: 10, reps: 109, vol: 5095
+        { name: "스미스머신 스쿼트", eng: "SMITH SQUAT", sets: 4, reps: 37, vol: 2280, maxKg: 70, target: [55, 65],
+          setList: [[60,10],[60,10],[60,11],[70,6]] },
+        { name: "랫풀다운", eng: "LAT PULL", sets: 3, reps: 37, vol: 1765, maxKg: 55, target: [45, 50],
+          setList: [[45,15],[45,12],[55,10]] },
+        { name: "오버헤드프레스", eng: "OHP", sets: 3, reps: 35, vol: 1050, maxKg: 30, target: [25, 30],
+          setList: [[30,15],[30,10],[30,10]] }
+      ]
     },
     "2026-12-02": {
+      day: "DAY 02",
       label: "Day B 완료",
+      goal: { vol: 6000, sets: 12, reps: 120 },
       items: [
-        { name: "시티드로우 머신", sets: 4, reps: 47, vol: 2209 },
-        { name: "랫풀다운",        sets: 4, reps: 44, vol: 2135 },
-        { name: "케이블 암풀다운", sets: 4, reps: 48, vol: 1620 },
-        { name: "바벨컬",          sets: 4, reps: 62, vol: 1165 }
-      ],
-      sets: 16, reps: 201, vol: 7129
+        { name: "시티드로우 머신", eng: "SEATED ROW", sets: 4, reps: 47, vol: 2209, maxKg: 47, target: [45, 47],
+          setList: [[47,12],[47,12],[47,10],[47,13]] },
+        { name: "랫풀다운", eng: "LAT PULL", sets: 4, reps: 44, vol: 2135, maxKg: 50, target: [45, 50],
+          setList: [[50,12],[50,10],[45,13],[50,9]] },
+        { name: "케이블 암풀다운", eng: "ARM PULL", sets: 4, reps: 48, vol: 1620, maxKg: 35, target: [30, 35],
+          setList: [[35,13],[35,11],[35,12],[30,12]] },
+        { name: "바벨컬", eng: "BAR CURL", sets: 4, reps: 62, vol: 1165, maxKg: 20, target: [15, 20],
+          setList: [[20,15],[20,17],[20,15],[15,15]] }
+      ]
     }
   };
+
+  /* ───────── 2026-12-03 개편 3분할 적정 중량 가이드 ─────────
+     range = 20회×3세트 입문 기준 / note = 최고 기록이 있으면 그 무게, 없으면 입문 추천 */
+  var GUIDE = {
+    d1: { split: "하체+어깨", items: [
+      { name: "레그컬", eng: "LEG CURL", range: "25~35kg", note: "입문 추천" },
+      { name: "스미스머신 스쿼트", eng: "SMITH SQUAT", range: "55~65kg", note: "최고 70kg" },
+      { name: "레그프레스", eng: "LEG PRESS", range: "1칸(약 80kg)", note: "입문 추천" },
+      { name: "레그익스텐션", eng: "LEG EXT", range: "25~35kg", note: "입문 추천" },
+      { name: "오버헤드프레스", eng: "OHP", range: "25~30kg", note: "최고 30kg" },
+      { name: "덤벨 사레레", eng: "LATERAL RAISE", range: "양손 4~6kg", note: "입문 추천" }
+    ]},
+    d2: { split: "가슴+등", items: [
+      { name: "스미스 벤치프레스", eng: "SMITH BENCH", range: "30~40kg", note: "입문 추천" },
+      { name: "펙덱플라이", eng: "PEC DECK", range: "25~35kg", note: "입문 추천" },
+      { name: "인클라인 덤벨프레스", eng: "INCLINE DB", range: "양손 10~12kg", note: "입문 추천" },
+      { name: "랫풀다운", eng: "LAT PULL", range: "45~50kg", note: "최고 55kg" },
+      { name: "시티드로우 머신", eng: "SEATED ROW", range: "45~47kg", note: "최고 47kg" },
+      { name: "케이블 암풀다운", eng: "ARM PULL", range: "30~35kg", note: "최고 35kg" }
+    ]},
+    d3: { split: "이두+삼두", items: [
+      { name: "이지바 컬", eng: "EZ BAR CURL", range: "15~20kg", note: "입문 추천" },
+      { name: "바벨컬", eng: "BAR CURL", range: "15~20kg", note: "최고 20kg" },
+      { name: "덤벨 해머컬", eng: "HAMMER CURL", range: "양손 6~8kg", note: "입문 추천" },
+      { name: "케이블 컬", eng: "CABLE CURL", range: "15~20kg", note: "입문 추천" },
+      { name: "스컬크러셔", eng: "SKULL CRUSH", range: "15~20kg", note: "입문 추천" },
+      { name: "케이블 푸시다운", eng: "PUSH DOWN", range: "20~25kg", note: "입문 추천" },
+      { name: "덤벨 킥백", eng: "KICK BACK", range: "양손 4~6kg", note: "입문 추천" }
+    ]}
+  };
+
+  /* 종목 순서별 색상 (코랄 · 그린 · 시안 · 앰버) */
+  var TONE = [
+    { val: "c1",  fill: "f1", dot: "d1", tile: "g1" },
+    { val: "c2",  fill: "f2", dot: "d2", tile: "g2" },
+    { val: "c3",  fill: "f3", dot: "d3", tile: "g3" },
+    { val: "c4t", fill: "f4", dot: "d4", tile: "g4" }
+  ];
 
   var CAL, MON, GRID, DET, CNT, BTN_TODAY;
   try {
@@ -2218,12 +2347,17 @@ body.mode-workout{
   } catch(e){}
   if (!CAL || !GRID || !DET) return;
 
-  /* ---------- 날짜 도우미 ---------- */
+  /* ---------- 날짜·숫자 도우미 ---------- */
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   function iso(y, m, d){ return y + "-" + p2(m + 1) + "-" + p2(d); }
   function todayISO(){ var n = new Date(); return iso(n.getFullYear(), n.getMonth(), n.getDate()); }
   function parseISO(s){ var a = s.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); }
   function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function dotDate(s){ var d = parseISO(s); return d.getFullYear() + "." + p2(d.getMonth() + 1) + "." + p2(d.getDate()); }
+  function mdDate(s){ var d = parseISO(s); return (d.getMonth() + 1) + "." + p2(d.getDate()); }
+  function pct(a, b){ return b ? Math.round(a / b * 100) : 0; }
+  function $id(s){ return document.getElementById(s); }
+  function setTxt(el, v){ if (el) el.textContent = v; }
 
   /* ---------- 직접 체크 기록 (localStorage) ---------- */
   var checks = {};
@@ -2240,11 +2374,23 @@ body.mode-workout{
   function isChecked(ds){ return !!(checks && checks[ds]); }
   function hasWorkout(ds){ return !!LOG[ds] || isChecked(ds); }
 
+  /* ---------- 기록 합계 (종목 데이터에서 계산) ---------- */
+  var DATES = Object.keys(LOG).sort();
+  DATES.forEach(function(ds){
+    var r = LOG[ds], t = { n: r.items.length, sets: 0, reps: 0, vol: 0 };
+    r.items.forEach(function(it){ t.sets += it.sets; t.reps += it.reps; t.vol += it.vol; });
+    r.tot = t;
+  });
+  function recOf(ds){ return (ds && LOG[ds]) ? LOG[ds] : null; }
+  function latestDate(){ return DATES.length ? DATES[DATES.length - 1] : null; }
+
   /* ---------- 상태 ---------- */
   var TODAY = todayISO();
-  var now = parseISO(TODAY);
-  var viewY = now.getFullYear(), viewM = now.getMonth();
-  var selDate = TODAY;
+  var day0 = parseISO(TODAY);
+  var viewY = day0.getFullYear(), viewM = day0.getMonth();
+  var selDate = TODAY;                                 /* 달력에서 고른 날 */
+  var shownDate = LOG[TODAY] ? TODAY : latestDate();   /* 아래 상세에 보이는 기록 */
+  var gday = "d1";
 
   /* ---------- 달력 그리기 ---------- */
   function countOfMonth(y, m){
@@ -2262,8 +2408,8 @@ body.mode-workout{
       CNT.innerHTML = (viewM + 1) + "월 운동 <b>" + n + "</b>일";
     }
     if (BTN_TODAY){
-      var isCur = (viewY === parseISO(TODAY).getFullYear() && viewM === parseISO(TODAY).getMonth());
-      BTN_TODAY.className = "wtoday" + (isCur ? " on" : "");
+      var td = parseISO(TODAY);
+      BTN_TODAY.className = "wtoday" + ((viewY === td.getFullYear() && viewM === td.getMonth()) ? " on" : "");
     }
 
     var lead = new Date(viewY, viewM, 1).getDay();
@@ -2287,19 +2433,27 @@ body.mode-workout{
     GRID.innerHTML = h;
   }
 
-  /* ---------- 선택한 날 상세 ---------- */
+  /* ---------- 선택한 날 상세 (달력 안) ---------- */
+  function shownNote(){
+    var r = recOf(shownDate);
+    if (!r) return "";
+    return '<div class="wnote">아래 상세는 <b>' + dotDate(shownDate) + ' · ' + r.day + '</b> 기록을 보여주고 있어요.'
+         + '<button type="button" class="wlink" data-goto="' + shownDate + '">그 날 보기</button></div>';
+  }
+
   function renderDetail(){
+    if (!DET) return;
     if (!selDate){
-      DET.innerHTML = '<div class="whint">달력에서 날짜를 탭하면 그날 운동 기록이 보여요.</div>';
+      DET.innerHTML = '<div class="whint">달력에서 날짜를 탭하면 그날 운동 기록이 보여요.</div>' + shownNote();
       return;
     }
     var d = parseISO(selDate);
-    var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate(), dow = WD[d.getDay()];
+    var m = d.getMonth() + 1, dd = d.getDate(), dow = WD[d.getDay()];
     var head = '<div class="wdhead"><b>' + m + "월 " + dd + "일 (" + dow + ")</b>";
     if (selDate === TODAY) head += '<span class="wdbadge b-today">오늘</span>';
     var rec = LOG[selDate];
-    if (rec){ head += '<span class="wdbadge b-log">기록 있음</span>'; }
-    else if (isChecked(selDate)){ head += '<span class="wdbadge b-chk">직접 체크</span>'; }
+    if (rec) head += '<span class="wdbadge b-log">기록 있음</span>';
+    else if (isChecked(selDate)) head += '<span class="wdbadge b-chk">직접 체크</span>';
     head += "</div>";
 
     var body = "";
@@ -2310,8 +2464,8 @@ body.mode-workout{
              +  '<span class="vl">' + it.sets + "세트 · " + it.reps + "회 · " + num(it.vol) + 'kg</span></div>';
       });
       body += '<div class="wrows">' + rows + '</div>';
-      body += '<div class="wsum"><span>' + rec.items.length + "종목 · " + rec.sets + "세트 · " + rec.reps + '회</span>'
-           +  '<b>총 ' + num(rec.vol) + 'kg</b></div>';
+      body += '<div class="wsum"><span>' + rec.tot.n + "종목 · " + rec.tot.sets + "세트 · " + rec.tot.reps + '회</span>'
+           +  '<b>총 ' + num(rec.tot.vol) + 'kg</b></div>';
     } else if (isChecked(selDate)){
       body += '<div class="whint">운동을 마치고 직접 체크해 둔 날이에요. 세트 기록은 없습니다.</div>'
            +  '<div class="wact"><button type="button" class="wbtn undo" data-act="toggle" data-d="' + selDate + '">체크 해제</button></div>';
@@ -2321,10 +2475,219 @@ body.mode-workout{
       body += '<div class="whint">이 날은 운동 기록이 없어요. 운동을 마쳤다면 완료로 체크해 두세요.</div>'
            +  '<div class="wact"><button type="button" class="wbtn chk" data-act="toggle" data-d="' + selDate + '">＋ 운동 완료 체크</button></div>';
     }
+    if (!rec) body += shownNote();
     DET.innerHTML = head + body;
   }
 
-  function renderAll(){ renderCal(); renderDetail(); }
+  /* ---------- 아래 상세: 헤더 ---------- */
+  function renderHero(){
+    var rec = recOf(shownDate);
+    var isToday = (shownDate === TODAY);
+    setTxt($id("wkHeroDate"), rec
+      ? dotDate(shownDate) + " (" + WD[parseISO(shownDate).getDay()] + ")"
+      : dotDate(TODAY) + " (" + WD[day0.getDay()] + ")");
+    setTxt($id("wkHeroTitle"), isToday ? "오늘의 운동" : (rec ? "운동 기록" : "오늘의 운동"));
+    setTxt($id("wkHeroSub"), rec
+      ? rec.tot.n + "종목 " + rec.tot.sets + "세트 · 총 " + rec.tot.reps + "회"
+      : "기록이 아직 없어요");
+    setTxt($id("wkHeroPill"), rec ? rec.day : "NO LOG");
+  }
+
+  /* ---------- 아래 상세: 오늘의 링 ---------- */
+  var CIRC = { r1: 376.99, r2: 276.46, r3: 175.93 };
+
+  function rsHtml(dot, pcls, label, val, unit, goal, p){
+    return '<div class="rs"><span class="rl"><i class="' + dot + '"></i>' + label + '</span>'
+         + '<b>' + val + '<em>' + unit + '</em></b>'
+         + '<span class="pct ' + pcls + (p > 100 ? " over" : "") + '">목표 ' + num(goal) + ' · ' + p + '%</span></div>';
+  }
+
+  function renderRing(){
+    var rec = recOf(shownDate);
+    var card = $id("wkRingCard"), svg = $id("wkRings"), stats = $id("wkRingStats"), s = $id("wkRingS");
+    if (!rec){
+      if (card) card.classList.remove("over");
+      if (stats) stats.innerHTML = '<div class="whint" style="grid-column:1/-1;text-align:center;padding:12px 4px;">기록이 쌓이면 여기에 링이 채워져요.</div>';
+      setTxt($id("wkRingVol"), "0");
+      setTxt($id("wkRingTag"), "기록 없음");
+      return;
+    }
+    var p = [pct(rec.tot.vol, rec.goal.vol), pct(rec.tot.sets, rec.goal.sets), pct(rec.tot.reps, rec.goal.reps)];
+    var done = 0, over = 0;
+    p.forEach(function(v){ if (v >= 100) done++; if (v > 100) over++; });
+    if (card) card.classList.toggle("over", done === 3);
+    if (svg){
+      ["r1","r2","r3"].forEach(function(k, i){
+        var c = svg.querySelector("." + k);
+        if (!c) return;
+        var q = Math.min(p[i], 100) / 100;
+        c.setAttribute("stroke-dashoffset", (CIRC[k] * (1 - q)).toFixed(2));
+      });
+      svg.setAttribute("aria-label", "총 볼륨 " + p[0] + "%, 세트 " + p[1] + "%, 총 횟수 " + p[2] + "% 달성"
+        + (done === 3 ? (over === 3 ? " — 세 목표 모두 100% 초과" : " — 세 목표 모두 100% 달성") : ""));
+    }
+    if (s){
+      s.className = "s" + (done > 0 ? " over" : "");
+      s.textContent = done === 3
+        ? (over === 3 ? "🔥 3개 목표 모두 초과" : "✅ 3개 목표 모두 달성")
+        : (done > 0 ? "🔥 " + done + "개 목표 달성" : "목표까지 조금 더");
+    }
+    setTxt($id("wkRingTitle"), shownDate === TODAY ? "오늘의 링" : "운동 링");
+    setTxt($id("wkRingTag"), dotDate(shownDate) + " · " + rec.day + " 기록");
+    setTxt($id("wkRingVol"), num(rec.tot.vol));
+    if (stats){
+      stats.innerHTML =
+        rsHtml("d1", "p1", "총 볼륨", num(rec.tot.vol), "kg", rec.goal.vol, p[0]) +
+        rsHtml("d2", "p2", "세트", rec.tot.sets, "세트", rec.goal.sets, p[1]) +
+        rsHtml("d3", "p3", "총 횟수", rec.tot.reps, "회", rec.goal.reps, p[2]);
+    }
+  }
+
+  /* ---------- 아래 상세: 1 종목별 총 볼륨 ---------- */
+  function renderVol(){
+    var rec = recOf(shownDate), box = $id("wkVolBody");
+    if (!box) return;
+    if (!rec){ box.innerHTML = '<div class="whint">기록이 없어요.</div>'; return; }
+    var maxV = 0;
+    rec.items.forEach(function(it){ if (it.vol > maxV) maxV = it.vol; });
+    var h = "";
+    rec.items.forEach(function(it, i){
+      var t = TONE[i % TONE.length];
+      h += '<div class="vrow"><div class="vtop"><span class="vname">' + it.name + '<i>' + it.eng + '</i></span>'
+        +  '<span class="vval ' + t.val + '">' + num(it.vol) + '<i>kg</i></span></div>'
+        +  '<div class="vtrack"><div class="vfill ' + t.fill + '" style="width:' + (it.vol / maxV * 100).toFixed(1) + '%"></div></div>'
+        +  '<div class="vmeta"><span>' + it.sets + '세트 · ' + it.reps + '회</span><b>전체의 '
+        +  (it.vol / rec.tot.vol * 100).toFixed(1) + '%</b></div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  /* ---------- 아래 상세: 2 종목별 최고 무게 (+ 적정 무게) ---------- */
+  function renderMax(){
+    var rec = recOf(shownDate), box = $id("wkMaxTiles");
+    if (!box) return;
+    if (!rec){ box.innerHTML = ""; return; }
+    var maxM = 0;
+    rec.items.forEach(function(it){ if (it.maxKg > maxM) maxM = it.maxKg; });
+    /* 3종목이면 한 줄에 3개, 2·4종목이면 두 칸 그리드 */
+    box.className = "tiles" + (rec.items.length % 2 === 0 ? " t4" : "");
+    var h = "";
+    rec.items.forEach(function(it, i){
+      var t = TONE[i % TONE.length];
+      h += '<div class="tile"><div class="tname"><i class="' + t.tile + '"></i>' + it.name + '</div>'
+        +  '<div class="tval ' + t.val + '">' + it.maxKg + '<em>kg</em></div>'
+        +  '<div class="ttrack"><div class="tfill ' + t.tile + '" style="width:' + Math.round(it.maxKg / maxM * 100) + '%"></div></div>'
+        +  '<div class="tjust">적정 ' + it.target[0] + '~' + it.target[1] + 'kg</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  /* ---------- 아래 상세: 3 세트별 기록 (+ 적정 무게) ---------- */
+  function renderSets(){
+    var rec = recOf(shownDate), box = $id("wkSets");
+    if (!box) return;
+    if (!rec){ box.innerHTML = ""; return; }
+    var h = "";
+    rec.items.forEach(function(it, i){
+      var t = TONE[i % TONE.length];
+      var chips = "";
+      it.setList.forEach(function(st, k){
+        chips += '<div class="chip"><span class="s">' + (k + 1) + '세트</span>'
+              +  '<span class="r ' + t.val + '">' + st[0] + ' × ' + st[1] + '</span>'
+              +  '<span class="v">' + num(st[0] * st[1]) + 'kg</span></div>';
+      });
+      h += '<article class="card ex"><div class="ex-top">'
+        +  '<div class="ex-name"><i class="' + t.dot + '"></i>' + it.name + '<span>' + it.eng + '</span></div>'
+        +  '<span class="ex-meta">최고 ' + it.maxKg + 'kg · ' + num(it.vol) + 'kg</span></div>'
+        +  '<div class="ex-tgtrow"><span class="ex-tgt">적정 ' + it.target[0] + '~' + it.target[1] + 'kg</span>'
+        +  '<span class="ex-tgtn">20회 깔끔한 자극 기준</span></div>'
+        +  '<div class="chips ' + (it.setList.length === 3 ? "c3" : "c4") + '">' + chips + '</div></article>';
+    });
+    box.innerHTML = h;
+  }
+
+  /* ---------- 아래 상세: 4 누적 성장 ---------- */
+  function renderGrow(){
+    var box = $id("wkGrow");
+    if (!box || !DATES.length) return;
+    var maxV = 0;
+    DATES.forEach(function(ds){ if (LOG[ds].tot.vol > maxV) maxV = LOG[ds].tot.vol; });
+    var h = "";
+    DATES.forEach(function(ds, i){
+      var r = LOG[ds], prev = (i > 0) ? LOG[DATES[i - 1]] : null;
+      var up = prev ? ((r.tot.vol - prev.tot.vol) / prev.tot.vol * 100) : 0;
+      h += '<div class="g-row"><div class="g-day">' + r.day + '<small>' + mdDate(ds) + '</small></div>'
+        +  '<div class="g-track"><div class="g-fill" style="width:' + (r.tot.vol / maxV * 100).toFixed(1) + '%"></div></div>'
+        +  '<div class="g-val">' + num(r.tot.vol) + 'kg'
+        +  (prev ? '<span class="g-up">' + (up >= 0 ? "+" : "−") + Math.abs(up).toFixed(1) + '%</span>' : '')
+        +  '</div></div>';
+    });
+    var last = LOG[DATES[DATES.length - 1]];
+    var nextNo = p2(DATES.length + 1);
+    h += '<div class="g-row g-empty"><div class="g-day">DAY ' + nextNo + '<small>예정</small></div>'
+      +  '<div class="g-track"></div><div class="g-val">— kg</div></div>';
+
+    if (DATES.length >= 2){
+      var a = LOG[DATES[DATES.length - 2]], b = last;
+      var dv = b.tot.vol - a.tot.vol, dp = Math.abs(dv / a.tot.vol * 100).toFixed(1);
+      h += '<div class="g-note">' + b.day + '는 ' + a.day + '(' + mdDate(DATES[DATES.length - 2]) + ')보다 <b>총 볼륨 '
+        +  (dv >= 0 ? "+" : "−") + num(Math.abs(dv)) + 'kg · ' + (dv >= 0 ? "+" : "−") + dp + '%</b> 늘었어요 — '
+        +  b.tot.n + '종목 · ' + b.tot.sets + '세트 · ' + b.tot.reps + '회.<br>운동을 마칠 때마다 <b>workout-log.md</b>에 한 줄씩 쌓이고 이 자리에 DAY '
+        +  nextNo + '이 이어집니다.</div>';
+      setTxt($id("wkGrowHint"), "총 볼륨 기준 · " + a.day + " 대비 " + (dv >= 0 ? "+" : "−") + dp + "%");
+    } else {
+      h += '<div class="g-note">첫 기록이 쌓였어요. 다음 운동이 기록되면 여기서 성장을 비교합니다.</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  /* ---------- 아래 상세: 적정 중량 가이드 ---------- */
+  function renderGuide(){
+    var box = $id("wkGuideBody");
+    if (!box) return;
+    var g = GUIDE[gday] || GUIDE.d1;
+    var h = "";
+    g.items.forEach(function(it){
+      var isNew = it.note.indexOf("입문") === 0;
+      h += '<div class="wgitem"><span class="wgn">' + it.name + '<i>' + it.eng + '</i></span>'
+        +  '<span class="wgv"><b>' + it.range + '</b><em class="' + (isNew ? "new" : "") + '">' + it.note + '</em></span></div>';
+    });
+    box.innerHTML = h;
+    var btns = document.querySelectorAll("#view-workout .wgtab");
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-gday") === gday;
+      btns[i].className = "wgtab" + (on ? " on" : "");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  /* ---------- 아래 상세: 푸터·섹션 힌트 ---------- */
+  function renderFoot(){
+    var rec = recOf(shownDate);
+    var el = $id("wkFootText"), pill = $id("wkFootPill");
+    if (!el) return;
+    if (!rec){
+      setTxt(el, "아직 운동 기록이 없어요");
+      setTxt(pill, "—");
+      return;
+    }
+    setTxt(el, dotDate(shownDate) + " · " + rec.day + " · 총 볼륨 " + num(rec.tot.vol) + "kg ("
+      + rec.tot.sets + "세트 · " + rec.tot.reps + "회)");
+    setTxt(pill, rec.day);
+  }
+
+  function renderHints(){
+    var rec = recOf(shownDate);
+    if (!rec) return;
+    setTxt($id("wkVolHint"), rec.day + " · 무게 × 횟수 합계");
+    setTxt($id("wkMaxHint"), rec.day + " · 한 세트 기준");
+    setTxt($id("wkSetsHint"), rec.day + " · 무게 kg × 횟수");
+  }
+
+  function renderRecord(){
+    renderHero(); renderRing(); renderVol(); renderMax(); renderSets(); renderFoot(); renderHints();
+  }
+  function renderAll(){ renderCal(); renderDetail(); renderRecord(); renderGrow(); }
 
   /* ---------- 동작 ---------- */
   function moveMonth(delta){
@@ -2344,17 +2707,32 @@ body.mode-workout{
     var n = parseISO(todayISO());
     viewY = n.getFullYear(); viewM = n.getMonth();
     selDate = todayISO();
+    shownDate = LOG[selDate] ? selDate : latestDate();
     renderAll();
   });
 
   GRID.addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".wday") : null;
     if (!b || !b.getAttribute("data-d")) return;
-    selDate = b.getAttribute("data-d");
+    var ds = b.getAttribute("data-d");
+    selDate = ds;
+    /* 기록이 없는 날을 눌러도 아래 상세는 직전에 보던 기록을 그대로 둔다 */
+    if (LOG[ds]) shownDate = ds;
     renderAll();
   });
 
   DET.addEventListener("click", function(ev){
+    var g = ev.target.closest ? ev.target.closest("[data-goto]") : null;
+    if (g){
+      var ds0 = g.getAttribute("data-goto");
+      if (ds0 && LOG[ds0]){
+        var d0 = parseISO(ds0);
+        viewY = d0.getFullYear(); viewM = d0.getMonth();
+        selDate = ds0; shownDate = ds0;
+        renderAll();
+      }
+      return;
+    }
     var b = ev.target.closest ? ev.target.closest("[data-act=toggle]") : null;
     if (!b) return;
     var ds = b.getAttribute("data-d");
@@ -2365,7 +2743,16 @@ body.mode-workout{
     renderAll();
   });
 
+  var gwrap = document.querySelector("#view-workout .wgtabs");
+  if (gwrap) gwrap.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".wgtab") : null;
+    if (!b) return;
+    gday = b.getAttribute("data-gday") || "d1";
+    renderGuide();
+  });
+
   loadChecks();
+  renderGuide();
   renderAll();
 
   /* 날짜가 바뀌면 오늘 표시·월이 따라간다 */
@@ -2380,6 +2767,7 @@ body.mode-workout{
     }
   }, 60000);
 })();
+
 </script>
 
 <script>
