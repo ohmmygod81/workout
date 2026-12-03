@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-02.2tabs.1">
+<meta name="app-build" content="2026-12-03.coat.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -375,7 +375,7 @@ body.mode-workout{
   }
   #view-life .lday.blank{pointer-events:none;}
   #view-life .lday .ldn{font-size:12.5px;font-weight:800;color:#2B3038;letter-spacing:-.03em;line-height:1.2;}
-  #view-life .lday .lb{font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px;line-height:1.45;letter-spacing:0;}
+  #view-life .lday .lb{font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;line-height:1.45;letter-spacing:0;}
   #view-life .lday.t-off .lb{background:var(--off-bg);color:var(--off);}
   #view-life .lday.t-day .lb{background:var(--day-bg);color:var(--day);}
   #view-life .lday.t-night .lb{background:var(--night-bg);color:var(--night);}
@@ -384,6 +384,12 @@ body.mode-workout{
     border-radius:50%;background:#F0A43C;display:none;
   }
   #view-life .lday.has .ldot{display:block;}
+  #view-life .lday .lcoat{
+    position:absolute;right:6px;bottom:3px;width:4.5px;height:4.5px;
+    border-radius:50%;background:#1B62DB;display:none;
+  }
+  #view-life .lday.coat .lcoat{display:block;}
+  #view-life .lday.sel .lcoat{background:#A8C9FF;}
   #view-life .lday.today{box-shadow:inset 0 0 0 1.6px #1C2438;}
   #view-life .lday.sel{background:linear-gradient(180deg,#2C3752,#1C2438);box-shadow:0 4px 12px rgba(28,36,56,.22);}
   #view-life .lday.sel .ldn{color:#fff;}
@@ -395,6 +401,9 @@ body.mode-workout{
   #view-life .llegend i.t-off{background:#8FE0BE;}
   #view-life .llegend i.t-day{background:#8FB8FF;}
   #view-life .llegend i.t-night{background:#AC9FF3;}
+  #view-life .llegend i.dcoat{background:#1B62DB;border-radius:50%;}
+  #view-life .lcoat-stat{margin-top:8px;font-size:9.5px;font-weight:800;color:#8F97A3;letter-spacing:-.01em;}
+  #view-life .lcoat-stat.off{color:#C2415A;}
 
   /* ── 선택한 날 상세 ── */
   #view-life #lfDet{padding:15px 14px 13px;}
@@ -411,6 +420,16 @@ body.mode-workout{
   }
   #view-life .lev .lt{flex:1;min-width:0;}
   #view-life .lev .lx{border:none;background:transparent;color:#C2C8D2;font-size:15px;line-height:1;cursor:pointer;padding:2px 0 2px 6px;}
+  #view-life .lev.coat{background:#F5F8FE;border-color:#E3EBFA;align-items:flex-start;}
+  #view-life .lev .cbdg{
+    flex:0 0 auto;display:inline-block;margin-top:1px;padding:2px 6px;border-radius:6px;
+    background:#1B62DB;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:-.01em;
+  }
+  #view-life .lev .cm{font-style:normal;color:#8A92A0;font-weight:600;font-size:11.5px;}
+  #view-life .lcoat-h{
+    margin-top:4px;padding-top:8px;border-top:1px dashed #E7EBF3;
+    font-size:9.5px;font-weight:800;color:#7E8CA6;letter-spacing:.06em;
+  }
   #view-life .lnone{margin-top:9px;font-size:11.5px;color:#A6ADB8;font-weight:700;}
   #view-life .lmore{
     margin-top:11px;width:100%;border:1px dashed #DCE0E7;background:#FBFCFE;border-radius:11px;
@@ -489,6 +508,7 @@ body.mode-workout{
     font-size:8.5px;font-weight:800;letter-spacing:0;background:#EFF1F5;color:#7C8492;
   }
   #view-life .ltag.main{background:#E7ECF7;color:#3D4E79;}
+  #view-life .ltag.coat{background:#E6EEFB;color:#1B62DB;}
   #view-life .ldrow.main .ldtitle{color:#111B33;}
   #view-life .ldrow.main .ldday.dd-far{background:#2C3752;color:#fff;}
   #view-life .ldd{display:flex;flex-direction:column;}
@@ -818,7 +838,7 @@ body.mode-workout{
    — 무한 새로고침이 생기지 않도록 시간·횟수 제한을 둔다 ══════ */
 (function(){
   "use strict";
-  var BUILD = "2026-12-02.2tabs.1";
+  var BUILD = "2026-12-03.coat.1";
   var K_LAST = "dk_reload_ts_v1", K_TRY = "dk_build_try_v1", K_SCROLL = "dk_scroll_v1";
   var GAP = 2000;   /* 직전 새로고침 후 2초 이내 재실행 방지 */
 
@@ -1207,7 +1227,9 @@ body.mode-workout{
       <span><i class="t-day"></i>주간 07–21</span>
       <span><i class="t-night"></i>야간 19–09</span>
       <span><i class="dia"></i>일기</span>
+      <span><i class="dcoat"></i>코팅반</span>
     </div>
+    <div class="lcoat-stat" id="lfCoatStat">코팅반 Note 불러오는 중…</div>
   </div>
 
   <!-- ③ 선택한 날 상세 -->
@@ -1414,6 +1436,131 @@ body.mode-workout{
     if (cChanged) save(KC, checks);
   }
 
+  /* ---------- 코팅반 Note (근태·일정) — 읽기 전용 실시간 연동 ----------
+     코팅반_통합관리 Firebase의 att(근태)·sch(일정)만 읽는다. 코팅반 쪽에 쓰기는 절대 하지 않는다.
+     연결에 실패해도 개인 일정·루틴·일기는 그대로 동작한다. */
+  var COAT_DB = "https://hoho-a270e-default-rtdb.firebaseio.com";
+  var COAT_PATH = "코팅반_통합관리";
+  var COAT = [];            /* [{kind, start, end, name, label, content}] */
+  var coatByDate = {};      /* 날짜 → 그날 걸치는 코팅반 항목 */
+  var coatPoll = 0;
+
+  function coatStatus(txt, off){
+    var el = $("lfCoatStat");
+    if (!el) return;
+    el.textContent = txt;
+    el.className = "lcoat-stat" + (off ? " off" : "");
+  }
+  function coatHhmm(){
+    var d = new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function coatNormalize(data){
+    function arr(v){
+      if (Array.isArray(v)) return v.filter(function(x){ return x && typeof x === "object"; });
+      if (v && typeof v === "object")
+        return Object.keys(v).map(function(k){ return v[k]; }).filter(function(x){ return x && typeof x === "object"; });
+      return [];
+    }
+    var out = [];
+    arr(data && data.att).forEach(function(r){
+      var s = String(r.startDate || r.date || ""), e = String(r.endDate || r.date || s);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e) || e < s) e = s;
+      out.push({kind:"att", start:s, end:e, name:String(r.name || ""), label:String(r.type || "근태"), content:String(r.content || "")});
+    });
+    arr(data && data.sch).forEach(function(r){
+      var s = String(r.date || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+      out.push({kind:"sch", start:s, end:s, name:String(r.name || ""), label:String(r.category || "일정"), content:String(r.content || "")});
+    });
+    out.sort(function(a, b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+    return out;
+  }
+  function coatIndex(){
+    coatByDate = {};
+    COAT.forEach(function(it){
+      var ds = it.start, guard = 0;
+      while (ds <= it.end && guard < 90){
+        (coatByDate[ds] || (coatByDate[ds] = [])).push(it);
+        ds = addDays(ds, 1); guard++;
+      }
+    });
+  }
+  function coatOn(ds){ return coatByDate[ds] || []; }
+  function coatBusyEdit(){
+    var el = document.activeElement;
+    return !!(el && /^(INPUT|TEXTAREA)$/.test(el.tagName || "") && el.value && el.value.trim());
+  }
+  function coatRepaint(){
+    renderCal();
+    if (coatBusyEdit()) return;   /* 입력 중인 일정·일기 초안은 건드리지 않는다 */
+    renderDetail();
+    renderDDay();
+  }
+  function coatApply(data){
+    COAT = coatNormalize(data);
+    coatIndex();
+    coatRepaint();
+    coatStatus("코팅반 Note · " + coatHhmm() + " 동기화 · " + COAT.length + "건");
+  }
+  function coatFetchRest(){
+    var url = COAT_DB + "/" + encodeURIComponent(COAT_PATH) + ".json";
+    fetch(url, {cache:"no-store"}).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(data){
+      coatApply(data || {});
+      /* 실시간 리스너를 못 쓸 때를 대비해 5분마다 한 번씩만 맞춘다 */
+      if (!coatPoll){
+        coatPoll = setInterval(function(){
+          if (document.visibilityState === "visible") coatFetchRest();
+        }, 300000);
+      }
+    }).catch(function(){
+      coatStatus("코팅반 연결 안 됨 · 개인 일정만 표시", true);
+    });
+  }
+  function coatConnect(){
+    var urls = [
+      "https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js",
+      "https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"
+    ];
+    var i = 0;
+    function start(){
+      try{
+        if (!window.firebase || !window.firebase.initializeApp){ coatFetchRest(); return; }
+        if (!window.firebase.apps || !window.firebase.apps.length){
+          window.firebase.initializeApp({
+            apiKey: "AIzaSyBbm0hy_qz_85UCSu2uLUCUN6zYhs-sAqo",
+            authDomain: "hoho-a270e.firebaseapp.com",
+            databaseURL: COAT_DB,
+            projectId: "hoho-a270e",
+            storageBucket: "hoho-a270e.firebasestorage.app",
+            messagingSenderId: "240112645938",
+            appId: "1:240112645938:web:7bc00ffa220c07327ec92b"
+          });
+        }
+        window.firebase.database().ref(COAT_PATH).on("value", function(snap){
+          coatApply(snap.val() || {});
+        }, function(){
+          coatFetchRest();
+        });
+      }catch(e){
+        coatFetchRest();
+      }
+    }
+    (function step(){
+      if (i >= urls.length){ start(); return; }
+      var s = document.createElement("script");
+      s.src = urls[i++];
+      s.async = true;
+      s.onload = step;
+      s.onerror = function(){ coatFetchRest(); };
+      document.head.appendChild(s);
+    })();
+  }
+
   /* ---------- 토스트 ---------- */
   var toastT = 0;
   function toast(msg){
@@ -1466,6 +1613,7 @@ body.mode-workout{
     for (var i = 0; i < events.length; i++) if (events[i].date === ds) return true;
     return false;
   }
+  function hasCoat(ds){ return coatOn(ds).length > 0; }
   function renderCal(){
     $("lfMon").textContent = viewY + "년 " + (viewM + 1) + "월";
     var lead = new Date(viewY, viewM, 1).getDay();
@@ -1479,9 +1627,10 @@ body.mode-workout{
       if (ds === TODAY) cls += " today";
       if (ds === selDate) cls += " sel";
       if (hasEv(ds)) cls += " has";
+      if (hasCoat(ds)) cls += " coat";
       if (hasDiary(ds)) cls += " dia";
       h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${viewM + 1}월 ${d}일 ${s.n}">`
-         + `<span class="ldn">${d}</span><span class="lb">${s.s}</span><span class="ldot"></span><span class="ldia"></span></button>`;
+         + `<span class="ldn">${d}</span><span class="lb">${s.s.charAt(0)}</span><span class="ldot"></span><span class="lcoat"></span><span class="ldia"></span></button>`;
     }
     $("lfGrid").innerHTML = h;
   }
@@ -1518,16 +1667,24 @@ body.mode-workout{
     $("lfDetHours").textContent = s.h ? s.h + " 근무" : "쉬는 날 · 근무 없음";
 
     var list = events.filter(function(e){ return e.date === selDate; });
-    if (list.length){
-      var h = "";
-      for (var i = 0; i < list.length; i++){
-        h += `<div class="lev"><span class="lt">${esc(list[i].title)}</span>`
-           + `<button type="button" class="lx" data-del="${list[i].id}" aria-label="삭제">✕</button></div>`;
-      }
-      $("lfDetEvents").innerHTML = h;
-    } else {
-      $("lfDetEvents").innerHTML = `<div class="lnone">이 날은 등록된 일정이 없어요.</div>`;
+    var coat = coatOn(selDate);
+    var h = "";
+    for (var i = 0; i < list.length; i++){
+      h += `<div class="lev"><span class="lt">${esc(list[i].title)}</span>`
+         + `<button type="button" class="lx" data-del="${list[i].id}" aria-label="삭제">✕</button></div>`;
     }
+    if (coat.length){
+      h += `<div class="lcoat-h">코팅반 · 근태/일정</div>`;
+      for (var c = 0; c < coat.length; c++){
+        var ci = coat[c];
+        h += `<div class="lev coat"><span class="cbdg">코팅반</span><span class="lt">`
+           + (ci.name ? esc(ci.name) + " · " : "") + esc(ci.label)
+           + (ci.content ? ` <i class="cm">(${esc(ci.content)})</i>` : "")
+           + `</span></div>`;
+      }
+    }
+    if (!h) h = `<div class="lnone">이 날은 등록된 일정이 없어요.</div>`;
+    $("lfDetEvents").innerHTML = h;
     $("lfDetDateInput").value = selDate;
   }
 
@@ -1573,16 +1730,37 @@ body.mode-workout{
   /* ---------- D-day 목록 ---------- */
   function ddLabel(n){ return n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : "D+" + (-n)); }
   function renderDDay(){
-    var list = events.slice().sort(function(a, b){
+    var rows = [];
+    for (var i = 0; i < events.length; i++) rows.push({date: events[i].date, own: events[i]});
+    for (var c = 0; c < COAT.length; c++){
+      var it = COAT[c];
+      if (it.end < TODAY) continue;                 /* 지난 코팅반 기록은 빼고 오늘 이후만 */
+      rows.push({date: (it.start < TODAY ? TODAY : it.start), coat: it});
+    }
+    rows.sort(function(a, b){
       var da = dayNum(a.date) - dayNum(TODAY), db = dayNum(b.date) - dayNum(TODAY);
       var pa = da < 0, pb = db < 0;
       if (pa !== pb) return pa ? 1 : -1;
-      return pa ? (db - da) : (da - db);
+      if (pa) return db - da;                       /* 지난 일정은 최근 것이 위 */
+      if (da !== db) return da - db;
+      if (!!a.coat !== !!b.coat) return a.coat ? 1 : -1;   /* 같은 날은 내 일정 먼저 */
+      return 0;
     });
     var h = "";
-    for (var i = 0; i < list.length; i++){
-      var e = list[i], n = dayNum(e.date) - dayNum(TODAY), d = fromStr(e.date), s = shiftOf(e.date);
+    for (var k = 0; k < rows.length; k++){
+      var n = dayNum(rows[k].date) - dayNum(TODAY), s = shiftOf(rows[k].date);
       var cls = n === 0 ? "dd-today" : (n > 0 ? (n <= 7 ? "dd-soon" : "dd-far") : "dd-past");
+      if (rows[k].coat){
+        var ci = rows[k].coat;
+        var range = (ci.start !== ci.end) ? md(ci.start) + "~" + md(ci.end) : md(ci.start);
+        h += `<div class="ldrow coat${n < 0 ? " past" : ""}">`
+           + `<div class="ldday ${cls}">${ddLabel(n)}</div>`
+           + `<div class="ldbody"><div class="ldtitle">${ci.name ? esc(ci.name) + " · " : ""}${esc(ci.label)}<span class="ltag coat">코팅반</span></div>`
+           + `<div class="ldmeta">${range} · ${s.n}${ci.content ? " · " + esc(ci.content) : ""}</div></div>`
+           + `</div>`;
+        continue;
+      }
+      var e = rows[k].own;
       var tag = e.title.indexOf("(예비)") === 0 ? `<span class="ltag">예비</span>` : "";
       h += `<div class="ldrow${n < 0 ? " past" : ""}">`
          + `<div class="ldday ${cls}">${ddLabel(n)}</div>`
@@ -1591,7 +1769,7 @@ body.mode-workout{
          + `<button type="button" class="ldel" data-del="${e.id}" aria-label="삭제">✕</button>`
          + `</div>`;
     }
-    if (!list.length) h = `<div class="lnone">등록된 일정이 없어요.</div>`;
+    if (!rows.length) h = `<div class="lnone">등록된 일정이 없어요.</div>`;
     $("lfDDays").innerHTML = h;
   }
 
@@ -1979,9 +2157,10 @@ body.mode-workout{
   buildMoods();
 
   var lifeBtn = document.querySelector('.msb[data-mode="life"]');
-  if (lifeBtn) lifeBtn.addEventListener("click", function(){ renderAll(); });
+  if (lifeBtn) lifeBtn.addEventListener("click", function(){ renderAll(); if (coatPoll) coatFetchRest(); });
 
   renderAll();
+  coatConnect();
 
   /* 날짜가 바뀌면 새로 그리기 */
   setInterval(function(){
