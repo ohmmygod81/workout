@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F6F5F0">
+<meta name="theme-color" content="#F2F2F7">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-03.workout.1">
+<meta name="app-build" content="2026-12-03.workout.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -871,6 +871,255 @@ body.mode-workout{
   #view-life .lday.sel{background:linear-gradient(180deg,#2C3A5A,#212B42);box-shadow:0 4px 12px rgba(33,43,66,.22);}
   #view-life .lbar i{background:linear-gradient(90deg,#F0657C,#2F6FD0);}
   #view-life .li.on .lchk{background:linear-gradient(180deg,#2FBE8B,#12805E);}
+
+  /* ══════════════ 🍎 ① 운동 탭 — 애플 건강·피트니스 화이트 (2026-12-03) ══════════════
+     배경 #F2F2F7 · 카드 순백 #FFFFFF · 애플 레드/그린/블루 포인트
+     (📅 일상 탭의 크림·화이트 테마는 그대로 둔다) */
+  body.mode-workout{
+    --bg:#F2F2F7;--card:#FFFFFF;--sub:#F2F2F7;--line:#E5E5EA;
+    --white:#1C1C1E;--muted:#8E8E93;--faint:#8E8E93;--dim:#C7C7CC;
+    --pink:#FA114F;--pink2:#FA114F;--green:#34C759;--green2:#34C759;--green-txt:#248A3D;
+    --cyan:#0A84FF;--blue:#007AFF;
+    background:#F2F2F7;color:#1C1C1E;
+  }
+
+  /* ── 상단 2탭 바: 흰 유리 ── */
+  body.mode-workout .modesw{
+    background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  body.mode-workout .modesw-in{background:rgba(118,118,128,.12);box-shadow:none;}
+  body.mode-workout .msb{color:#8E8E93;}
+  body.mode-workout .msb.on{background:#FFFFFF;color:#1C1C1E;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+
+  /* ── 카드 공통 ── */
+  #view-workout .card{
+    background:#FFFFFF;border:1px solid rgba(0,0,0,.04);border-radius:20px;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+  }
+
+  /* ── 헤더 ── */
+  #view-workout .hero{padding:10px 2px 14px;}
+  #view-workout .eyebrow{color:#FA114F;letter-spacing:.18em;}
+  #view-workout .date{color:#8E8E93;font-size:11.5px;}
+  #view-workout h1{color:#1C1C1E;font-size:30px;letter-spacing:-.03em;}
+  #view-workout .sub{color:#8E8E93;font-size:13px;}
+  #view-workout .pill{
+    background:rgba(250,17,79,.10);border:1px solid rgba(250,17,79,.18);color:#FA114F;
+  }
+
+  /* ── 활동 링 카드: 왼쪽 링 + 오른쪽 3지표 ── */
+  #view-workout .ringcard{padding:16px 16px 15px;margin-top:12px;overflow:visible;border-radius:20px;}
+  #view-workout .ringhead{margin-bottom:2px;}
+  #view-workout .ringhead .t{font-size:15px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;}
+  #view-workout .ringhead .s{font-size:10.5px;font-weight:800;color:#8E8E93;}
+  #view-workout .ringhead .s.over{
+    color:#FA114F;background:rgba(250,17,79,.09);border:1px solid rgba(250,17,79,.18);
+    padding:4px 9px 5px;border-radius:999px;font-size:10px;
+  }
+  #view-workout .rdate{color:#C7C7CC;font-size:10px;font-weight:800;margin-top:3px;}
+  #view-workout .ringflex{
+    display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:12px;margin-top:11px;
+  }
+  #view-workout .ringwrap{width:132px;height:132px;margin:0;}
+  #view-workout .rings{width:132px;height:132px;}
+  #view-workout .ringmid b{font-size:13.5px;color:#1C1C1E;letter-spacing:-.02em;}
+  #view-workout .ringmid small{font-size:7.5px;color:#8E8E93;margin-top:2px;letter-spacing:0;}
+  #view-workout .r1{filter:drop-shadow(0 1px 3px rgba(250,17,79,.22));}
+  #view-workout .r2{filter:drop-shadow(0 1px 3px rgba(52,199,89,.22));}
+  #view-workout .r3{filter:drop-shadow(0 1px 3px rgba(10,132,255,.22));}
+  #view-workout .ringstats{
+    display:flex;flex-direction:column;gap:10px;border-top:none;margin-top:0;padding:0;min-width:0;
+  }
+  #view-workout .rs{padding:0;text-align:left;min-width:0;}
+  #view-workout .rs + .rs{border-left:none;}
+  #view-workout .rl{justify-content:flex-start;gap:5px;font-size:11.5px;font-weight:700;color:#8E8E93;letter-spacing:-.01em;}
+  #view-workout .rl i{width:7px;height:7px;}
+  #view-workout .rs b{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:1px 0 1px;color:#1C1C1E;line-height:1.15;}
+  #view-workout .rs b em{font-size:10px;font-weight:700;color:#8E8E93;margin-left:2px;}
+  #view-workout .ringstats .rs:nth-child(1) b{color:#FA114F;}
+  #view-workout .ringstats .rs:nth-child(2) b{color:#248A3D;}
+  #view-workout .ringstats .rs:nth-child(3) b{color:#0A84FF;}
+  #view-workout .pct{font-size:9.5px;font-weight:800;color:#A1A1A6;letter-spacing:-.01em;}
+  #view-workout .pct.over{color:#A1A1A6;}
+  #view-workout .pct.over::after{color:#FA114F;}
+  #view-workout .d1{background:#FA114F;box-shadow:none;}
+  #view-workout .d2{background:#34C759;box-shadow:none;}
+  #view-workout .d3{background:#0A84FF;box-shadow:none;}
+  #view-workout .d4{background:#FF9500;box-shadow:none;}
+
+  /* ── 섹션 ── */
+  #view-workout .sec{margin-top:26px;}
+  #view-workout .sec-head{margin:0 2px 10px;}
+  #view-workout .sec-head h2{font-size:17px;font-weight:800;color:#1C1C1E;gap:7px;letter-spacing:-.03em;}
+  #view-workout .n{width:20px;height:20px;flex:0 0 20px;font-size:11px;}
+  #view-workout .n1{background:rgba(250,17,79,.12);color:#FA114F;}
+  #view-workout .n2{background:rgba(52,199,89,.14);color:#248A3D;}
+  #view-workout .n3{background:rgba(0,122,255,.12);color:#007AFF;}
+  #view-workout .n4{background:rgba(88,86,214,.12);color:#5856D6;}
+  #view-workout .hint{font-size:10.5px;font-weight:600;color:#A1A1A6;letter-spacing:-.01em;}
+
+  /* ── 1 종목별 총 볼륨 — 애플 건강 요약 카드 ── */
+  #view-workout .healthcard{padding:2px 0;}
+  #view-workout .vrow{margin:0;padding:13px 16px 14px;border-top:1px solid #F2F2F7;}
+  #view-workout .vrow:first-child{border-top:none;padding-top:15px;}
+  #view-workout .vrow:last-child{padding-bottom:15px;}
+  #view-workout .vtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;}
+  #view-workout .vname{display:flex;align-items:center;gap:7px;min-width:0;font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.025em;}
+  #view-workout .vname i{font-size:8.5px;font-weight:700;color:#C7C7CC;margin-left:0;letter-spacing:.02em;}
+  #view-workout .vdot{
+    width:22px;height:22px;flex:0 0 22px;border-radius:7px;position:relative;display:inline-block;
+  }
+  #view-workout .vdot::after{
+    content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  }
+  #view-workout .vdot.g1{background:rgba(250,17,79,.12);}
+  #view-workout .vdot.g1::after{background:#FA114F;}
+  #view-workout .vdot.g2{background:rgba(52,199,89,.14);}
+  #view-workout .vdot.g2::after{background:#34C759;}
+  #view-workout .vdot.g3{background:rgba(0,122,255,.12);}
+  #view-workout .vdot.g3::after{background:#0A84FF;}
+  #view-workout .vdot.g4{background:rgba(255,149,0,.14);}
+  #view-workout .vdot.g4::after{background:#FF9500;}
+  #view-workout .vmeta{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:#8E8E93;white-space:nowrap;letter-spacing:-.01em;}
+  #view-workout .vmeta .chev{font-style:normal;font-size:15px;font-weight:700;color:#C7C7CC;line-height:1;}
+  #view-workout .vbot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px;}
+  #view-workout .vval{font-size:26px;font-weight:800;line-height:1.05;letter-spacing:-.035em;white-space:nowrap;color:#1C1C1E;}
+  #view-workout .vval i{font-style:normal;font-size:12.5px;font-weight:700;color:#8E8E93;margin-left:3px;letter-spacing:0;}
+  #view-workout .vval.c1{color:#FA114F;}
+  #view-workout .vval.c2{color:#248A3D;}
+  #view-workout .vval.c3{color:#007AFF;}
+  #view-workout .vval.c4t{color:#C77700;}
+  #view-workout .vmini{flex:0 0 auto;width:86px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:5px;}
+  #view-workout .vtrack{width:86px;height:7px;border-radius:4px;background:#F2F2F7;overflow:hidden;}
+  #view-workout .vfill{height:100%;border-radius:4px;box-shadow:none;}
+  #view-workout .f1{background:#FA114F;}
+  #view-workout .f2{background:#34C759;}
+  #view-workout .f3{background:#0A84FF;}
+  #view-workout .f4{background:#FF9500;}
+  #view-workout .vpct{font-size:9px;font-weight:700;color:#A1A1A6;letter-spacing:0;}
+
+  /* ── 2 종목별 최고 무게 — 2열 위젯 ── */
+  #view-workout .tiles{gap:10px;}
+  #view-workout .tiles.t4{grid-template-columns:repeat(2,1fr);}
+  #view-workout .tile{
+    background:#FFFFFF;border:1px solid rgba(0,0,0,.04);border-radius:18px;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);padding:14px 14px 13px;
+  }
+  #view-workout .tname{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1C1C1E;letter-spacing:-.025em;margin-bottom:9px;line-height:1.25;}
+  #view-workout .tname i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:0;}
+  #view-workout .tile .tval{font-size:27px;font-weight:800;color:#1C1C1E;letter-spacing:-.035em;line-height:1;}
+  #view-workout .tile .tval em{font-style:normal;font-size:12px;font-weight:700;color:#8E8E93;margin-left:2px;}
+  #view-workout .tjust{
+    margin-top:8px;display:inline-flex;align-items:center;font-size:10px;font-weight:800;
+    color:#248A3D;background:rgba(52,199,89,.12);border:none;border-radius:6px;
+    padding:3px 7px 4px;letter-spacing:-.01em;white-space:nowrap;
+  }
+  #view-workout .tjust.none{color:#8E8E93;background:#F2F2F7;}
+  #view-workout .ttrack{height:6px;border-radius:3px;background:#F2F2F7;overflow:hidden;margin-top:10px;}
+  #view-workout .tfill{height:100%;border-radius:3px;box-shadow:none;}
+  #view-workout .g1{background:#FA114F;}
+  #view-workout .g2{background:#34C759;}
+  #view-workout .g3{background:#0A84FF;}
+  #view-workout .g4{background:#FF9500;}
+
+  /* ── 3 세트별 기록 ── */
+  #view-workout .ex{padding:15px 16px 16px;margin-bottom:10px;}
+  #view-workout .ex-name{font-size:15px;font-weight:800;color:#1C1C1E;gap:7px;letter-spacing:-.025em;}
+  #view-workout .ex-name i{width:9px;height:9px;flex:0 0 9px;}
+  #view-workout .ex-name span{font-size:8.5px;font-weight:700;color:#C7C7CC;}
+  #view-workout .ex-meta{font-size:11px;font-weight:600;color:#8E8E93;}
+  #view-workout .ex-tgtrow{margin:-2px 0 10px;}
+  #view-workout .ex-tgt{background:rgba(52,199,89,.12);border:none;color:#248A3D;font-size:9px;}
+  #view-workout .ex-tgtn{color:#A1A1A6;font-size:9px;}
+  #view-workout .chips{gap:7px;}
+  #view-workout .chip{background:#F2F2F7;border-radius:12px;padding:9px 10px 10px;}
+  #view-workout .chip .s{font-size:9.5px;font-weight:600;color:#8E8E93;}
+  #view-workout .chip .r{font-size:13.5px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;}
+  #view-workout .chip .v{font-size:9.5px;font-weight:600;color:#A1A1A6;}
+
+  /* ── 4 누적 성장 ── */
+  #view-workout .grow{padding:16px;}
+  #view-workout .g-day{flex:0 0 50px;font-size:11px;font-weight:800;color:#007AFF;}
+  #view-workout .g-day small{font-size:9px;color:#A1A1A6;}
+  #view-workout .g-track{height:22px;border-radius:8px;background:#F2F2F7;}
+  #view-workout .g-fill{background:linear-gradient(90deg,#0A84FF,#5AC8FA);box-shadow:none;border-radius:8px;}
+  #view-workout .g-val{font-size:11.5px;font-weight:800;color:#007AFF;}
+  #view-workout .g-up{color:#248A3D;background:rgba(52,199,89,.14);border:none;font-weight:800;}
+  #view-workout .g-note{
+    background:#F3F7FF;border:1px solid #E3EDFF;border-radius:14px;color:#4A5A72;font-size:11.5px;line-height:1.6;
+  }
+  #view-workout .g-note b{color:#007AFF;}
+  #view-workout .g-empty .g-track{background:#FAFAFC;border:1px dashed #E5E5EA;}
+  #view-workout .g-empty .g-day{color:#C7C7CC;}
+  #view-workout .g-empty .g-val{color:#C7C7CC;}
+
+  /* ── 🏋️ 적정 중량 가이드 ── */
+  #view-workout .wguide{padding:12px 16px 8px;}
+  #view-workout .wgtabs{background:#F2F2F7;border-radius:12px;padding:3px;gap:3px;margin-bottom:4px;}
+  #view-workout .wgtab{font-size:12px;color:#8E8E93;padding:8px 2px 7px;border-radius:9px;}
+  #view-workout .wgtab small{font-size:8.5px;color:#A1A1A6;}
+  #view-workout .wgtab.on{background:#FFFFFF;color:#1C1C1E;box-shadow:0 1px 3px rgba(0,0,0,.10);}
+  #view-workout .wgtab.on small{color:#8E8E93;}
+  #view-workout .wgitem{padding:10px 1px;border-bottom:1px solid #F2F2F7;}
+  #view-workout .wgitem:last-child{border-bottom:none;}
+  #view-workout .wgn{font-size:14px;font-weight:600;color:#1C1C1E;letter-spacing:-.02em;}
+  #view-workout .wgn i{font-size:8.5px;color:#C7C7CC;font-weight:700;}
+  #view-workout .wgv b{font-size:13px;font-weight:800;color:#007AFF;}
+  #view-workout .wgv em{font-size:8.5px;font-weight:800;color:#248A3D;background:rgba(52,199,89,.12);padding:2px 6px 3px;}
+  #view-workout .wgv em.new{color:#8E8E93;background:#F2F2F7;}
+
+  /* ── 운동 달력 카드 ── */
+  #view-workout .wcalcard{padding:16px 16px 14px;margin-top:0;}
+  #view-workout .wch{margin-bottom:11px;}
+  #view-workout .wch .t{font-size:15px;font-weight:800;color:#1C1C1E;letter-spacing:-.03em;}
+  #view-workout .wcnt{background:rgba(250,17,79,.09);border:1px solid rgba(250,17,79,.16);color:#FA114F;}
+  #view-workout .wcnt.zero{background:#F2F2F7;border-color:#F2F2F7;color:#A1A1A6;}
+  #view-workout .wmon{font-size:15px;font-weight:800;color:#1C1C1E;letter-spacing:-.035em;}
+  #view-workout .wnav{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;border-radius:9px;}
+  #view-workout .wnav:active{background:#F2F2F7;}
+  #view-workout .wtoday{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;}
+  #view-workout .wtoday.on{background:#007AFF;border-color:#007AFF;color:#FFFFFF;}
+  #view-workout .wweek span{color:#A1A1A6;font-size:10px;}
+  #view-workout .wweek span:first-child{color:#E5837C;}
+  #view-workout .wweek span:last-child{color:#7FA6DC;}
+  #view-workout .wday .wn{color:#1C1C1E;}
+  #view-workout .wday.log .wn{background:#FA114F;color:#FFFFFF;box-shadow:0 2px 6px rgba(250,17,79,.26);}
+  #view-workout .wday.chk .wn{background:#34C759;color:#FFFFFF;box-shadow:0 2px 6px rgba(52,199,89,.24);}
+  #view-workout .wday.today .wn{box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.6px #007AFF;}
+  #view-workout .wday.log.today .wn{box-shadow:0 2px 6px rgba(250,17,79,.26),0 0 0 2px #FFFFFF,0 0 0 3.6px #007AFF;}
+  #view-workout .wday.chk.today .wn{box-shadow:0 2px 6px rgba(52,199,89,.24),0 0 0 2px #FFFFFF,0 0 0 3.6px #007AFF;}
+  #view-workout .wday.sel{background:#F2F2F7;box-shadow:none;}
+  #view-workout .wday.dragging{opacity:.5;}
+  #view-workout .wgrid{touch-action:pan-y;}
+  #view-workout .wlegend{border-top:1px solid #F2F2F7;}
+  #view-workout .wlegend span{color:#A1A1A6;}
+  #view-workout .wlegend i.lg-log{background:#FA114F;}
+  #view-workout .wlegend i.lg-chk{background:#34C759;}
+  #view-workout .wlegend i.lg-today{background:#FFFFFF;box-shadow:0 0 0 1.6px #007AFF;}
+  #view-workout .wdet{border-top:1px solid #F2F2F7;}
+  #view-workout .wdhead b{font-size:13px;font-weight:800;color:#1C1C1E;}
+  #view-workout .wdbadge.b-log{background:rgba(250,17,79,.10);color:#FA114F;}
+  #view-workout .wdbadge.b-chk{background:rgba(52,199,89,.14);color:#248A3D;}
+  #view-workout .wdbadge.b-today{background:rgba(0,122,255,.10);color:#007AFF;}
+  #view-workout .wrows{gap:5px;}
+  #view-workout .wrow{background:#F9F9FB;border:1px solid #F2F2F7;border-radius:10px;}
+  #view-workout .wrow .nm{font-size:12px;font-weight:700;color:#1C1C1E;}
+  #view-workout .wrow .vl{font-size:10px;font-weight:700;color:#8E8E93;}
+  #view-workout .wsum{color:#A1A1A6;}
+  #view-workout .wsum b{font-size:11.5px;color:#1C1C1E;}
+  #view-workout .whint{color:#8E8E93;font-weight:600;}
+  #view-workout .wbtn{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;}
+  #view-workout .wbtn.chk{background:rgba(52,199,89,.12);border-color:transparent;color:#248A3D;}
+  #view-workout .wbtn.undo{background:rgba(255,59,48,.10);border-color:transparent;color:#FF3B30;}
+  #view-workout .wbtn.done{background:#F2F2F7;border-color:transparent;color:#A1A1A6;}
+  #view-workout .wnote{color:#8E8E93;}
+  #view-workout .wnote b{color:#1C1C1E;}
+  #view-workout .wlink{background:rgba(0,122,255,.10);color:#007AFF;}
+
+  /* ── 푸터 ── */
+  #view-workout .foot{color:#A1A1A6;}
 </style>
 </head>
 <body class="mode-workout">
@@ -900,7 +1149,7 @@ body.mode-workout{
    — 무한 새로고침이 생기지 않도록 시간·횟수 제한을 둔다 ══════ */
 (function(){
   "use strict";
-  var BUILD = "2026-12-03.workout.1";
+  var BUILD = "2026-12-03.workout.2";
   var K_LAST = "dk_reload_ts_v1", K_TRY = "dk_build_try_v1", K_SCROLL = "dk_scroll_v1";
   var GAP = 2000;   /* 직전 새로고침 후 2초 이내 재실행 방지 */
 
@@ -1036,40 +1285,42 @@ body.mode-workout{
   <!-- 요약 · 액티비티 링 -->
   <section class="card ringcard over" id="wkRingCard">
     <div class="ringhead">
-      <span class="t" id="wkRingTitle">운동 링</span>
+      <span class="t" id="wkRingTitle">활동 링</span>
       <span class="s over" id="wkRingS">🔥 3개 목표 모두 초과</span>
     </div>
     <div class="rdate" id="wkRingTag">2026.12.02 · DAY 02 기록</div>
 
-    <div class="ringwrap">
-      <svg class="rings" id="wkRings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 119%, 세트 133%, 총 횟수 168% 달성 — 세 목표 모두 100% 초과">
-        <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round" stroke-width="11">
-          <circle cx="70" cy="70" r="60" stroke="rgba(244,83,111,.18)"/>
-          <circle cx="70" cy="70" r="44" stroke="rgba(79,175,70,.16)"/>
-          <circle cx="70" cy="70" r="28" stroke="rgba(18,160,206,.16)"/>
-          <circle class="r1" cx="70" cy="70" r="60" stroke="#F4536F" stroke-dasharray="376.99" stroke-dashoffset="0"/>
-          <circle class="r2" cx="70" cy="70" r="44" stroke="#4FAF46" stroke-dasharray="276.46" stroke-dashoffset="0"/>
-          <circle class="r3" cx="70" cy="70" r="28" stroke="#12A0CE" stroke-dasharray="175.93" stroke-dashoffset="0"/>
-        </g>
-      </svg>
-      <div class="ringmid"><b id="wkRingVol">7,129</b><small>kg 총 볼륨</small></div>
-    </div>
+    <div class="ringflex">
+      <div class="ringwrap">
+        <svg class="rings" id="wkRings" viewBox="0 0 140 140" role="img" aria-label="총 볼륨 119%, 세트 133%, 총 횟수 168% 달성 — 세 목표 모두 100% 초과">
+          <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round" stroke-width="11">
+            <circle cx="70" cy="70" r="60" stroke="rgba(250,17,79,.12)"/>
+            <circle cx="70" cy="70" r="44" stroke="rgba(52,199,89,.14)"/>
+            <circle cx="70" cy="70" r="28" stroke="rgba(10,132,255,.14)"/>
+            <circle class="r1" cx="70" cy="70" r="60" stroke="#FA114F" stroke-dasharray="376.99" stroke-dashoffset="0"/>
+            <circle class="r2" cx="70" cy="70" r="44" stroke="#34C759" stroke-dasharray="276.46" stroke-dashoffset="0"/>
+            <circle class="r3" cx="70" cy="70" r="28" stroke="#0A84FF" stroke-dasharray="175.93" stroke-dashoffset="0"/>
+          </g>
+        </svg>
+        <div class="ringmid"><b id="wkRingVol">7,129</b><small>kg 총 볼륨</small></div>
+      </div>
 
-    <div class="ringstats" id="wkRingStats">
-      <div class="rs">
-        <span class="rl"><i class="d1"></i>총 볼륨</span>
-        <b>7,129<em>kg</em></b>
-        <span class="pct p1 over">목표 6,000 · 119%</span>
-      </div>
-      <div class="rs">
-        <span class="rl"><i class="d2"></i>세트</span>
-        <b>16<em>세트</em></b>
-        <span class="pct p2 over">목표 12 · 133%</span>
-      </div>
-      <div class="rs">
-        <span class="rl"><i class="d3"></i>총 횟수</span>
-        <b>201<em>회</em></b>
-        <span class="pct p3 over">목표 120 · 168%</span>
+      <div class="ringstats" id="wkRingStats">
+        <div class="rs">
+          <span class="rl"><i class="d1"></i>총 볼륨</span>
+          <b>7,129<em>kg</em></b>
+          <span class="pct over">목표 6,000 · 119%</span>
+        </div>
+        <div class="rs">
+          <span class="rl"><i class="d2"></i>세트</span>
+          <b>16<em>세트</em></b>
+          <span class="pct over">목표 12 · 133%</span>
+        </div>
+        <div class="rs">
+          <span class="rl"><i class="d3"></i>총 횟수</span>
+          <b>201<em>회</em></b>
+          <span class="pct over">목표 120 · 168%</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1080,38 +1331,46 @@ body.mode-workout{
       <h2><span class="n n1">1</span>종목별 총 볼륨</h2>
       <span class="hint" id="wkVolHint">DAY 02 · 무게 × 횟수 합계</span>
     </div>
-    <div class="card pad" id="wkVolBody">
+    <div class="card healthcard" id="wkVolBody">
       <div class="vrow">
         <div class="vtop">
-          <span class="vname">시티드로우 머신<i>SEATED ROW</i></span>
+          <span class="vname"><em class="vdot g1"></em>시티드로우 머신<i>SEATED ROW</i></span>
+          <span class="vmeta">4세트 · 47회<em class="chev">›</em></span>
+        </div>
+        <div class="vbot">
           <span class="vval c1">2,209<i>kg</i></span>
+          <div class="vmini"><div class="vtrack"><div class="vfill f1" style="width:100%"></div></div><span class="vpct">31.0%</span></div>
         </div>
-        <div class="vtrack"><div class="vfill f1" style="width:100%"></div></div>
-        <div class="vmeta"><span>4세트 · 47회</span><b>전체의 31.0%</b></div>
       </div>
       <div class="vrow">
         <div class="vtop">
-          <span class="vname">랫풀다운<i>LAT PULL</i></span>
+          <span class="vname"><em class="vdot g2"></em>랫풀다운<i>LAT PULL</i></span>
+          <span class="vmeta">4세트 · 44회<em class="chev">›</em></span>
+        </div>
+        <div class="vbot">
           <span class="vval c2">2,135<i>kg</i></span>
+          <div class="vmini"><div class="vtrack"><div class="vfill f2" style="width:96.7%"></div></div><span class="vpct">29.9%</span></div>
         </div>
-        <div class="vtrack"><div class="vfill f2" style="width:96.7%"></div></div>
-        <div class="vmeta"><span>4세트 · 44회</span><b>전체의 29.9%</b></div>
       </div>
       <div class="vrow">
         <div class="vtop">
-          <span class="vname">케이블 암풀다운<i>ARM PULL</i></span>
+          <span class="vname"><em class="vdot g3"></em>케이블 암풀다운<i>ARM PULL</i></span>
+          <span class="vmeta">4세트 · 48회<em class="chev">›</em></span>
+        </div>
+        <div class="vbot">
           <span class="vval c3">1,620<i>kg</i></span>
+          <div class="vmini"><div class="vtrack"><div class="vfill f3" style="width:73.3%"></div></div><span class="vpct">22.7%</span></div>
         </div>
-        <div class="vtrack"><div class="vfill f3" style="width:73.3%"></div></div>
-        <div class="vmeta"><span>4세트 · 48회</span><b>전체의 22.7%</b></div>
       </div>
       <div class="vrow">
         <div class="vtop">
-          <span class="vname">바벨컬<i>BAR CURL</i></span>
-          <span class="vval c4t">1,165<i>kg</i></span>
+          <span class="vname"><em class="vdot g4"></em>바벨컬<i>BAR CURL</i></span>
+          <span class="vmeta">4세트 · 62회<em class="chev">›</em></span>
         </div>
-        <div class="vtrack"><div class="vfill f4" style="width:52.7%"></div></div>
-        <div class="vmeta"><span>4세트 · 62회</span><b>전체의 16.4%</b></div>
+        <div class="vbot">
+          <span class="vval c4t">1,165<i>kg</i></span>
+          <div class="vmini"><div class="vtrack"><div class="vfill f4" style="width:52.7%"></div></div><span class="vpct">16.4%</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1125,22 +1384,26 @@ body.mode-workout{
     <div class="tiles t4" id="wkMaxTiles">
       <div class="tile">
         <div class="tname"><i class="g1"></i>시티드로우 머신</div>
-        <div class="tval c1">47<em>kg</em></div>
+        <div class="tval">47<em>kg</em></div>
+        <div class="tjust">적정 45~47kg</div>
         <div class="ttrack"><div class="tfill g1" style="width:94%"></div></div>
       </div>
       <div class="tile">
         <div class="tname"><i class="g2"></i>랫풀다운</div>
-        <div class="tval c2">50<em>kg</em></div>
+        <div class="tval">50<em>kg</em></div>
+        <div class="tjust">적정 45~50kg</div>
         <div class="ttrack"><div class="tfill g2" style="width:100%"></div></div>
       </div>
       <div class="tile">
         <div class="tname"><i class="g3"></i>케이블 암풀다운</div>
-        <div class="tval c3">35<em>kg</em></div>
+        <div class="tval">35<em>kg</em></div>
+        <div class="tjust">적정 30~35kg</div>
         <div class="ttrack"><div class="tfill g3" style="width:70%"></div></div>
       </div>
       <div class="tile">
         <div class="tname"><i class="g4"></i>바벨컬</div>
-        <div class="tval c4t">20<em>kg</em></div>
+        <div class="tval">20<em>kg</em></div>
+        <div class="tjust">적정 15~20kg</div>
         <div class="ttrack"><div class="tfill g4" style="width:40%"></div></div>
       </div>
     </div>
@@ -2125,6 +2388,35 @@ body.mode-workout{
     toast("일정을 삭제했어요");
   }
 
+  /* ---------- 좌우 스와이프로 달 이동 (교대근무 달력) ---------- */
+  var swipedAt = 0;
+  function bindSwipe(el, onPrev, onNext){
+    if (!el || !("ontouchstart" in window)) return;
+    var sx = 0, sy = 0, tracking = false;
+    el.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1){ tracking = false; return; }
+      tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener("touchend", function(e){
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      /* 수평 이동이 수직보다 확실히 클 때만 (세로 스크롤 오작동 방지) */
+      if (Math.abs(dx) <= 45) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+      swipedAt = Date.now();
+      if (dx < 0) onNext(); else onPrev();
+    }, { passive: true });
+    el.addEventListener("touchcancel", function(){ tracking = false; }, { passive: true });
+  }
+  var lifeCalCard = (function(){
+    var g = $("lfGrid");
+    return (g && g.closest) ? g.closest(".lcard") : g;
+  })();
+  bindSwipe(lifeCalCard, function(){ moveMonth(-1); }, function(){ moveMonth(1); });
+
   $("lfPrev").addEventListener("click", function(){ moveMonth(-1); });
   $("lfNext").addEventListener("click", function(){ moveMonth(1); });
   $("lfTodayBtn").addEventListener("click", function(){
@@ -2135,6 +2427,7 @@ body.mode-workout{
     renderCal(); renderDetail();
   });
   $("lfGrid").addEventListener("click", function(ev){
+    if (Date.now() - swipedAt < 400) return;   /* 스와이프 직후의 탭은 무시 */
     var b = ev.target.closest ? ev.target.closest(".lday") : null;
     if (!b || !b.getAttribute("data-d")) return;
     selDate = b.getAttribute("data-d");
@@ -2499,7 +2792,7 @@ body.mode-workout{
   function rsHtml(dot, pcls, label, val, unit, goal, p){
     return '<div class="rs"><span class="rl"><i class="' + dot + '"></i>' + label + '</span>'
          + '<b>' + val + '<em>' + unit + '</em></b>'
-         + '<span class="pct ' + pcls + (p > 100 ? " over" : "") + '">목표 ' + num(goal) + ' · ' + p + '%</span></div>';
+         + '<span class="pct' + (p > 100 ? " over" : "") + '">목표 ' + num(goal) + ' · ' + p + '%</span></div>';
   }
 
   function renderRing(){
@@ -2532,7 +2825,7 @@ body.mode-workout{
         ? (over === 3 ? "🔥 3개 목표 모두 초과" : "✅ 3개 목표 모두 달성")
         : (done > 0 ? "🔥 " + done + "개 목표 달성" : "목표까지 조금 더");
     }
-    setTxt($id("wkRingTitle"), shownDate === TODAY ? "오늘의 링" : "운동 링");
+    setTxt($id("wkRingTitle"), shownDate === TODAY ? "오늘의 활동 링" : "활동 링");
     setTxt($id("wkRingTag"), dotDate(shownDate) + " · " + rec.day + " 기록");
     setTxt($id("wkRingVol"), num(rec.tot.vol));
     if (stats){
@@ -2553,11 +2846,11 @@ body.mode-workout{
     var h = "";
     rec.items.forEach(function(it, i){
       var t = TONE[i % TONE.length];
-      h += '<div class="vrow"><div class="vtop"><span class="vname">' + it.name + '<i>' + it.eng + '</i></span>'
-        +  '<span class="vval ' + t.val + '">' + num(it.vol) + '<i>kg</i></span></div>'
-        +  '<div class="vtrack"><div class="vfill ' + t.fill + '" style="width:' + (it.vol / maxV * 100).toFixed(1) + '%"></div></div>'
-        +  '<div class="vmeta"><span>' + it.sets + '세트 · ' + it.reps + '회</span><b>전체의 '
-        +  (it.vol / rec.tot.vol * 100).toFixed(1) + '%</b></div></div>';
+      h += '<div class="vrow"><div class="vtop"><span class="vname"><em class="vdot ' + t.tile + '"></em>' + it.name + '<i>' + it.eng + '</i></span>'
+        +  '<span class="vmeta">' + it.sets + '세트 · ' + it.reps + '회<em class="chev">›</em></span></div>'
+        +  '<div class="vbot"><span class="vval ' + t.val + '">' + num(it.vol) + '<i>kg</i></span>'
+        +  '<div class="vmini"><div class="vtrack"><div class="vfill ' + t.fill + '" style="width:' + (it.vol / maxV * 100).toFixed(1) + '%"></div></div>'
+        +  '<span class="vpct">' + (it.vol / rec.tot.vol * 100).toFixed(1) + '%</span></div></div></div>';
     });
     box.innerHTML = h;
   }
@@ -2569,15 +2862,15 @@ body.mode-workout{
     if (!rec){ box.innerHTML = ""; return; }
     var maxM = 0;
     rec.items.forEach(function(it){ if (it.maxKg > maxM) maxM = it.maxKg; });
-    /* 3종목이면 한 줄에 3개, 2·4종목이면 두 칸 그리드 */
-    box.className = "tiles" + (rec.items.length % 2 === 0 ? " t4" : "");
+    /* 최고 무게는 종목 수와 상관없이 2열 그리드 */
+    box.className = "tiles t4";
     var h = "";
     rec.items.forEach(function(it, i){
       var t = TONE[i % TONE.length];
       h += '<div class="tile"><div class="tname"><i class="' + t.tile + '"></i>' + it.name + '</div>'
-        +  '<div class="tval ' + t.val + '">' + it.maxKg + '<em>kg</em></div>'
-        +  '<div class="ttrack"><div class="tfill ' + t.tile + '" style="width:' + Math.round(it.maxKg / maxM * 100) + '%"></div></div>'
-        +  '<div class="tjust">적정 ' + it.target[0] + '~' + it.target[1] + 'kg</div></div>';
+        +  '<div class="tval">' + it.maxKg + '<em>kg</em></div>'
+        +  '<div class="tjust">적정 ' + it.target[0] + '~' + it.target[1] + 'kg</div>'
+        +  '<div class="ttrack"><div class="tfill ' + t.tile + '" style="width:' + Math.round(it.maxKg / maxM * 100) + '%"></div></div></div>';
     });
     box.innerHTML = h;
   }
@@ -2699,10 +2992,36 @@ body.mode-workout{
     renderAll();
   }
 
+  /* ---------- 좌우 스와이프로 달 이동 (수직 스크롤과 구분) ---------- */
+  var swipedAt = 0;
+  function bindSwipe(el, onPrev, onNext){
+    if (!el || !("ontouchstart" in window)) return;
+    var sx = 0, sy = 0, tracking = false;
+    el.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1){ tracking = false; return; }
+      tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener("touchend", function(e){
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      /* 수평 이동이 수직보다 확실히 클 때만 (세로 스크롤 오작동 방지) */
+      if (Math.abs(dx) <= 45) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+      swipedAt = Date.now();
+      if (dx < 0) onNext(); else onPrev();
+    }, { passive: true });
+    el.addEventListener("touchcancel", function(){ tracking = false; }, { passive: true });
+  }
+
   var prev = document.getElementById("wkCalPrev");
   var next = document.getElementById("wkCalNext");
   if (prev) prev.addEventListener("click", function(){ moveMonth(-1); });
   if (next) next.addEventListener("click", function(){ moveMonth(1); });
+  /* 운동 달력: 왼쪽으로 밀면 다음 달, 오른쪽으로 밀면 이전 달 */
+  bindSwipe(CAL, function(){ moveMonth(-1); }, function(){ moveMonth(1); });
   if (BTN_TODAY) BTN_TODAY.addEventListener("click", function(){
     var n = parseISO(todayISO());
     viewY = n.getFullYear(); viewM = n.getMonth();
@@ -2712,6 +3031,7 @@ body.mode-workout{
   });
 
   GRID.addEventListener("click", function(ev){
+    if (Date.now() - swipedAt < 400) return;   /* 스와이프 직후의 탭은 무시 */
     var b = ev.target.closest ? ev.target.closest(".wday") : null;
     if (!b || !b.getAttribute("data-d")) return;
     var ds = b.getAttribute("data-d");
@@ -2777,7 +3097,7 @@ body.mode-workout{
   var body = document.body;
   var btns = Array.prototype.slice.call(document.querySelectorAll(".msb"));
   var tc = document.querySelector('meta[name="theme-color"]');
-  var THEME = { workout:"#F6F5F0", life:"#F6F5F0" };
+  var THEME = { workout:"#F2F2F7", life:"#F6F5F0" };
   function setMode(m, persist){
     if (!THEME[m]) m = "workout";
     body.classList.remove("mode-workout", "mode-life");
