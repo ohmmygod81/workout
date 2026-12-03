@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-03.workout.2">
+<meta name="app-build" content="2026-12-03.life.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -852,29 +852,195 @@ body.mode-workout{
   #view-workout .wgv em.new{color:#8C9099;background:#F2F0E9;}
 
 
-  /* ══════ ③ 일상 탭 — 같은 베이스 위에 코랄·블루·민트 ══════ */
-  body.mode-life{background:var(--dk-bg);color:var(--dk-ink);}
+  /* ══════════════ 🍎 ② 일상 탭 — 애플 화이트 (2026-12-03) ══════════════
+     배경 #F2F2F7 · 카드 순백 #FFFFFF · 애플 블루/그린/레드 포인트
+     (💪 운동 탭의 애플 건강·피트니스 화이트와 같은 색감으로 통일) */
+  body.mode-life{background:#F2F2F7;color:#1C1C1E;}
+
+  /* ── 상단 2탭 바: 흰 유리 ── */
+  body.mode-life .modesw{
+    background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  body.mode-life .modesw-in{background:rgba(118,118,128,.12);box-shadow:none;}
+  body.mode-life .msb{color:#8E8E93;}
+  body.mode-life .msb.on{background:#FFFFFF;color:#1C1C1E;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+
   #view-life{
-    --l-ink:#1E2022;--l-muted:#6E7278;--l-faint:#9298A1;
-    --l-card:#FFFFFF;--l-line:#ECE9E0;--l-line2:#F3F1EA;--l-accent:#2C3A5A;
-    --off-bg:#E2F2E9;--off:#167A55;
-    --day-bg:#E8EFFB;--day:#2A62C4;
-    --night-bg:#EDEAFA;--night:#5B4BC4;
+    --l-ink:#1C1C1E;--l-muted:#8E8E93;--l-faint:#A1A1A6;
+    --l-card:#FFFFFF;--l-line:#E5E5EA;--l-line2:#F2F2F7;--l-accent:#007AFF;
+    --off-bg:rgba(52,199,89,.14);--off:#248A3D;
+    --day-bg:rgba(0,122,255,.12);--day:#007AFF;
+    --night-bg:rgba(88,86,214,.12);--night:#5856D6;
   }
-  #view-life .lcard{border-color:var(--dk-line);box-shadow:0 1px 2px rgba(52,44,20,.045),0 8px 20px -14px rgba(52,44,20,.10);}
+
+  /* ── 헤더 ── */
+  #view-life .lhero{padding:10px 2px 14px;}
+  #view-life .eyebrow{color:#007AFF;letter-spacing:.18em;}
+  #view-life .ldate{color:#8E8E93;font-size:11.5px;}
+  #view-life h1{color:#1C1C1E;font-size:30px;letter-spacing:-.03em;}
+  #view-life .lsub{color:#8E8E93;font-size:13px;}
+
+  /* ── 카드 공통 ── */
+  #view-life .lcard{
+    background:#FFFFFF;border:1px solid rgba(0,0,0,.04);border-radius:20px;
+    padding:16px 15px;box-shadow:0 1px 4px rgba(0,0,0,.04);
+  }
+  #view-life .lch b{color:#1C1C1E;font-size:15px;}
+  #view-life .lch .lk{color:#A1A1A6;}
+
+  /* ── 오늘 근무 ── */
+  #view-life .lshift{padding:16px 15px 14px 18px;}
+  #view-life .lshift:before{background:#E5E5EA;}
+  #view-life .lshift.s-off:before{background:#34C759;}
+  #view-life .lshift.s-day:before{background:#007AFF;}
+  #view-life .lshift.s-night:before{background:#5856D6;}
+  #view-life .lshift-name{color:#1C1C1E;}
+  #view-life .lshift-hours{color:#8E8E93;}
+  #view-life .lnext{border-top:1px dashed #E5E5EA;color:#8E8E93;}
+  #view-life .lnext b{color:#1C1C1E;}
+  #view-life .lnext .lsp{color:#C7C7CC;}
+  #view-life .lnext-off{color:#8E8E93;}
+  #view-life .lnext-off b{color:#248A3D;}
+  #view-life .lcycle-head{color:#A1A1A6;}
+  #view-life .lcycle i{background:#F2F2F7;}
+  #view-life .lcycle i.t-off{background:#A9E8BE;}
+  #view-life .lcycle i.t-day{background:#A5CCFF;}
+  #view-life .lcycle i.t-night{background:#C5C2F2;}
+  #view-life .lcycle i.on{box-shadow:0 0 0 1.5px #FFFFFF,0 0 0 3px #007AFF;}
+
+  /* ── 달력 ── */
+  #view-life .lmon{color:#1C1C1E;}
+  #view-life .lnav{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;border-radius:10px;}
+  #view-life .lnav:active{background:#F2F2F7;}
+  #view-life .ltoday-btn{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;}
+  #view-life .ltoday-btn:active{background:#F2F2F7;}
+  #view-life .lweek span{color:#A1A1A6;}
+  #view-life .lweek span:first-child{color:#E5837C;}
+  #view-life .lweek span:last-child{color:#7FA6DC;}
+  #view-life .lday .ldn{color:#1C1C1E;}
+  #view-life .lday .ldot{background:#FF9500;}
+  #view-life .lday .lcoat{background:#007AFF;}
+  #view-life .lday.today{box-shadow:inset 0 0 0 1.6px #007AFF;}
+  #view-life .lday.sel{background:#E5E5EA;box-shadow:none;}
+  #view-life .lday.today.sel{box-shadow:inset 0 0 0 1.6px #007AFF;}
+  #view-life .lday.sel .ldn{color:#1C1C1E;}
+  #view-life .lday.sel .lb{background:#FFFFFF !important;color:#1C1C1E !important;}
+  #view-life .lday.t-off.sel .lb{background:var(--off-bg) !important;color:var(--off) !important;}
+  #view-life .lday.t-day.sel .lb{background:var(--day-bg) !important;color:var(--day) !important;}
+  #view-life .lday.t-night.sel .lb{background:var(--night-bg) !important;color:var(--night) !important;}
+  #view-life .lday.sel .ldot{background:#FF9500;}
+  #view-life .lday.sel .lcoat{background:#007AFF;}
+  #view-life .llegend span{color:#A1A1A6;}
+  #view-life .llegend i.t-off{background:#34C759;}
+  #view-life .llegend i.t-day{background:#007AFF;}
+  #view-life .llegend i.t-night{background:#5856D6;}
+  #view-life .llegend i.dcoat{background:#007AFF;border-radius:50%;}
+  #view-life .llegend i.dia{background:#34C759;border-radius:2px;}
+  #view-life .lcoat-stat{color:#A1A1A6;}
+  #view-life .lcoat-stat.off{color:#FF3B30;}
+
+  /* ── 선택한 날 상세 ── */
+  #view-life #lfDet .ldet-date b{color:#1C1C1E;}
+  #view-life .ldet-hours{color:#8E8E93;}
+  #view-life #lfDet.empty .ldet-date b{color:#A1A1A6;}
+  #view-life #lfDet.empty .ldet-hours{color:#A1A1A6;}
+  #view-life .lev{background:#F2F2F7;border:1px solid transparent;color:#1C1C1E;}
+  #view-life .lev .lx{color:#C7C7CC;}
+  #view-life .lev.coat{background:rgba(0,122,255,.08);border-color:transparent;}
+  #view-life .lev .cbdg{background:#007AFF;color:#FFFFFF;}
+  #view-life .lev .cm{color:#8E8E93;}
+  #view-life .lcoat-h{border-top:1px dashed #E5E5EA;color:#8E8E93;}
+  #view-life .lnone{color:#A1A1A6;}
+  #view-life .lmore{border:1px dashed #E5E5EA;background:#F9F9FB;color:#007AFF;}
+  #view-life .lmore:active{background:#F2F2F7;}
+  #view-life .lform input{border:1px solid #E5E5EA;background:#F2F2F7;color:#1C1C1E;}
+  #view-life .lform input:focus{border-color:#007AFF;background:#FFFFFF;}
+  #view-life .lform input[type=date]{color:#1C1C1E;}
+  #view-life .lform button{background:#007AFF;color:#FFFFFF;}
+
+  /* ── 오늘의 루틴 ── */
+  #view-life .lcnt{color:#1C1C1E;}
+  #view-life .lcnt span{color:#A1A1A6;}
+  #view-life .lbar{background:#E5E5EA;}
+  #view-life .lbar i{background:#34C759;}
+  #view-life .li{border-top:1px solid #F2F2F7;}
+  #view-life .lchk{border:1.6px solid #C7C7CC;background:#FFFFFF;}
+  #view-life .li.on .lchk{background:#34C759;border-color:transparent;box-shadow:0 2px 8px rgba(52,199,89,.28);}
+  #view-life .llab{color:#1C1C1E;}
+  #view-life .li.on .llab{color:#A1A1A6;text-decoration-color:#C7C7CC;}
+  #view-life .ldel{color:#C7C7CC;}
+  #view-life .ldel:active{color:#8E8E93;}
+  #view-life .ladd input{border:1px solid #E5E5EA;background:#F2F2F7;color:#1C1C1E;}
+  #view-life .ladd input:focus{border-color:#007AFF;background:#FFFFFF;}
+  #view-life .ladd button{background:#007AFF;color:#FFFFFF;}
+  #view-life .lweek7{border-top:1px dashed #E5E5EA;}
+  #view-life .lw7 .d:after{background:#FFFFFF;}
+  #view-life .lw7 .d b{color:#8E8E93;}
+  #view-life .lw7.t .d b{color:#1C1C1E;}
+  #view-life .lw7 span{color:#A1A1A6;}
+  #view-life .lw7.t span{color:#1C1C1E;}
+
+  /* ── D-day · 일정 ── */
+  #view-life #lfDDAdd{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;}
   #view-life .lexam{
-    background:linear-gradient(135deg,#33415F 0%,#25304A 58%,#2C3A5A 100%);
-    box-shadow:0 6px 18px -8px rgba(37,48,74,.42);
+    background:#FFFFFF;border:1px solid rgba(0,0,0,.04);
+    box-shadow:0 1px 4px rgba(0,0,0,.04);color:#1C1C1E;
   }
-  #view-life .lexam-dd{color:#FFFFFF;}
-  #view-life .eyebrow{color:#8A8D93;}
-  #view-life .lday.sel{background:linear-gradient(180deg,#2C3A5A,#212B42);box-shadow:0 4px 12px rgba(33,43,66,.22);}
-  #view-life .lbar i{background:linear-gradient(90deg,#F0657C,#2F6FD0);}
-  #view-life .li.on .lchk{background:linear-gradient(180deg,#2FBE8B,#12805E);}
+  #view-life .lexam-k{color:#FF3B30;}
+  #view-life .lexam-dd{color:#FF3B30;}
+  #view-life .lexam-meta{color:#8E8E93;}
+  #view-life .lexam-sub{color:#A1A1A6;}
+  #view-life .ltag{background:#F2F2F7;color:#8E8E93;}
+  #view-life .ltag.main{background:rgba(0,122,255,.10);color:#007AFF;}
+  #view-life .ltag.coat{background:rgba(0,122,255,.10);color:#007AFF;}
+  #view-life .ldrow{border-top:1px solid #F2F2F7;}
+  #view-life .ldrow.main .ldtitle{color:#1C1C1E;}
+  #view-life .ldrow.main .ldday.dd-far{background:#E5E5EA;color:#1C1C1E;}
+  #view-life .ldday.dd-soon{background:rgba(255,59,48,.10);color:#FF3B30;}
+  #view-life .ldday.dd-far{background:#F2F2F7;color:#8E8E93;}
+  #view-life .ldday.dd-today{background:#FF3B30;color:#FFFFFF;}
+  #view-life .ldday.dd-past{background:#F9F9FB;color:#C7C7CC;}
+  #view-life .ldtitle{color:#1C1C1E;}
+  #view-life .ldmeta{color:#8E8E93;}
+  #view-life .ldrow.past .ldtitle{color:#A1A1A6;}
+  #view-life .ldrow.past .ldmeta{color:#C7C7CC;}
+
+  /* ── 📔 다이어리 ── */
+  #view-life .lday .ldia{background:#34C759;}
+  #view-life .lday.sel .ldia{background:#34C759;}
+  #view-life .ldiary{border-top:1px dashed #E5E5EA;}
+  #view-life .ldh b{color:#1C1C1E;}
+  #view-life .ldstate{color:#A1A1A6;}
+  #view-life .dmood{border:1px solid #E5E5EA;background:#FFFFFF;color:#8E8E93;}
+  #view-life .dinput{border:1px solid #E5E5EA;background:#F2F2F7;color:#1C1C1E;}
+  #view-life .dinput:focus{border-color:#007AFF;background:#FFFFFF;}
+  #view-life .dbtn.pri{background:#007AFF;color:#FFFFFF;}
+  #view-life .dbtn.gho{background:#F2F2F7;color:#007AFF;border-color:transparent;}
+  #view-life .dbtn.dan{background:rgba(255,59,48,.10);color:#FF3B30;border-color:transparent;}
+  #view-life .dview{background:#F9F9FB;border:1px solid #F2F2F7;}
+  #view-life .dvtitle{color:#1C1C1E;}
+  #view-life .dvbody{color:#3A3A3C;}
+  #view-life .dclear{background:#E5E5EA;color:#8E8E93;}
+  #view-life .dfilter{border:1px solid #E5E5EA;background:#FFFFFF;color:#8E8E93;}
+  #view-life .dfilter.on{background:#007AFF;border-color:#007AFF;color:#FFFFFF;}
+  #view-life .ditem{background:#F9F9FB;border:1px solid #F2F2F7;}
+  #view-life .ditem:active{background:#F2F2F7;}
+  #view-life .didate{color:#8E8E93;}
+  #view-life .dititle{color:#1C1C1E;}
+  #view-life .dibody{color:#8E8E93;}
+  #view-life .dempty{color:#A1A1A6;}
+  #view-life .dbackup{border-top:1px dashed #E5E5EA;}
+  #view-life .dbackup button{border:1px solid #E5E5EA;background:#FFFFFF;color:#007AFF;}
+  #view-life .dbackup button:active{background:#F2F2F7;}
+  #view-life .lfoot{color:#A1A1A6;}
+  #view-life .ltoast{background:rgba(28,28,30,.94);}
+  @keyframes dflash{0%{box-shadow:0 0 0 2px rgba(52,199,89,.45);}100%{box-shadow:0 1px 4px rgba(0,0,0,.04);}}
 
   /* ══════════════ 🍎 ① 운동 탭 — 애플 건강·피트니스 화이트 (2026-12-03) ══════════════
      배경 #F2F2F7 · 카드 순백 #FFFFFF · 애플 레드/그린/블루 포인트
-     (📅 일상 탭의 크림·화이트 테마는 그대로 둔다) */
+     (📅 일상 탭도 같은 애플 화이트로 통일 — 아래 ② 참고) */
   body.mode-workout{
     --bg:#F2F2F7;--card:#FFFFFF;--sub:#F2F2F7;--line:#E5E5EA;
     --white:#1C1C1E;--muted:#8E8E93;--faint:#8E8E93;--dim:#C7C7CC;
@@ -1149,7 +1315,7 @@ body.mode-workout{
    — 무한 새로고침이 생기지 않도록 시간·횟수 제한을 둔다 ══════ */
 (function(){
   "use strict";
-  var BUILD = "2026-12-03.workout.2";
+  var BUILD = "2026-12-03.life.1";
   var K_LAST = "dk_reload_ts_v1", K_TRY = "dk_build_try_v1", K_SCROLL = "dk_scroll_v1";
   var GAP = 2000;   /* 직전 새로고침 후 2초 이내 재실행 방지 */
 
@@ -2063,9 +2229,9 @@ body.mode-workout{
       var ds = addDays(TODAY, -k), dd = fromStr(ds);
       var cnt = doneCount(ds), ratio = total ? cnt / total : 0;
       var deg = Math.round(ratio * 360);
-      var col = ratio >= 1 ? "#0B8A62" : (ratio > 0 ? "#4F63C9" : "#E9ECF1");
+      var col = ratio >= 1 ? "#34C759" : (ratio > 0 ? "#007AFF" : "#E5E5EA");
       w += `<div class="lw7${k === 0 ? " t" : ""}">`
-         + `<div class="d" style="background:conic-gradient(${col} ${deg}deg,#EDEFF3 ${deg}deg)"><b>${dd.getDate()}</b></div>`
+         + `<div class="d" style="background:conic-gradient(${col} ${deg}deg,#E5E5EA ${deg}deg)"><b>${dd.getDate()}</b></div>`
          + `<span>${WD[dd.getDay()]}</span></div>`;
     }
     $("lfWeek7").innerHTML = w;
@@ -2120,12 +2286,12 @@ body.mode-workout{
   /* ══════════════ 📔 다이어리 (그날의 일기 · 모아보기) ══════════════ */
   var KD = "diary_entries_v1";        /* 새 키 — 기존 일정·루틴·오답노트 키는 그대로 둔다 */
   var MOODS = [
-    {k:"great", e:"😊", n:"좋음", c:"#0B8A62", bg:"#E2F5EC"},
-    {k:"calm",  e:"😌", n:"평온", c:"#1B62DB", bg:"#E4EEFF"},
-    {k:"fire",  e:"🔥", n:"열정", c:"#D3462C", bg:"#FDE9E4"},
-    {k:"tired", e:"😴", n:"피곤", c:"#5B43D6", bg:"#EDEAFB"},
-    {k:"drink", e:"🍺", n:"한잔", c:"#9A6A0B", bg:"#FBF0DC"},
-    {k:"heavy", e:"😤", n:"답답", c:"#565E6B", bg:"#F0F1F4"}
+    {k:"great", e:"😊", n:"좋음", c:"#248A3D", bg:"rgba(52,199,89,.14)"},
+    {k:"calm",  e:"😌", n:"평온", c:"#007AFF", bg:"rgba(0,122,255,.12)"},
+    {k:"fire",  e:"🔥", n:"열정", c:"#FF3B30", bg:"rgba(255,59,48,.12)"},
+    {k:"tired", e:"😴", n:"피곤", c:"#5856D6", bg:"rgba(88,86,214,.12)"},
+    {k:"drink", e:"🍺", n:"한잔", c:"#C77700", bg:"rgba(255,149,0,.14)"},
+    {k:"heavy", e:"😤", n:"답답", c:"#636366", bg:"rgba(142,142,147,.14)"}
   ];
   var diaries = load(KD, null);
   if (!Array.isArray(diaries)) diaries = [];
@@ -2163,8 +2329,8 @@ body.mode-workout{
       bs[i].setAttribute("aria-pressed", on ? "true" : "false");
       if (on){
         var m = moodDef(bs[i].getAttribute("data-m"));
-        bs[i].style.background = m ? m.c : "#1C2438";
-        bs[i].style.borderColor = m ? m.c : "#1C2438";
+        bs[i].style.background = m ? m.c : "#007AFF";
+        bs[i].style.borderColor = m ? m.c : "#007AFF";
         bs[i].style.color = "#fff";
       } else {
         bs[i].style.background = "";
@@ -2192,7 +2358,7 @@ body.mode-workout{
       var m = moodDef(e.mood);
       var vm = $("lfDiaryVmood");
       vm.textContent = m ? (m.e + " " + m.n) : "";
-      vm.style.color = m ? m.c : "#A6ADB8";
+      vm.style.color = m ? m.c : "#A1A1A6";
       vm.style.display = m ? "" : "none";
       $("lfDiaryVtitle").textContent = e.title || "";
       $("lfDiaryVtitle").style.display = e.title ? "" : "none";
@@ -3097,7 +3263,7 @@ body.mode-workout{
   var body = document.body;
   var btns = Array.prototype.slice.call(document.querySelectorAll(".msb"));
   var tc = document.querySelector('meta[name="theme-color"]');
-  var THEME = { workout:"#F2F2F7", life:"#F6F5F0" };
+  var THEME = { workout:"#F2F2F7", life:"#F2F2F7" };
   function setMode(m, persist){
     if (!THEME[m]) m = "workout";
     body.classList.remove("mode-workout", "mode-life");
