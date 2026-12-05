@@ -17,6 +17,7 @@
   var rnumEl = $('rnum'), rprogEl = $('rprog'), pbarEl = $('pbarfill'), fwcntEl = $('fwcnt');
   var rwcntEl = $('rwcnt'), ntEl = $('nt'), wnEl = $('wn');
   var toolsEl = $('tools'), tnoteEl = $('tnote'), toastEl = $('toast');
+  var todayCard = $('todayCard');   /* 🎯 오늘의 공부 배너(today.json 이 있을 때만 채운다) */
 
   /* v3: 회독 체크 시 보기 선택 리셋 · Skip(쉬운 문제 제외) · 오답 모아보기에서 바로 해결 */
   var SUBJ = [], DATA = {}, IDX = {};
@@ -406,6 +407,173 @@
     return (p === undefined || p === null) ? 'all' : p;
   }
 
+  /* ══════════════════════════════════════════════════════════
+     🎯 오늘의 공부 — today.json 이 정한 하루 분량만 화면에 남기는 모드
+     · today.json 이 없거나 과목·범위가 틀렸으면 아무 흔적 없이 기존 525 그대로
+     · 기존 필터(Skip·틀린·★)와 똑같이 '화면에서 숨김'만 하므로
+       정답 기록·회독·별표·메모·Firebase 동기화에는 손대지 않는다
+     ══════════════════════════════════════════════════════════ */
+  var TODAY = null;
+  var TD = { on: 0, sid: '', frm: 0, to: 0, parts: {} };
+  var WDAY = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function tdIn(no) { return no >= TD.frm && no <= TD.to; }
+  function tdDateLabel(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return m[1] + '. ' + (+m[2]) + '. ' + (+m[3]) + ' (' + WDAY[d.getDay()] + ')';
+  }
+  function tdPartNo(n) { return ('0' + n).slice(-2); }
+  function tdRangeQs(sid, frm, to) {
+    return (DATA[sid] || []).filter(function (q) { return q.no >= frm && q.no <= to; });
+  }
+  function tdDone(sid, frm, to) {
+    var map = S.ans[sid] || {}, qs = tdRangeQs(sid, frm, to), n = 0;
+    for (var i = 0; i < qs.length; i++) if (map[qs[i].no]) n++;
+    return n;
+  }
+  function tdTitleSub(t) { return String(t.title || '').replace(/^PART\s+\d+\s*·\s*/, ''); }
+  function tdFmt(s) { return esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>'); }   /* V_L → V<sub>L</sub> */
+
+  /* today.json — 실패해도 앱은 그대로 뜨다(기능만 숨김) */
+  function loadToday() {
+    return fetch('today.json?t=' + Date.now(), { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (t) {
+        TODAY = null;
+        if (!t || typeof t !== 'object') return null;
+        var sid = String(t.subject || '');
+        var frm = +t.frm, to = +t.to;
+        if (!subjectOf(sid) || !(frm >= 1) || !(to >= frm)) return null;
+        if (!tdRangeQs(sid, frm, to).length) return null;      /* 범위에 문제가 없으면 배너를 안 띄운다 */
+        TODAY = {
+          date: String(t.date || ''), subject: sid, part: +t.part || 0,
+          title: String(t.title || ''), frm: frm, to: to,
+          summary: Array.isArray(t.summary) ? t.summary.map(function (x) { return String(x); }) : []
+        };
+        return TODAY;
+      });
+  }
+
+  function paintTodayProgress(sid) {
+    if (todayCard && TODAY && !TD.on) {
+      var b = todayCard.querySelector('.tpr b');
+      if (b) b.textContent = tdDone(TODAY.subject, TODAY.frm, TODAY.to);
+    }
+    if (TD.on && TD.sid === sid) {
+      var th = root.querySelector('.book[data-sid="' + sid + '"] .tday .tm b');
+      if (th) th.textContent = tdDone(sid, TD.frm, TD.to) + '/' + tdRangeQs(sid, TD.frm, TD.to).length;
+    }
+  }
+
+  /* 상단 배너 */
+  function renderTodayCard() {
+    if (!todayCard) return;
+    if (!TODAY) { todayCard.hidden = true; todayCard.innerHTML = ''; return; }
+    var s = subjectOf(TODAY.subject);
+    if (!s) { todayCard.hidden = true; return; }
+    var qs = tdRangeQs(TODAY.subject, TODAY.frm, TODAY.to);
+    var done = tdDone(TODAY.subject, TODAY.frm, TODAY.to);
+    var sub = tdTitleSub(TODAY) || (TODAY.part ? ('PART ' + tdPartNo(TODAY.part)) : '');
+    todayCard.innerHTML =
+      '<button type="button" class="tcard" id="tcard" aria-label="오늘의 공부 — ' + esc(s.name) + ' ' +
+        esc(sub) + ' ' + qs.length + '문항 보기">' +
+        '<span class="temo" aria-hidden="true">🎯</span>' +
+        '<span class="tbd">' +
+          '<span class="tkick">TODAY · ' + esc(tdDateLabel(TODAY.date)) + '</span>' +
+          '<span class="tt">오늘의 공부 · ' + esc(s.name) + (TODAY.part ? ' PART ' + tdPartNo(TODAY.part) : '') + '</span>' +
+          '<span class="tsub">' + esc(sub) + ' · ' + qs.length + '문항 · #' + pad3(TODAY.frm) + '–#' + pad3(TODAY.to) + '</span>' +
+        '</span>' +
+        '<span class="tct">' +
+          '<span class="tpr"><b>' + done + '</b>/' + qs.length + '</span>' +
+          '<span class="tgo">시작 <i>→</i></span>' +
+        '</span>' +
+      '</button>';
+    todayCard.hidden = !!TD.on;
+  }
+
+  /* 과목 책 맨 앞에 넣는 오늘의 이론 카드(문제 목록 바로 위) */
+  function buildTodayHead() {
+    if (!TODAY) return;
+    var book = root.querySelector('.book[data-sid="' + TODAY.subject + '"]');
+    if (!book) return;
+    var s = subjectOf(TODAY.subject);
+    var qs = tdRangeQs(TODAY.subject, TODAY.frm, TODAY.to);
+    var done = tdDone(TODAY.subject, TODAY.frm, TODAY.to);
+    var sec = document.createElement('section');
+    sec.className = 'tday';
+    sec.id = 'tday';
+    sec.hidden = true;
+    sec.innerHTML =
+      '<div class="thd">' +
+        '<div class="tk">🎯 오늘의 공부 · ' + esc(tdDateLabel(TODAY.date)) + '</div>' +
+        '<h2>' + esc(TODAY.title || ('PART ' + tdPartNo(TODAY.part))) + '</h2>' +
+        '<p class="tm">' + esc(s.name) + ' 전체 ' + s.count + '문제 중 오늘은 #' + pad3(TODAY.frm) + '–#' +
+          pad3(TODAY.to) + ' · ' + qs.length + '문항 · 진행 <b>' + done + '/' + qs.length + '</b></p>' +
+      '</div>' +
+      (TODAY.summary.length
+        ? '<div class="tsum"><div class="tsumhd">오늘의 핵심 이론</div><ol>' +
+          TODAY.summary.map(function (x) { return '<li>' + tdFmt(x) + '</li>'; }).join('') +
+          '</ol></div>'
+        : '') +
+      '<div class="tfoot">' +
+        '<button type="button" class="tback" id="tback">← 전체 ' + s.count + '문제 보기</button>' +
+        '<span class="tnote2">풀이·별표·메모는 그대로 저장돼요</span>' +
+      '</div>';
+    book.insertBefore(sec, book.firstChild);
+  }
+
+  function enterToday() {
+    if (!TODAY) return;
+    var sid = TODAY.subject;
+    TD.on = 1; TD.sid = sid; TD.frm = TODAY.frm; TD.to = TODAY.to;
+    TD.parts = {};
+    tdRangeQs(sid, TD.frm, TD.to).forEach(function (q) { TD.parts[q.part] = 1; });
+    S.wf = 0;                                   /* 오늘 보기는 항상 '전체'에서 시작 */
+    if (S.wr) exitWrongView(true);
+    showSubject(sid, false);
+    applyPart(sid, TODAY.part || 'all', false);
+    var book = root.querySelector('.book[data-sid="' + sid + '"]');
+    if (book) {
+      book.classList.add('today-on');
+      var th = book.querySelector('.tday');
+      if (th) th.hidden = false;
+    }
+    APP.classList.add('today-mode');
+    if (todayCard) todayCard.hidden = true;
+    updateChrome();
+    setHH();
+    applyFilters(sid);
+    var top = book && book.querySelector('.tday');
+    if (top) top.scrollIntoView({ block: 'start' });   /* 스티키 상단바 높이는 .tday 의 scroll-margin-top 이 비켜 준다 */
+    save();
+    toast('🎯 오늘의 공부 · ' + subjectOf(sid).name + (TODAY.part ? ' PART ' + tdPartNo(TODAY.part) : '') +
+      ' · ' + tdRangeQs(sid, TD.frm, TD.to).length + '문항만 보는 중');
+  }
+
+  function exitToday(scrollTop) {
+    if (!TD.on) return;
+    var sid = TD.sid;
+    TD.on = 0;
+    var book = root.querySelector('.book[data-sid="' + sid + '"]');
+    if (book) {
+      book.classList.remove('today-on');
+      var th = book.querySelector('.tday');
+      if (th) th.hidden = true;
+    }
+    APP.classList.remove('today-mode');
+    if (todayCard) todayCard.hidden = !TODAY;
+    applyPart(sid, 'all', false);
+    updateChrome();
+    applyFilters(sid);
+    if (scrollTop !== false && sid === S.sid) {
+      var t = book && book.querySelector('.part:not(.hide)');
+      if (t) t.scrollIntoView({ block: 'start' });
+    }
+  }
+
   function buildChips(s) {
     var cur = activePart(s.id);
     var h = ['<span class="chiplbl">PART</span>', '<a href="#" data-k="all"' + (cur === 'all' ? ' class="on"' : '') + '>전체</a>'];
@@ -467,17 +635,20 @@
     var book = root.querySelector('.book[data-sid="' + sid + '"]');
     if (!book) return;
     var k = activePart(sid), wf = (S.wf && sid === S.sid) ? S.wf : 0;
+    var td = (TD.on && sid === TD.sid) ? TD : null;   /* 오늘의 공부 중이면 그 범위 밖은 숨김 */
     var secs = book.querySelectorAll('.part');
     for (var i = 0; i < secs.length; i++) {
       var sec = secs[i];
-      var showPart = (k === 'all' || +sec.dataset.k === k);
+      var pk = +sec.dataset.k;
+      var showPart = td ? !!td.parts[pk] : (k === 'all' || pk === k);
       var qs = sec.querySelectorAll('.q'), any = 0;
       for (var j = 0; j < qs.length; j++) {
-        var no = qs[j].dataset.no;
+        var no = +qs[j].dataset.no;
         var hide;
         if (wf === 3) hide = !starOf(sid, no);              /* ★ 탭은 빼둔(Skip) 문제도 함께 보여 준다 */
         else hide = (wf === 1 && !inWl(sid, no)) ||
                     (wf === 2 ? !inSkip(sid, no) : inSkip(sid, no));   /* Skip한 문제는 전체·틀린에서 숨김 */
+        if (td && !tdIn(no)) hide = true;
         if (qs[j].classList.contains('hide') !== hide) qs[j].classList.toggle('hide', hide);
         if (!hide) any = 1;
       }
@@ -509,7 +680,8 @@
     save();
     if (S.wf === 1) {
       var pg = progOf(S.sid);
-      toast(pg.wrong ? ('틀린문제만 보는 중 · ' + pg.wrong + '문제') : '이 과목엔 아직 틀린 문제가 없어요');
+      toast(pg.wrong ? ('틀린문제만 보는 중 · ' + pg.wrong + '문제')
+        : (TD.on ? '오늘 범위엔 아직 틀린 문제가 없어요' : '이 과목엔 아직 틀린 문제가 없어요'));
     } else if (S.wf === 2) {
       var ns = skipCount(S.sid);
       toast(ns ? ('Skip한 문제만 보는 중 · ' + ns + '문제') : '이 과목엔 Skip한 문제가 없어요 · 문제 오른쪽 Skip을 눌러 보세요');
@@ -800,19 +972,26 @@
     if (lwe) lwe.textContent = pg.wrong ? ' · 오답 ' + pg.wrong : '';
     updateTOC(s);
     updatePartHeads(sid);
+    paintTodayProgress(sid);
     var emp = root.querySelector('.book[data-sid="' + sid + '"] .wempty');
     if (emp) {
-      /* 틀린 탭이 비는 경우는 두 가지 — 틀린 문제가 아예 없을 때, 아니면 틀린 문제를 모두 Skip 했을 때 */
-      var none = (S.wf === 1 && pg.wrong === 0);
-      var wopen = 0, wlMap = S.wl[sid] || {};
-      for (var wk in wlMap) if (wlMap[wk] && !inSkip(sid, wk)) wopen++;
-      var allSkipped = (S.wf === 1 && pg.wrong > 0 && wopen === 0);
-      var starNone = (S.wf === 3 && starCount(sid) === 0);
+      /* 틀린 탭이 비는 경우는 두 가지 — 틀린 문제가 아직 없을 때, 아니면 틀린 문제를 모두 Skip 했을 때 */
+      var scoped = (TD.on && TD.sid === sid);
+      var inTd = function (no) { return !scoped || tdIn(+no); };
+      var wrongN = 0, wopen = 0, wlMap = S.wl[sid] || {};
+      for (var wk in wlMap) if (wlMap[wk] && inTd(wk)) { wrongN++; if (!inSkip(sid, wk)) wopen++; }
+      var starN = 0, stMap = S.star[sid] || {};
+      for (var sk in stMap) if (stMap[sk] && inTd(sk)) starN++;
+      var none = (S.wf === 1 && wrongN === 0);
+      var allSkipped = (S.wf === 1 && wrongN > 0 && wopen === 0);
+      var starNone = (S.wf === 3 && starN === 0);
       emp.innerHTML = allSkipped
         ? '틀린 문제는 모두 <b>Skip</b>해 두었어요.<br>‘Skip’ 탭에서 다시 볼 수 있어요.'
         : (S.wf === 3
-          ? '아직 <b>별표</b>한 문제가 없어요.<br>문제 위 헤더의 <b>☆</b>를 누르면 중요 문제로 표시돼요.'
-          : '이 과목엔 아직 틀린 문제가 없어요.<br>문제를 풀어 틀리면 자동으로 모아 둘게요.');
+          ? (scoped
+            ? '오늘 범위엔 아직 <b>별표</b>한 문제가 없어요.<br>문제 위 헤더의 <b>☆</b>를 누르면 중요 문제로 표시돼요.'
+            : '아직 <b>별표</b>한 문제가 없어요.<br>문제 위 헤더의 <b>☆</b>를 누르면 중요 문제로 표시돼요.')
+          : (scoped ? '오늘 범위엔' : '이 과목엔') + ' 아직 틀린 문제가 없어요.<br>문제를 풀어 틀리면 자동으로 모아 둘게요.');
       emp.hidden = !(none || allSkipped || starNone);
     }
   }
@@ -877,6 +1056,7 @@
     subjbar.addEventListener('click', function (e) {
       var b = e.target.closest('.sb');
       if (!b) return;
+      if (TD.on) exitToday(false);          /* 다른 과목으로 넘어가면 오늘 보기는 끝 */
       if (b.dataset.sid === S.sid && !S.wr) return;
       remember();
       showSubject(b.dataset.sid, true);
@@ -887,6 +1067,7 @@
       if (!a) return;
       e.preventDefault();
       if (S.wr) exitWrongView(true);
+      if (TD.on) exitToday(false);
       applyPart(S.sid, a.dataset.k === 'all' ? 'all' : +a.dataset.k, true);
       remember();
     });
@@ -896,6 +1077,7 @@
       if (!a) return;
       e.preventDefault();
       var k = +a.dataset.k;
+      if (TD.on) exitToday(false);
       var d = tocEl.closest('details');
       if (d) d.open = false;          // 먼저 접어 위쪽 높이를 확정한 뒤 스크롤한다
       applyPart(S.sid, k, false);
@@ -904,6 +1086,14 @@
         if (t) t.scrollIntoView({ block: 'start' });
         setTimeout(remember, 350);
       });
+    });
+
+    /* 🎯 오늘의 공부 — 상단 배너로 진입 · 이론 카드의 '전체 보기'로 복귀 */
+    if (todayCard) todayCard.addEventListener('click', function (e) {
+      if (e.target.closest('#tcard')) enterToday();
+    });
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('#tback')) exitToday(true);
     });
 
     var rb = $('rbar');
@@ -1404,6 +1594,8 @@
     setHH();
     updateChrome();
     applyFilters(sid);
+    buildTodayHead();
+    renderTodayCard();
 
     var y = S.y[sid] || 0;
     if (y > 0) {
@@ -1428,6 +1620,7 @@
         });
       }));
     })
+    .then(function () { return loadToday(); })
     .then(function () { init(); syStart(); })
     .catch(fail);
 })();
