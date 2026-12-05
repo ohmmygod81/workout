@@ -434,6 +434,16 @@
     return n;
   }
   function tdTitleSub(t) { return String(t.title || '').replace(/^PART\s+\d+\s*·\s*/, ''); }
+  function tdIsToday() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(TODAY && TODAY.date || ''));
+    if (!m) return true;                    /* 날짜가 없으면 가리지 않는다 */
+    var d = new Date();
+    return d.getFullYear() === +m[1] && d.getMonth() + 1 === +m[2] && d.getDate() === +m[3];
+  }
+  /* 배너 첫 줄 — 오늘 분량이면 TODAY, 날짜가 지났으면 지난 범위로 표시 */
+  function tdKick() {
+    return tdIsToday() ? ('TODAY · ' + tdDateLabel(TODAY.date)) : (tdDateLabel(TODAY.date) + ' · 지난 범위');
+  }
   function tdFmt(s) { return esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>'); }   /* V_L → V<sub>L</sub> */
 
   /* today.json — 실패해도 앱은 그대로 뜨다(기능만 숨김) */
@@ -482,7 +492,7 @@
         esc(sub) + ' ' + qs.length + '문항 보기">' +
         '<span class="temo" aria-hidden="true">🎯</span>' +
         '<span class="tbd">' +
-          '<span class="tkick">TODAY · ' + esc(tdDateLabel(TODAY.date)) + '</span>' +
+          '<span class="tkick">' + esc(tdKick()) + '</span>' +
           '<span class="tt">오늘의 공부 · ' + esc(s.name) + (TODAY.part ? ' PART ' + tdPartNo(TODAY.part) : '') + '</span>' +
           '<span class="tsub">' + esc(sub) + ' · ' + qs.length + '문항 · #' + pad3(TODAY.frm) + '–#' + pad3(TODAY.to) + '</span>' +
         '</span>' +
@@ -508,7 +518,7 @@
     sec.hidden = true;
     sec.innerHTML =
       '<div class="thd">' +
-        '<div class="tk">🎯 오늘의 공부 · ' + esc(tdDateLabel(TODAY.date)) + '</div>' +
+        '<div class="tk">🎯 오늘의 공부 · ' + esc(tdKick()) + '</div>' +
         '<h2>' + esc(TODAY.title || ('PART ' + tdPartNo(TODAY.part))) + '</h2>' +
         '<p class="tm">' + esc(s.name) + ' 전체 ' + s.count + '문제 중 오늘은 #' + pad3(TODAY.frm) + '–#' +
           pad3(TODAY.to) + ' · ' + qs.length + '문항 · 진행 <b>' + done + '/' + qs.length + '</b></p>' +
