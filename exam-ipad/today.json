@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-05",
+  "subject": "circuit",
+  "part": 5,
+  "title": "PART 05 · 평형 3상·Y-Δ·V결선",
+  "summary": [
+    "Δ(델타)결선: V_L = V_p (전압 동일), I_L = √3·I_p (전류 √3배)",
+    "3상 전력: P_a = √3·V_L·I_L / P = √3·V_L·I_L·cosθ / Q = √3·V_L·I_L·sinθ",
+    "역률 구하기: sinθ = Q / P_a 먼저 구한 뒤 cosθ = √(1 - sin²θ)"
+  ],
+  "frm": 29,
+  "to": 36
+}
