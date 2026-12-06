@@ -39,6 +39,8 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);
     font-family:-apple-system,"SF Pro Text","Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
+    /* iOS가 글자를 임의로 부풀리면 줄 높이가 커져 마지막 줄이 화면 밖으로 밀린다 → 배율 고정 */
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
     -webkit-user-select:none;user-select:none;touch-action:manipulation}
   /* 애플 화이트 통합 바탕 — 상태바 아래부터 홈 인디케이터 끝까지 한 면으로 채운다 */
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -55,11 +57,14 @@
     background:var(--bg);
     box-shadow:0 20px 48px rgba(16,24,40,.14),0 2px 8px rgba(16,24,40,.06),inset 0 0 0 1px rgba(255,255,255,.06);
     transform-origin:center center}
-  /* 깔끔한 밝은 단색 바탕 — 글자 대비 극대화 */
-  #calc{width:100%;height:100%;border-radius:22px;padding:4px 12px 8px;display:flex;flex-direction:column;
+  /* 깔끔한 밝은 단색 바탕 — 글자 대비 극대화
+     세로 배치를 그리드로 고정한다: 1행 = 헤더(내용 높이), 2행 = 키패드(남은 높이 전부).
+     키패드 행은 minmax(0,1fr)이라 글꼴 줄높이가 커져도 절대 아래로 넘치지 않는다. */
+  #calc{width:100%;height:100%;border-radius:22px;padding:4px 12px 8px;display:grid;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
     background:var(--bg);
     position:relative;overflow:hidden}
-  #head{flex:none;display:block}
+  #head{display:block;min-height:0}
 
   /* ---------- 아이폰 세로(단독 앱·브라우저) ----------
      케이스 없이 화면 전체를 한 면으로 채운다: 위는 상태바 바로 아래,
@@ -70,11 +75,15 @@
      따라 안쪽으로 감기듯 사라져 화면과 한 몸처럼 자연스럽게 이어진다. */
   html.tall #stage{align-items:stretch;padding:calc(var(--sat,0px) + 2px) 0 0;background:var(--bg)}
   html.tall #device{--devH:auto;width:393px;margin:0 auto;padding:0;border-radius:26px;box-shadow:none;
+    display:flex;flex-direction:column;min-height:0;
     border-bottom:none;border-bottom-left-radius:55px;border-bottom-right-radius:55px}
   html:not(.tall) #calc{padding-left:8px;padding-right:8px}
-  /* 내부 하단 패딩은 마지막 키 줄이 홈 인디케이터 위로 안전하게 뜨도록 유지 */
-  html.tall #calc{border-bottom-left-radius:52px;border-bottom-right-radius:52px;
-    padding:4px 12px calc(max(var(--sab,0px),8px) + 2px)}
+  /* 무대가 남긴 높이를 본체가 그대로 받는다(늘어남) → 상태바·홈바 여백이 늦게 잡혀도
+     JS가 잰 px 높이 때문에 아래로 밀려 잘리는 일이 없다. */
+  html.tall #calc{height:auto;flex:1 1 auto;min-height:0;
+    border-bottom-left-radius:52px;border-bottom-right-radius:52px;
+    /* 마지막 키 줄은 홈 인디케이터 바로 위 28px(홈바가 없는 뷰포트에서는 24px)에 둔다 */
+    padding:4px 12px max(24px, calc(var(--sab,0px) - 6px))}
 
   /* ---------- header ---------- */
   header{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;position:relative;z-index:1}
@@ -135,8 +144,11 @@
   #lcd.poweroff > *{visibility:hidden}
 
   /* ---------- keypad ---------- */
-  #keys{flex:1;display:flex;flex-direction:column;gap:var(--keysGap);margin-top:6px;min-height:0;position:relative;z-index:1}
-  .row{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--rowGap);flex:1;min-height:0}
+  /* 9줄을 남은 높이에 똑같이 나눠 넣는다 — 각 줄은 minmax(0,1fr)이라
+     내용(라벨·키)이 커져도 줄 높이를 밀어내지 못한다. */
+  #keys{grid-row:2;display:grid;grid-template-rows:repeat(9,minmax(0,1fr));gap:var(--keysGap);
+    margin-top:6px;min-height:0;overflow:hidden;position:relative;z-index:1}
+  .row{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--rowGap);min-height:0;align-content:stretch}
   .row.n5{grid-template-columns:repeat(5,1fr);gap:var(--n5Gap)}
   .cell{display:flex;flex-direction:column;min-width:0;min-height:0}
   .cell.empty{visibility:hidden}
@@ -153,7 +165,7 @@
   .lab sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:-.34em;font-weight:800;margin-left:0}
   .lab .xs sup{font-size:.78em}
   /* 키: 3D 베벨 없이 납작한 애플식 버튼 — 눌리면 살짝 줄어드는 피드백 */
-  .key{flex:1;border:0;border-radius:var(--keyR);background:var(--charcoal);color:#FFFFFF;
+  .key{flex:1 1 0;border:0;border-radius:var(--keyR);background:var(--charcoal);color:#FFFFFF;
     font-family:inherit;font-size:var(--fsFn);font-weight:600;letter-spacing:0;display:flex;align-items:center;justify-content:center;
     padding:0 2px;min-width:0;min-height:0;position:relative;
     box-shadow:0 1px 2px rgba(16,24,40,.16);transition:transform .07s ease,filter .07s ease,background-color .12s ease}
@@ -1751,6 +1763,47 @@ function applyInsets(){
   rs.setProperty('--sab', bottom+'px');
 }
 
+/* ---------- 키패드가 화면 밖으로 절대 넘치지 않게 하는 안전장치 ----------
+   비정상적으로 큰 글꼴/줄높이(iOS 시스템 폰트, 글자 크기 조정 등)에서도
+   라벨 높이 → 줄 간격 → 축소 순서로 양보해 마지막 줄까지 100% 화면 안에 넣는다. */
+var SPACING=[{labH:20,keys:4,row:6},{labH:18,keys:3,row:5},{labH:16,keys:3,row:4},{labH:14,keys:2,row:3}];
+function setSpacing(i){
+  var dev=document.getElementById('device'), p=SPACING[i];
+  if(!dev||!p) return;
+  dev.style.setProperty('--labH', p.labH+'px');
+  dev.style.setProperty('--keysGap', p.keys+'px');
+  dev.style.setProperty('--rowGap', p.row+'px');
+  dev.style.setProperty('--n5Gap', p.row+'px');
+}
+function keypadOverflow(){
+  var calc=document.getElementById('calc'), keys=document.getElementById('keys');
+  if(!calc||!keys) return 0;
+  var o=Math.max(calc.scrollHeight-calc.clientHeight, keys.scrollHeight-keys.clientHeight);
+  /* 마지막 줄 바닥이 키패드 영역 바닥을 넘었는지도 직접 확인 */
+  var rows=keys.querySelectorAll('.row');
+  var last=rows[rows.length-1];
+  if(last){
+    var lb=last.getBoundingClientRect().bottom, kb=keys.getBoundingClientRect().bottom;
+    if(lb-kb>o) o=lb-kb;
+  }
+  return o;
+}
+function guardKeypad(baseScale){
+  var dev=document.getElementById('device'), stage=document.getElementById('stage');
+  if(!dev||!stage) return;
+  var i=0;
+  setSpacing(0);
+  while(keypadOverflow()>1 && i<SPACING.length-1){ setSpacing(++i); }
+  dev.style.transform='';
+  var cs=getComputedStyle(stage);
+  var availH=stage.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);
+  var need=dev.offsetHeight||0;
+  var s=baseScale;
+  if(availH>0 && need>availH+0.5) s=Math.min(s, availH/need);
+  if(!(s>0)) s=1;
+  dev.style.transform = s<0.999 ? 'scale('+s+')' : '';
+}
+
 function fit(){
   var stage=document.getElementById('stage');
   var dev=document.getElementById('device');
@@ -1763,12 +1816,12 @@ function fit(){
   if(!(h>0)) h=(window.innerHeight||748)-padT-padB;
   var tall=document.documentElement.classList.contains('tall');
   if(tall){
-    /* 화면 가용 높이를 그대로 채운다. 아주 작은 화면에서만 최소 높이(700)를 두고 비율대로 축소한다. */
-    var H=Math.max(700,h);
-    dev.style.height=H+'px';
-    var s=Math.min(1, h/H, w/393);
-    if(!(s>0)) s=1;
-    dev.style.transform='scale('+s+')';
+    /* 세로 모드: 높이는 CSS가 맡는다 — 무대(늘어남)가 남긴 높이를 본체가 그대로 받고
+       #calc{flex:1} → #keys 그리드가 남은 높이를 정확히 나눠 갖는다.
+       JS가 px 높이를 직접 정하면 iOS가 안전 여백을 늦게 적용할 때 그만큼 밀려 잘린다. */
+    dev.style.height='';
+    var sT=Math.min(1, w/393);
+    guardKeypad(sT);
     return;
   }
   dev.style.height='';
@@ -1789,6 +1842,11 @@ if(window.visualViewport){
   window.visualViewport.addEventListener('resize',function(){ applyMode(); applyInsets(); fit(); });
 }
 window.addEventListener('pageshow',function(){ applyMode(); applyInsets(); fit(); });
+/* iOS는 첫 페인트 뒤에 상태바·홈바 여백을 늦게 확정한다. 레이아웃이 한 프레임 더 그려진 뒤
+   한 번 더 맞춰 어떤 순서로 값이 들어와도 마지막 줄이 잘리지 않게 한다. */
+window.addEventListener('load',function(){ applyMode(); applyInsets(); fit();
+  requestAnimationFrame(function(){ applyMode(); applyInsets(); fit();
+    setTimeout(function(){ applyMode(); applyInsets(); fit(); },300); }); });
 
 // expose a tiny hook for automated checks
 window.__calc={
