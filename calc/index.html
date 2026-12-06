@@ -62,10 +62,12 @@
   /* ---------- 아이폰 세로(단독 앱·브라우저) ----------
      케이스 없이 화면 전체를 한 면으로 채운다: 위는 상태바 바로 아래,
      아래는 홈 인디케이터 영역까지 이어지되 마지막 키 줄은 홈 바 위로 띄운다. */
-  html.tall #stage{align-items:stretch;padding:calc(var(--sat,0px) + 2px) 0 0;background:var(--bg)}
+  /* 아래 여백(16px)은 아이폰 화면의 물리적 모서리 곡률(약 55px) 안쪽으로 본체를 들여
+     4면 테두리와 네 모서리(26px)가 모두 화면 안에서 온전히 닫히게 하는 최소값 */
+  html.tall #stage{align-items:stretch;padding:calc(var(--sat,0px) + 2px) 0 var(--devBottom,16px);background:var(--bg)}
   html.tall #device{--devH:auto;width:393px;margin:0 auto;padding:0;border-radius:26px;box-shadow:none}
   html:not(.tall) #calc{padding-left:8px;padding-right:8px}
-  html.tall #calc{border-radius:22px;padding:4px 12px calc(max(var(--sab,0px),8px) + 2px)}
+  html.tall #calc{border-radius:22px;padding:4px 12px max(calc(var(--sab,0px) - var(--devBottom,16px)), 12px)}
 
   /* ---------- header ---------- */
   header{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;position:relative;z-index:1}
