@@ -120,6 +120,8 @@ main{min-width:0;padding:14px 26px 90px;max-width:1240px}
 .fx{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 6px;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums}
 .fmeta{font-size:14px;line-height:1.55;color:var(--mut)}
+.fdesc{margin-top:9px;padding:1px 0 1px 9px;border-left:3px solid #BFDBFE;
+  font-size:15px;line-height:1.6;color:var(--ink2);letter-spacing:-.005em}
 .tg{font-size:.68em;font-weight:900;color:var(--mut);letter-spacing:.02em;margin-right:5px;vertical-align:2px}
 
 /* ── 문제 카드 (왼쪽 문제 / 오른쪽 풀이) ── */
@@ -233,8 +235,38 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
 .topbtn.on{display:flex}
 @media (max-width:1000px){.topbtn{left:auto;right:16px}}
 
+/* ── 🧮 계산기 (오른쪽 아래 구석) ── */
+.calcbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+  display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 17px;border-radius:23px;
+  border:1px solid #CBD5E1;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;
+  letter-spacing:-.01em;box-shadow:0 8px 22px rgba(17,24,39,.18);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.calcbtn .em{font-size:19px;line-height:1}
+.calcbtn:hover{border-color:var(--blue);color:var(--blue)}
+.calcbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.calcp{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:61;
+  width:340px;max-width:calc(100vw - 24px);height:676px;max-height:calc(100vh - 92px);
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 18px 50px rgba(15,23,42,.30),0 3px 10px rgba(15,23,42,.12)}
+.calcp[hidden]{display:none}
+.calcbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:42px;padding:0 8px 0 14px;
+  background:linear-gradient(180deg,#FFFFFF,#F8FAFC);border-bottom:1px solid var(--line)}
+.calcbar .ct{font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.calcbar .cs{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.03em}
+.calcbar .cx{margin-left:auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+  background:#fff;color:var(--ink2);font-family:inherit;font-size:14px;font-weight:900;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center}
+.calcbar .cx:hover{background:#FEF2F2;border-color:#FCA5A5;color:var(--red)}
+.calcstage{position:relative;flex:1 1 auto;min-height:0;background:#e9ebee}
+.calcstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:1000px){
+  .calcbtn{bottom:calc(76px + env(safe-area-inset-bottom));height:42px;padding:0 14px;font-size:14px}
+  .calcp{height:min(676px, calc(100vh - 96px))}
+}
+
 @media print{
-  .top,.side,.chips,.solbtn,.solclose,.topbtn,.searchbox,.sres,.ytbtn{display:none !important}
+  .top,.side,.chips,.solbtn,.solclose,.topbtn,.searchbox,.sres,.ytbtn,.calcbtn,.calcp{display:none !important}
   .layout{display:block}
   main{max-width:none;padding:0}
   .solph{display:none !important}
@@ -287,10 +319,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">옴의 법칙</div><div class="fx">V = I R</div>
-        <div class="fmeta">V 전압[V] · I 전류[A] · R 저항[Ω]</div></div><div class="fcard filt"><div class="fname">합성저항</div><div class="fx"><span class="tg">직렬</span>R = R<sub>1</sub> + R<sub>2</sub><br><span class="tg">병렬</span>R = <span class="frac"><span class="num">R<sub>1</sub>R<sub>2</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
-        <div class="fmeta">병렬 2개는 ‘곱을 합으로 나눈다’</div></div><div class="fcard filt"><div class="fname">전압분배</div><div class="fx">V<sub>1</sub> = E × <span class="frac"><span class="num">R<sub>1</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
-        <div class="fmeta">E 전원전압[V] · 큰 저항이 전압을 더 가져감</div></div><div class="fcard filt"><div class="fname">브리지 평형</div><div class="fx">R<sub>1</sub>R<sub>2</sub> = R<sub>3</sub>R<sub>4</sub></div>
-        <div class="fmeta">평형이면 가운데 전류 0 · 두 절점 전압 같음</div></div></div>
+        <div class="fmeta">V 전압[V] · I 전류[A] · R 저항[Ω]</div><div class="fdesc">전압·전류·저항 중 두 개만 알면 나머지 하나를 바로 구할 때 씁니다. 저항이 클수록 같은 전압에서 흐르는 전류는 작아집니다.</div></div><div class="fcard filt"><div class="fname">합성저항</div><div class="fx"><span class="tg">직렬</span>R = R<sub>1</sub> + R<sub>2</sub><br><span class="tg">병렬</span>R = <span class="frac"><span class="num">R<sub>1</sub>R<sub>2</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
+        <div class="fmeta">병렬 2개는 ‘곱을 합으로 나눈다’</div><div class="fdesc">저항이 한 줄로 이어지면(직렬) 그냥 더하고, 갈라지면(병렬) 곱을 합으로 나눕니다. 병렬 합성저항은 가장 작은 저항보다도 작아집니다.</div></div><div class="fcard filt"><div class="fname">전압분배</div><div class="fx">V<sub>1</sub> = E × <span class="frac"><span class="num">R<sub>1</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
+        <div class="fmeta">E 전원전압[V] · 큰 저항이 전압을 더 가져감</div><div class="fdesc">직렬로 이어진 두 저항에 전압이 나뉘는 비율입니다. 저항이 큰 쪽이 전압을 더 가져가고, 두 저항이 같으면 정확히 반씩 나눕니다.</div></div><div class="fcard filt"><div class="fname">브리지 평형</div><div class="fx">R<sub>1</sub>R<sub>2</sub> = R<sub>3</sub>R<sub>4</sub></div>
+        <div class="fmeta">평형이면 가운데 전류 0 · 두 절점 전압 같음</div><div class="fdesc">‘가운데 전류가 0A’라는 말이 나오면 이 식부터 세웁니다. 마주 보는 저항끼리 곱이 같아야 평형이고, 그러면 두 절점 전압이 같아집니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -377,11 +409,11 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">5개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">순시값</div><div class="fx">v(t) = V<sub>m</sub> sin(ωt + θ)</div>
-        <div class="fmeta">V<sub>m</sub> 최댓값[V] · ω = 2πf [rad/s]</div></div><div class="fcard filt"><div class="fname">실효값 · 평균값</div><div class="fx"><span class="tg">실효값</span>V = <span class="frac"><span class="num">V<sub>m</sub></span><span class="den">√2</span></span><br><span class="tg">평균값</span>V<sub>av</sub> = <span class="frac"><span class="num">2</span><span class="den">π</span></span>V<sub>m</sub></div>
-        <div class="fmeta">실효값 0.707 · 평균값 0.637 ×최댓값</div></div><div class="fcard filt"><div class="fname">실효값 ↔ 평균값</div><div class="fx">V<sub>av</sub> = <span class="frac"><span class="num">2√2</span><span class="den">π</span></span>V ≈ 0.9 V</div>
-        <div class="fmeta">정현파 평균값 = 0.9 × 실효값</div></div><div class="fcard filt"><div class="fname">파고율 · 파형률</div><div class="fx"><span class="tg">파고율</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">V</span></span> = √2<br><span class="tg">파형률</span><span class="frac"><span class="num">V</span><span class="den">V<sub>av</sub></span></span> = 1.11</div>
-        <div class="fmeta">정현파 1.414 · 1.11 (실효값 기준)</div></div><div class="fcard filt"><div class="fname">정류파의 실효값</div><div class="fx"><span class="tg">반파</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">2</span></span><br><span class="tg">전파</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">√2</span></span></div>
-        <div class="fmeta">전파정류는 정현파와 같은 실효값</div></div></div>
+        <div class="fmeta">V<sub>m</sub> 최댓값[V] · ω = 2πf [rad/s]</div><div class="fdesc">어느 한 순간의 전압·전류값입니다. 최댓값 Vm에 sin을 씌운 것이라 −Vm과 +Vm 사이를 오가고, 위상 θ만큼 옆으로 밀려 있습니다.</div></div><div class="fcard filt"><div class="fname">실효값 · 평균값</div><div class="fx"><span class="tg">실효값</span>V = <span class="frac"><span class="num">V<sub>m</sub></span><span class="den">√2</span></span><br><span class="tg">평균값</span>V<sub>av</sub> = <span class="frac"><span class="num">2</span><span class="den">π</span></span>V<sub>m</sub></div>
+        <div class="fmeta">실효값 0.707 · 평균값 0.637 ×최댓값</div><div class="fdesc">교류를 ‘같은 일을 하는 직류’로 바꾼 값이 실효값입니다. 정현파는 최댓값의 0.707배, 평균값은 0.637배라 둘을 자주 헷갈립니다.</div></div><div class="fcard filt"><div class="fname">실효값 ↔ 평균값</div><div class="fx">V<sub>av</sub> = <span class="frac"><span class="num">2√2</span><span class="den">π</span></span>V ≈ 0.9 V</div>
+        <div class="fmeta">정현파 평균값 = 0.9 × 실효값</div><div class="fdesc">문제에 실효값만 있고 평균값을 물으면 0.9를 곱합니다. 반대로 평균값에서 실효값을 구할 때는 0.9로 나눕니다.</div></div><div class="fcard filt"><div class="fname">파고율 · 파형률</div><div class="fx"><span class="tg">파고율</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">V</span></span> = √2<br><span class="tg">파형률</span><span class="frac"><span class="num">V</span><span class="den">V<sub>av</sub></span></span> = 1.11</div>
+        <div class="fmeta">정현파 1.414 · 1.11 (실효값 기준)</div><div class="fdesc">파고율은 최댓값/실효값(1.414), 파형률은 실효값/평균값(1.11)입니다. 분자에 무엇이 오는지 헷갈리기 쉬운 부분입니다.</div></div><div class="fcard filt"><div class="fname">정류파의 실효값</div><div class="fx"><span class="tg">반파</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">2</span></span><br><span class="tg">전파</span><span class="frac"><span class="num">V<sub>m</sub></span><span class="den">√2</span></span></div>
+        <div class="fmeta">전파정류는 정현파와 같은 실효값</div><div class="fdesc">반파정류는 파형 절반을 잘라내 실효값이 Vm/2, 전파정류는 원래 정현파와 같은 Vm/√2입니다. ‘반파는 반으로 줄어든다’만 기억하면 됩니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -627,11 +659,11 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">5개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">리액턴스</div><div class="fx">X<sub>L</sub> = 2πfL &nbsp;|&nbsp; X<sub>C</sub> = <span class="frac"><span class="num">1</span><span class="den">2πfC</span></span></div>
-        <div class="fmeta">f[Hz] L[H] C[F] · 60[Hz]에서 2πf ≈ 377</div></div><div class="fcard filt"><div class="fname">임피던스</div><div class="fx">Z = R + jX &nbsp;→&nbsp; |Z| = √(R² + X²), θ = tan<sup>−1</sup>(X/R)</div>
-        <div class="fmeta">X = X<sub>L</sub> − X<sub>C</sub> (직렬) · Z[Ω]</div></div><div class="fcard filt"><div class="fname">역률</div><div class="fx">cos θ = <span class="frac"><span class="num">R</span><span class="den">|Z|</span></span> = <span class="frac"><span class="num">P</span><span class="den">S</span></span></div>
-        <div class="fmeta">0.6 → 53.13° · 지상/진상 구분</div></div><div class="fcard filt"><div class="fname">전력 3형제</div><div class="fx">P = VI cos θ [W]<br>Q = VI sin θ [var]<br>S = VI [VA]</div>
-        <div class="fmeta">P 유효 · Q 무효 · S 피상</div></div><div class="fcard filt"><div class="fname">전력 삼각형</div><div class="fx">S = √(P² + Q²)</div>
-        <div class="fmeta">P[W] · Q[var] · S[VA] — 3-4-5로 자주 나옴</div></div></div>
+        <div class="fmeta">f[Hz] L[H] C[F] · 60[Hz]에서 2πf ≈ 377</div><div class="fdesc">L은 주파수가 높을수록, C는 낮을수록 전류를 막습니다. 60Hz 계산에서는 2πf를 377로 두고 푸는 경우가 많습니다.</div></div><div class="fcard filt"><div class="fname">임피던스</div><div class="fx">Z = R + jX &nbsp;→&nbsp; |Z| = √(R² + X²), θ = tan<sup>−1</sup>(X/R)</div>
+        <div class="fmeta">X = X<sub>L</sub> − X<sub>C</sub> (직렬) · Z[Ω]</div><div class="fdesc">저항 R과 리액턴스 X를 합친 ‘교류에서의 전체 저항’입니다. 둘이 90° 어긋나 있어 그냥 더하지 않고 제곱해서 더한 뒤 루트를 씌웁니다.</div></div><div class="fcard filt"><div class="fname">역률</div><div class="fx">cos θ = <span class="frac"><span class="num">R</span><span class="den">|Z|</span></span> = <span class="frac"><span class="num">P</span><span class="den">S</span></span></div>
+        <div class="fmeta">0.6 → 53.13° · 지상/진상 구분</div><div class="fdesc">전체 전력(피상) 중 실제로 일한 비율입니다. 저항만 있으면 1이고, 코일·콘덴서가 많을수록 1보다 작아집니다.</div></div><div class="fcard filt"><div class="fname">전력 3형제</div><div class="fx">P = VI cos θ [W]<br>Q = VI sin θ [var]<br>S = VI [VA]</div>
+        <div class="fmeta">P 유효 · Q 무효 · S 피상</div><div class="fdesc">P는 실제로 일한 유효전력, Q는 오가기만 한 무효전력, S는 둘을 합친 피상전력입니다. 같은 전압·전류에서 cos·sin이 P와 Q를 갈라놓습니다.</div></div><div class="fcard filt"><div class="fname">전력 삼각형</div><div class="fx">S = √(P² + Q²)</div>
+        <div class="fmeta">P[W] · Q[var] · S[VA] — 3-4-5로 자주 나옴</div><div class="fdesc">P와 Q를 주고 S를 구할 때 씁니다. 3-4-5, 6-8-10처럼 딱 떨어지는 숫자로 자주 나오니 피타고라스로 바로 계산합니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -1038,10 +1070,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">중첩의 원리</div><div class="fx">전압원 → 단락<br>전류원 → 개방</div>
-        <div class="fmeta">하나만 남겨 계산하고 방향까지 더한다</div></div><div class="fcard filt"><div class="fname">전류분배</div><div class="fx">I<sub>1</sub> = I × <span class="frac"><span class="num">R<sub>2</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
-        <div class="fmeta">병렬 두 가지 · 반대쪽 저항이 분자</div></div><div class="fcard filt"><div class="fname">테브낭 등가</div><div class="fx">V<sub>TH</sub> = 단자 개방전압<br>R<sub>TH</sub> = 전원 죽이고 본 저항</div>
-        <div class="fmeta">등가회로 = V<sub>TH</sub> 직렬 R<sub>TH</sub></div></div><div class="fcard filt"><div class="fname">밀만의 정리</div><div class="fx">V = <span class="frac"><span class="num">Σ E<sub>i</sub>/R<sub>i</sub></span><span class="den">Σ 1/R<sub>i</sub></span></span></div>
-        <div class="fmeta">여러 전원이 병렬로 붙은 절점 전압</div></div></div>
+        <div class="fmeta">하나만 남겨 계산하고 방향까지 더한다</div><div class="fdesc">전원이 두 개 이상일 때 하나만 남기고 계산해 마지막에 더합니다. 남기지 않은 전압원은 단락(선), 전류원은 개방(끊음)으로 바꿉니다.</div></div><div class="fcard filt"><div class="fname">전류분배</div><div class="fx">I<sub>1</sub> = I × <span class="frac"><span class="num">R<sub>2</sub></span><span class="den">R<sub>1</sub>+R<sub>2</sub></span></span></div>
+        <div class="fmeta">병렬 두 가지 · 반대쪽 저항이 분자</div><div class="fdesc">병렬로 갈라진 전류는 반대쪽 저항에 반비례합니다. 저항이 작은 쪽에 전류가 더 많이 흐르므로 분자에 ‘반대편 저항’이 옵니다.</div></div><div class="fcard filt"><div class="fname">테브낭 등가</div><div class="fx">V<sub>TH</sub> = 단자 개방전압<br>R<sub>TH</sub> = 전원 죽이고 본 저항</div>
+        <div class="fmeta">등가회로 = V<sub>TH</sub> 직렬 R<sub>TH</sub></div><div class="fdesc">복잡한 회로를 ‘전원 하나 + 저항 하나’로 줄여 다시 계산할 때 씁니다. 단자를 개방해 전압을 재고, 전원을 없애고 본 저항이 R_TH입니다.</div></div><div class="fcard filt"><div class="fname">밀만의 정리</div><div class="fx">V = <span class="frac"><span class="num">Σ E<sub>i</sub>/R<sub>i</sub></span><span class="den">Σ 1/R<sub>i</sub></span></span></div>
+        <div class="fmeta">여러 전원이 병렬로 붙은 절점 전압</div><div class="fdesc">전원과 저항이 여러 개 병렬로 붙은 절점의 전압을 한 번에 구합니다. 각 전원을 자기 저항으로 나눠 더한 것을 1/R의 합으로 나눕니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -1284,11 +1316,11 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">5개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">Y결선</div><div class="fx">V<sub>L</sub> = √3 V<sub>p</sub><br>I<sub>L</sub> = I<sub>p</sub></div>
-        <div class="fmeta">V<sub>L</sub> 선간 · V<sub>p</sub> 상전압 · 선간전압이 30° 앞섬</div></div><div class="fcard filt"><div class="fname">Δ결선</div><div class="fx">V<sub>L</sub> = V<sub>p</sub><br>I<sub>L</sub> = √3 I<sub>p</sub></div>
-        <div class="fmeta">I<sub>L</sub> 선전류 · I<sub>p</sub> 상전류 · 선전류가 30° 뒤짐</div></div><div class="fcard filt"><div class="fname">3상 전력</div><div class="fx">P = √3 V<sub>L</sub>I<sub>L</sub>cos θ<br>Q = √3 V<sub>L</sub>I<sub>L</sub>sin θ</div>
-        <div class="fmeta">P[W] Q[var] · S = √3 V<sub>L</sub>I<sub>L</sub> [VA]</div></div><div class="fcard filt"><div class="fname">상전류로 전력</div><div class="fx">P = 3 I<sub>p</sub>² R</div>
-        <div class="fmeta">R 한 상의 저항[Ω] — Δ에서 상전류 구했을 때 빠름</div></div><div class="fcard filt"><div class="fname">선로 손실</div><div class="fx">P<sub>L</sub> = 3 I<sub>L</sub>² R<sub>선</sub></div>
-        <div class="fmeta">선 한 가닥 저항 R<sub>선</sub>[Ω]</div></div></div>
+        <div class="fmeta">V<sub>L</sub> 선간 · V<sub>p</sub> 상전압 · 선간전압이 30° 앞섬</div><div class="fdesc">상전압을 선간전압으로 바꿀 때 √3을 곱합니다. Y결선은 전류가 상·선이 같아서 전압에만 √3이 붙습니다.</div></div><div class="fcard filt"><div class="fname">Δ결선</div><div class="fx">V<sub>L</sub> = V<sub>p</sub><br>I<sub>L</sub> = √3 I<sub>p</sub></div>
+        <div class="fmeta">I<sub>L</sub> 선전류 · I<sub>p</sub> 상전류 · 선전류가 30° 뒤짐</div><div class="fdesc">Y와 반대로 전압은 그대로 두고 전류에 √3이 붙습니다. ‘√3이 전압에 붙는지 전류에 붙는지’만 확인하면 Y·Δ 문제는 절반이 풀립니다.</div></div><div class="fcard filt"><div class="fname">3상 전력</div><div class="fx">P = √3 V<sub>L</sub>I<sub>L</sub>cos θ<br>Q = √3 V<sub>L</sub>I<sub>L</sub>sin θ</div>
+        <div class="fmeta">P[W] Q[var] · S = √3 V<sub>L</sub>I<sub>L</sub> [VA]</div><div class="fdesc">3상 전체 전력을 선간전압과 선전류로 구합니다. 문제에 선간전압·선전류가 나오면 결선과 상관없이 이 식을 넣습니다.</div></div><div class="fcard filt"><div class="fname">상전류로 전력</div><div class="fx">P = 3 I<sub>p</sub>² R</div>
+        <div class="fmeta">R 한 상의 저항[Ω] — Δ에서 상전류 구했을 때 빠름</div><div class="fdesc">한 상의 전류와 저항을 알 때 3을 곱해 전체 전력을 구합니다. Δ결선에서 상전류까지 구해 두었다면 이쪽이 훨씬 빠릅니다.</div></div><div class="fcard filt"><div class="fname">선로 손실</div><div class="fx">P<sub>L</sub> = 3 I<sub>L</sub>² R<sub>선</sub></div>
+        <div class="fmeta">선 한 가닥 저항 R<sub>선</sub>[Ω]</div><div class="fdesc">전선에서 열로 사라지는 전력입니다. 3상은 선이 세 가닥이라 한 가닥 손실에 3을 곱하는 것을 잊기 쉽습니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -1574,10 +1606,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">Y → Δ</div><div class="fx">Z<sub>ab</sub> = <span class="frac"><span class="num">Z<sub>a</sub>Z<sub>b</sub>+Z<sub>b</sub>Z<sub>c</sub>+Z<sub>c</sub>Z<sub>a</sub></span><span class="den">Z<sub>c</sub></span></span> &nbsp;(대칭 Z<sub>Δ</sub> = 3Z<sub>Y</sub>)</div>
-        <div class="fmeta">마주 보는 상의 임피던스로 나눈다</div></div><div class="fcard filt"><div class="fname">Δ → Y</div><div class="fx">Z<sub>a</sub> = <span class="frac"><span class="num">Z<sub>ab</sub>Z<sub>ca</sub></span><span class="den">Z<sub>ab</sub>+Z<sub>bc</sub>+Z<sub>ca</sub></span></span> &nbsp;(대칭 Z<sub>Y</sub> = Z<sub>Δ</sub>/3)</div>
-        <div class="fmeta">세 변의 합이 분모 — 3으로 나누는 것과 같음</div></div><div class="fcard filt"><div class="fname">2전력계법</div><div class="fx">P = W<sub>1</sub> + W<sub>2</sub><br>Q = √3(W<sub>1</sub> − W<sub>2</sub>)</div>
-        <div class="fmeta">tan θ = √3(W<sub>1</sub>−W<sub>2</sub>)/(W<sub>1</sub>+W<sub>2</sub>)</div></div><div class="fcard filt"><div class="fname">V결선 출력</div><div class="fx">P<sub>2V</sub> = √3 P<sub>1상</sub> ≈ 0.866 × 3P<sub>1상</sub></div>
-        <div class="fmeta">변압기 2대로 3상 공급 · 이용률 86.6[%]</div></div></div>
+        <div class="fmeta">마주 보는 상의 임피던스로 나눈다</div><div class="fdesc">Y로 그려진 부하를 Δ로 바꿔 계산할 때 씁니다. 분자는 세 임피던스의 ‘두 개씩 곱한 것의 합’, 분모는 마주 보는 반대편 상입니다.</div></div><div class="fcard filt"><div class="fname">Δ → Y</div><div class="fx">Z<sub>a</sub> = <span class="frac"><span class="num">Z<sub>ab</sub>Z<sub>ca</sub></span><span class="den">Z<sub>ab</sub>+Z<sub>bc</sub>+Z<sub>ca</sub></span></span> &nbsp;(대칭 Z<sub>Y</sub> = Z<sub>Δ</sub>/3)</div>
+        <div class="fmeta">세 변의 합이 분모 — 3으로 나누는 것과 같음</div><div class="fdesc">Δ 부하를 Y로 바꾸면 계산이 쉬워집니다. 대칭이면 Z_Y = Z_Δ/3, 즉 3으로 나누기만 하면 됩니다.</div></div><div class="fcard filt"><div class="fname">2전력계법</div><div class="fx">P = W<sub>1</sub> + W<sub>2</sub><br>Q = √3(W<sub>1</sub> − W<sub>2</sub>)</div>
+        <div class="fmeta">tan θ = √3(W<sub>1</sub>−W<sub>2</sub>)/(W<sub>1</sub>+W<sub>2</sub>)</div><div class="fdesc">전력계 두 개로 3상 전력을 재는 방법입니다. 두 값의 합이 유효전력, 차에 √3을 곱하면 무효전력이 됩니다.</div></div><div class="fcard filt"><div class="fname">V결선 출력</div><div class="fx">P<sub>2V</sub> = √3 P<sub>1상</sub> ≈ 0.866 × 3P<sub>1상</sub></div>
+        <div class="fmeta">변압기 2대로 3상 공급 · 이용률 86.6[%]</div><div class="fdesc">변압기 3대 대신 2대(V결선)로 3상을 공급할 때의 출력입니다. 3대분의 86.6%가 나오고, 2대 용량에 견주면 57.7%밖에 못 냅니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -1847,10 +1879,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">영상분</div><div class="fx">I<sub>0</sub> = <span class="frac"><span class="num">I<sub>a</sub>+I<sub>b</sub>+I<sub>c</sub></span><span class="den">3</span></span></div>
-        <div class="fmeta">세 상의 단순 평균 · 크기·위상이 모두 같음</div></div><div class="fcard filt"><div class="fname">정상분</div><div class="fx">I<sub>1</sub> = <span class="frac"><span class="num">I<sub>a</sub>+aI<sub>b</sub>+a²I<sub>c</sub></span><span class="den">3</span></span></div>
-        <div class="fmeta">a = 1∠120° · a상 → b상 → c상 순서</div></div><div class="fcard filt"><div class="fname">역상분</div><div class="fx">I<sub>2</sub> = <span class="frac"><span class="num">I<sub>a</sub>+a²I<sub>b</sub>+aI<sub>c</sub></span><span class="den">3</span></span></div>
-        <div class="fmeta">정상분과 a·a² 자리가 반대</div></div><div class="fcard filt"><div class="fname">불평형률</div><div class="fx">불평형률 = <span class="frac"><span class="num">역상분</span><span class="den">정상분</span></span> × 100 [%]</div>
-        <div class="fmeta">전압 불평형률 = V<sub>2</sub>/V<sub>1</sub> × 100</div></div></div>
+        <div class="fmeta">세 상의 단순 평균 · 크기·위상이 모두 같음</div><div class="fdesc">세 상을 그대로 더해 3으로 나눈 평균 성분입니다. 평형이면 0이 되므로, 불평형인지 먼저 확인할 때 씁니다.</div></div><div class="fcard filt"><div class="fname">정상분</div><div class="fx">I<sub>1</sub> = <span class="frac"><span class="num">I<sub>a</sub>+aI<sub>b</sub>+a²I<sub>c</sub></span><span class="den">3</span></span></div>
+        <div class="fmeta">a = 1∠120° · a상 → b상 → c상 순서</div><div class="fdesc">a→b→c 순서로 도는 성분입니다. 평형 3상에 원래 있던 그 성분이라 ‘정상’이라고 부릅니다.</div></div><div class="fcard filt"><div class="fname">역상분</div><div class="fx">I<sub>2</sub> = <span class="frac"><span class="num">I<sub>a</sub>+a²I<sub>b</sub>+aI<sub>c</sub></span><span class="den">3</span></span></div>
+        <div class="fmeta">정상분과 a·a² 자리가 반대</div><div class="fdesc">거꾸로 도는 성분으로 불평형의 크기를 재는 데 씁니다. 정상분과 a·a² 자리가 서로 바뀌어 있어 부호를 자주 틀립니다.</div></div><div class="fcard filt"><div class="fname">불평형률</div><div class="fx">불평형률 = <span class="frac"><span class="num">역상분</span><span class="den">정상분</span></span> × 100 [%]</div>
+        <div class="fmeta">전압 불평형률 = V<sub>2</sub>/V<sub>1</sub> × 100</div><div class="fdesc">역상분을 정상분으로 나눈 백분율입니다. 전압 불평형률이면 선간전압 대신 역상전압/정상전압(V2/V1)을 넣습니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -2089,10 +2121,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">실효값</div><div class="fx">V = √(V<sub>0</sub>² + V<sub>1</sub>² + V<sub>2</sub>² + …)</div>
-        <div class="fmeta">각 차수의 실효값을 제곱해 더한 뒤 루트</div></div><div class="fcard filt"><div class="fname">고조파 리액턴스</div><div class="fx">X<sub>Ln</sub> = nωL &nbsp;|&nbsp; X<sub>Cn</sub> = <span class="frac"><span class="num">1</span><span class="den">nωC</span></span></div>
-        <div class="fmeta">n 차 고조파는 주파수가 n배</div></div><div class="fcard filt"><div class="fname">평균전력</div><div class="fx">P = V<sub>0</sub>I<sub>0</sub> + Σ V<sub>n</sub>I<sub>n</sub>cos θ<sub>n</sub></div>
-        <div class="fmeta">같은 차수끼리만 전력을 만든다</div></div><div class="fcard filt"><div class="fname">왜형률 · 역률</div><div class="fx">왜형률 = <span class="frac"><span class="num">√(V²−V<sub>1</sub>²)</span><span class="den">V<sub>1</sub></span></span> · 역률 = <span class="frac"><span class="num">P</span><span class="den">VI</span></span></div>
-        <div class="fmeta">V<sub>1</sub> 기본파 실효값 · 역률은 전체 실효값 기준</div></div></div>
+        <div class="fmeta">각 차수의 실효값을 제곱해 더한 뒤 루트</div><div class="fdesc">고조파가 섞인 파형의 전체 실효값입니다. 각 차수 실효값을 그냥 더하지 않고 제곱해서 더한 뒤 루트를 씌웁니다.</div></div><div class="fcard filt"><div class="fname">고조파 리액턴스</div><div class="fx">X<sub>Ln</sub> = nωL &nbsp;|&nbsp; X<sub>Cn</sub> = <span class="frac"><span class="num">1</span><span class="den">nωC</span></span></div>
+        <div class="fmeta">n 차 고조파는 주파수가 n배</div><div class="fdesc">n차 고조파는 주파수가 n배라고 보고 계산합니다. L은 n배로 커지고 C는 n분의 1로 작아집니다.</div></div><div class="fcard filt"><div class="fname">평균전력</div><div class="fx">P = V<sub>0</sub>I<sub>0</sub> + Σ V<sub>n</sub>I<sub>n</sub>cos θ<sub>n</sub></div>
+        <div class="fmeta">같은 차수끼리만 전력을 만든다</div><div class="fdesc">같은 차수끼리만 전력을 만듭니다(기본파×기본파, 3고조파×3고조파). 서로 다른 차수를 곱하면 한 주기 평균이 0이 됩니다.</div></div><div class="fcard filt"><div class="fname">왜형률 · 역률</div><div class="fx">왜형률 = <span class="frac"><span class="num">√(V²−V<sub>1</sub>²)</span><span class="den">V<sub>1</sub></span></span> · 역률 = <span class="frac"><span class="num">P</span><span class="den">VI</span></span></div>
+        <div class="fmeta">V<sub>1</sub> 기본파 실효값 · 역률은 전체 실효값 기준</div><div class="fdesc">왜형률은 기본파에 섞인 나머지의 비율, 역률은 전체 실효값 기준입니다. 고조파가 많을수록 역률이 떨어집니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -2362,10 +2394,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">라플라스 임피던스</div><div class="fx">R &nbsp;|&nbsp; sL &nbsp;|&nbsp; <span class="frac"><span class="num">1</span><span class="den">sC</span></span></div>
-        <div class="fmeta">L → sL, C → 1/sC 로 바꿔 그린다</div></div><div class="fcard filt"><div class="fname">구동점 임피던스</div><div class="fx">Z(s) = <span class="frac"><span class="num">V(s)</span><span class="den">I(s)</span></span></div>
-        <div class="fmeta">전원을 죽이고 단자에서 본 임피던스</div></div><div class="fcard filt"><div class="fname">정저항 회로</div><div class="fx">L = C R² &nbsp;(Z = R, 주파수 무관)</div>
-        <div class="fmeta">R[Ω] C[F] → L[H]</div></div><div class="fcard filt"><div class="fname">역회로</div><div class="fx">Z<sub>1</sub>(s) · Z<sub>2</sub>(s) = R<sub>0</sub>²</div>
-        <div class="fmeta">두 회로 임피던스의 곱이 일정</div></div></div>
+        <div class="fmeta">L → sL, C → 1/sC 로 바꿔 그린다</div><div class="fdesc">회로를 s영역으로 옮겨 계산할 때 L은 sL, C는 1/sC로 바꿔 그립니다. R은 그대로 두고 전원도 s영역으로 바꿉니다.</div></div><div class="fcard filt"><div class="fname">구동점 임피던스</div><div class="fx">Z(s) = <span class="frac"><span class="num">V(s)</span><span class="den">I(s)</span></span></div>
+        <div class="fmeta">전원을 죽이고 단자에서 본 임피던스</div><div class="fdesc">전원을 죽이고 단자에서 회로를 들여다본 임피던스입니다. Z(s)를 구하라는 문제는 이 절차 그대로 하면 됩니다.</div></div><div class="fcard filt"><div class="fname">정저항 회로</div><div class="fx">L = C R² &nbsp;(Z = R, 주파수 무관)</div>
+        <div class="fmeta">R[Ω] C[F] → L[H]</div><div class="fdesc">주파수가 변해도 임피던스가 R로 고정되는 조건입니다. 값을 구하는 공식이 아니라 L = C×R²라는 ‘조건식’이라는 점에 주의합니다.</div></div><div class="fcard filt"><div class="fname">역회로</div><div class="fx">Z<sub>1</sub>(s) · Z<sub>2</sub>(s) = R<sub>0</sub>²</div>
+        <div class="fmeta">두 회로 임피던스의 곱이 일정</div><div class="fdesc">두 회로 임피던스의 곱이 주파수와 상관없이 일정한 짝입니다. L과 C를 서로 바꾼 회로가 대표적인 역회로입니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -2511,10 +2543,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">4단자 방정식</div><div class="fx">V<sub>1</sub> = AV<sub>2</sub> + BI<sub>2</sub><br>I<sub>1</sub> = CV<sub>2</sub> + DI<sub>2</sub></div>
-        <div class="fmeta">A 무차원 · B[Ω] · C[℧] · D 무차원</div></div><div class="fcard filt"><div class="fname">가역 정리</div><div class="fx">AD − BC = 1</div>
-        <div class="fmeta">수동 선형 회로망이면 항상 성립</div></div><div class="fcard filt"><div class="fname">T형 회로</div><div class="fx">A = 1 + <span class="frac"><span class="num">Z<sub>1</sub></span><span class="den">Z<sub>3</sub></span></span><br>B = Z<sub>1</sub>+Z<sub>2</sub>+<span class="frac"><span class="num">Z<sub>1</sub>Z<sub>2</sub></span><span class="den">Z<sub>3</sub></span></span></div>
-        <div class="fmeta">C = 1/Z<sub>3</sub> · D = 1 + Z<sub>2</sub>/Z<sub>3</sub></div></div><div class="fcard filt"><div class="fname">영상 임피던스</div><div class="fx">Z<sub>01</sub> = √(AB/CD) &nbsp;|&nbsp; Z<sub>02</sub> = √(BD/AC)</div>
-        <div class="fmeta">Z<sub>01</sub>/Z<sub>02</sub> = A/D</div></div></div>
+        <div class="fmeta">A 무차원 · B[Ω] · C[℧] · D 무차원</div><div class="fdesc">입력(V1·I1)과 출력(V2·I2)의 관계를 A·B·C·D 네 정수로 정리한 식입니다. B는 Ω, C는 ℧ 단위라는 것을 자주 물어봅니다.</div></div><div class="fcard filt"><div class="fname">가역 정리</div><div class="fx">AD − BC = 1</div>
+        <div class="fmeta">수동 선형 회로망이면 항상 성립</div><div class="fdesc">수동·선형 회로망이면 AD−BC는 항상 1입니다. 계산이 맞았는지 마지막에 검산하는 용도로 씁니다.</div></div><div class="fcard filt"><div class="fname">T형 회로</div><div class="fx">A = 1 + <span class="frac"><span class="num">Z<sub>1</sub></span><span class="den">Z<sub>3</sub></span></span><br>B = Z<sub>1</sub>+Z<sub>2</sub>+<span class="frac"><span class="num">Z<sub>1</sub>Z<sub>2</sub></span><span class="den">Z<sub>3</sub></span></span></div>
+        <div class="fmeta">C = 1/Z<sub>3</sub> · D = 1 + Z<sub>2</sub>/Z<sub>3</sub></div><div class="fdesc">회로가 T자 모양(직렬 두 개 + 가운데 병렬)일 때 4단자 정수를 구합니다. 가운데 병렬 임피던스 Z3이 분모로 들어가는 것을 놓치기 쉽습니다.</div></div><div class="fcard filt"><div class="fname">영상 임피던스</div><div class="fx">Z<sub>01</sub> = √(AB/CD) &nbsp;|&nbsp; Z<sub>02</sub> = √(BD/AC)</div>
+        <div class="fmeta">Z<sub>01</sub>/Z<sub>02</sub> = A/D</div><div class="fdesc">양쪽에 붙여도 반사가 생기지 않는 임피던스입니다. Z01은 A·B·C·D를 조합해 구하고, Z01/Z02 = A/D 관계도 함께 나옵니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -2691,11 +2723,11 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">5개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">특성임피던스</div><div class="fx">Z<sub>0</sub> = √(<span class="frac"><span class="num">Z</span><span class="den">Y</span></span>) = √(<span class="frac"><span class="num">R+jωL</span><span class="den">G+jωC</span></span>)</div>
-        <div class="fmeta">무손실이면 Z<sub>0</sub> = √(L/C) [Ω]</div></div><div class="fcard filt"><div class="fname">전파정수</div><div class="fx">γ = √((R+jωL)(G+jωC)) = α + jβ</div>
-        <div class="fmeta">α 감쇠정수[Np/m] · β 위상정수[rad/m]</div></div><div class="fcard filt"><div class="fname">파장 · 전파속도</div><div class="fx">λ = <span class="frac"><span class="num">2π</span><span class="den">β</span></span> &nbsp;|&nbsp; v = <span class="frac"><span class="num">ω</span><span class="den">β</span></span> = fλ</div>
-        <div class="fmeta">λ[m] · v[m/s]</div></div><div class="fcard filt"><div class="fname">무왜형 조건</div><div class="fx">RC = LG<br><span class="tg">같은 말</span><span class="frac"><span class="num">R</span><span class="den">L</span></span> = <span class="frac"><span class="num">G</span><span class="den">C</span></span></div>
-        <div class="fmeta">왜형 없이 전파 · α만 남는다</div></div><div class="fcard filt"><div class="fname">무한장 선로</div><div class="fx">V/I = Z<sub>0</sub></div>
-        <div class="fmeta">어느 위치에서나 전압과 전류의 비가 같다</div></div></div>
+        <div class="fmeta">무손실이면 Z<sub>0</sub> = √(L/C) [Ω]</div><div class="fdesc">선로가 아주 길 때 어느 지점에서나 전압/전류의 비가 같아지는 값입니다. 무손실 선로면 √(L/C)로 아주 간단해집니다.</div></div><div class="fcard filt"><div class="fname">전파정수</div><div class="fx">γ = √((R+jωL)(G+jωC)) = α + jβ</div>
+        <div class="fmeta">α 감쇠정수[Np/m] · β 위상정수[rad/m]</div><div class="fdesc">파가 선로를 지나며 줄어드는 정도(α)와 위상이 늦어지는 정도(β)를 묶은 값입니다. 실수부가 감쇠, 허수부가 위상입니다.</div></div><div class="fcard filt"><div class="fname">파장 · 전파속도</div><div class="fx">λ = <span class="frac"><span class="num">2π</span><span class="den">β</span></span> &nbsp;|&nbsp; v = <span class="frac"><span class="num">ω</span><span class="den">β</span></span> = fλ</div>
+        <div class="fmeta">λ[m] · v[m/s]</div><div class="fdesc">위상정수 β로 파장과 속도를 구합니다. λ = 2π/β이고 v = fλ이므로 β가 클수록 파장이 짧아집니다.</div></div><div class="fcard filt"><div class="fname">무왜형 조건</div><div class="fx">RC = LG<br><span class="tg">같은 말</span><span class="frac"><span class="num">R</span><span class="den">L</span></span> = <span class="frac"><span class="num">G</span><span class="den">C</span></span></div>
+        <div class="fmeta">왜형 없이 전파 · α만 남는다</div><div class="fdesc">모든 주파수가 같은 속도로 가서 파형이 찌그러지지 않는 조건입니다. R/L = G/C로 써도 같은 말입니다.</div></div><div class="fcard filt"><div class="fname">무한장 선로</div><div class="fx">V/I = Z<sub>0</sub></div>
+        <div class="fmeta">어느 위치에서나 전압과 전류의 비가 같다</div><div class="fdesc">‘무한장’은 길이가 무한이 아니라 끝이 안 보이는 상태입니다. 어디서 봐도 입력 임피던스가 Z0로 고정됩니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -3027,10 +3059,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">정의</div><div class="fx">F(s) = ∫<sub>0</sub><sup>∞</sup> f(t)e<sup>−st</sup> dt</div>
-        <div class="fmeta">s = σ + jω (복소주파수)</div></div><div class="fcard filt"><div class="fname">기본 변환</div><div class="fx">1 → <span class="frac"><span class="num">1</span><span class="den">s</span></span> · t → <span class="frac"><span class="num">1</span><span class="den">s²</span></span> · t<sup>n</sup> → <span class="frac"><span class="num">n!</span><span class="den">s<sup>n+1</sup></span></span></div>
-        <div class="fmeta">e<sup>at</sup> → 1/(s−a)</div></div><div class="fcard filt"><div class="fname">삼각함수</div><div class="fx">sin ωt → <span class="frac"><span class="num">ω</span><span class="den">s²+ω²</span></span><br>cos ωt → <span class="frac"><span class="num">s</span><span class="den">s²+ω²</span></span></div>
-        <div class="fmeta">ω[rad/s]</div></div><div class="fcard filt"><div class="fname">선형성</div><div class="fx">L{a f(t) + b g(t)} = aF(s) + bG(s)</div>
-        <div class="fmeta">합과 상수배는 그대로</div></div></div>
+        <div class="fmeta">s = σ + jω (복소주파수)</div><div class="fdesc">시간함수 f(t)를 복소수 s의 세계로 바꾸는 적분식입니다. 시험에서는 이 적분을 직접 하기보다 아래 기본 변환 표를 씁니다.</div></div><div class="fcard filt"><div class="fname">기본 변환</div><div class="fx">1 → <span class="frac"><span class="num">1</span><span class="den">s</span></span> · t → <span class="frac"><span class="num">1</span><span class="den">s²</span></span> · t<sup>n</sup> → <span class="frac"><span class="num">n!</span><span class="den">s<sup>n+1</sup></span></span></div>
+        <div class="fmeta">e<sup>at</sup> → 1/(s−a)</div><div class="fdesc">1→1/s, t→1/s², tⁿ→n!/sⁿ⁺¹입니다. 분모의 s 차수가 시간 쪽 차수보다 하나 높다는 규칙으로 외웁니다.</div></div><div class="fcard filt"><div class="fname">삼각함수</div><div class="fx">sin ωt → <span class="frac"><span class="num">ω</span><span class="den">s²+ω²</span></span><br>cos ωt → <span class="frac"><span class="num">s</span><span class="den">s²+ω²</span></span></div>
+        <div class="fmeta">ω[rad/s]</div><div class="fdesc">sin은 분자에 ω, cos은 분자에 s가 오고 분모는 둘 다 s²+ω²입니다. 분자만 바뀐다고 기억하면 됩니다.</div></div><div class="fcard filt"><div class="fname">선형성</div><div class="fx">L{a f(t) + b g(t)} = aF(s) + bG(s)</div>
+        <div class="fmeta">합과 상수배는 그대로</div><div class="fdesc">합과 상수배는 변환해도 그대로 유지됩니다. 복잡한 식을 쪼개 각각 변환한 뒤 더해도 된다는 뜻입니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -3176,10 +3208,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">s축 이동</div><div class="fx">L{e<sup>−at</sup>f(t)} = F(s+a)</div>
-        <div class="fmeta">t<sup>2</sup>e<sup>−at</sup> → 2/(s+a)<sup>3</sup></div></div><div class="fcard filt"><div class="fname">미분 · 적분</div><div class="fx">L{f′} = sF(s) − f(0)<br>L{∫f dt} = <span class="frac"><span class="num">F(s)</span><span class="den">s</span></span></div>
-        <div class="fmeta">초기값이 있으면 빼 준다</div></div><div class="fcard filt"><div class="fname">초기 · 최종값</div><div class="fx"><span class="tg">초기값</span>f(0<sup>+</sup>) = lim<sub>s→∞</sub> sF(s)<br><span class="tg">최종값</span>f(∞) = lim<sub>s→0</sub> sF(s)</div>
-        <div class="fmeta">sF(s)에 s를 곱한 뒤 극한</div></div><div class="fcard filt"><div class="fname">역변환</div><div class="fx">F(s) = <span class="frac"><span class="num">k<sub>1</sub></span><span class="den">s+a</span></span> + <span class="frac"><span class="num">k<sub>2</sub></span><span class="den">s+b</span></span> → k<sub>1</sub>e<sup>−at</sup> + k<sub>2</sub>e<sup>−bt</sup></div>
-        <div class="fmeta">분모 인수분해 → 계수 비교 · 완전제곱은 sin·cos</div></div></div>
+        <div class="fmeta">t<sup>2</sup>e<sup>−at</sup> → 2/(s+a)<sup>3</sup></div><div class="fdesc">시간함수에 e^(−at)가 곱해지면 s가 s+a로 밀립니다. 표에 있는 식에 e^(−at)만 붙으면 s 자리에 (s+a)를 넣는다고 봅니다.</div></div><div class="fcard filt"><div class="fname">미분 · 적분</div><div class="fx">L{f′} = sF(s) − f(0)<br>L{∫f dt} = <span class="frac"><span class="num">F(s)</span><span class="den">s</span></span></div>
+        <div class="fmeta">초기값이 있으면 빼 준다</div><div class="fdesc">미분은 s를 곱하고 초기값을 빼며, 적분은 s로 나눕니다. 초기값이 0이면 그냥 s를 곱하거나 나누기만 하면 됩니다.</div></div><div class="fcard filt"><div class="fname">초기 · 최종값</div><div class="fx"><span class="tg">초기값</span>f(0<sup>+</sup>) = lim<sub>s→∞</sub> sF(s)<br><span class="tg">최종값</span>f(∞) = lim<sub>s→0</sub> sF(s)</div>
+        <div class="fmeta">sF(s)에 s를 곱한 뒤 극한</div><div class="fdesc">시간의 처음값·끝값을 라플라스 식에서 바로 구합니다. sF(s)에 s를 곱한 뒤 s→∞(초기), s→0(최종) 순서를 지킵니다.</div></div><div class="fcard filt"><div class="fname">역변환</div><div class="fx">F(s) = <span class="frac"><span class="num">k<sub>1</sub></span><span class="den">s+a</span></span> + <span class="frac"><span class="num">k<sub>2</sub></span><span class="den">s+b</span></span> → k<sub>1</sub>e<sup>−at</sup> + k<sub>2</sub>e<sup>−bt</sup></div>
+        <div class="fmeta">분모 인수분해 → 계수 비교 · 완전제곱은 sin·cos</div><div class="fdesc">분모를 인수분해해 부분분수로 쪼갠 뒤 표를 보고 되돌립니다. 계수는 양변에 분모를 곱해 비교해서 구합니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -3511,10 +3543,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     <div class="block theo">
       <h3><span class="bar red"></span>필수 공식<span class="hnote">4개</span></h3>
       <div class="fgrid"><div class="fcard filt"><div class="fname">시정수</div><div class="fx"><span class="tg">RL</span>τ = <span class="frac"><span class="num">L</span><span class="den">R</span></span><br><span class="tg">RC</span>τ = RC</div>
-        <div class="fmeta">τ[sec] · 약 5τ면 정상상태</div></div><div class="fcard filt"><div class="fname">RL 과도전류</div><div class="fx">i(t) = <span class="frac"><span class="num">E</span><span class="den">R</span></span>(1 − e<sup>−t/τ</sup>)</div>
-        <div class="fmeta">t=0에서 0 → t→∞에서 E/R</div></div><div class="fcard filt"><div class="fname">RC 충전</div><div class="fx">v<sub>C</sub>(t) = E(1 − e<sup>−t/τ</sup>)<br>i(t) = <span class="frac"><span class="num">E</span><span class="den">R</span></span>e<sup>−t/τ</sup></div>
-        <div class="fmeta">콘덴서 전압은 연속 · t=0⁺ 전류는 V/R</div></div><div class="fcard filt"><div class="fname">전달함수</div><div class="fx">G(s) = <span class="frac"><span class="num">출력 Y(s)</span><span class="den">입력 X(s)</span></span></div>
-        <div class="fmeta">초기값 0에서 라플라스 변환한 비</div></div></div>
+        <div class="fmeta">τ[sec] · 약 5τ면 정상상태</div><div class="fdesc">정상값의 63.2%까지 도달하는 시간입니다. 5τ(약 99%)가 지나면 사실상 정상상태라고 봅니다.</div></div><div class="fcard filt"><div class="fname">RL 과도전류</div><div class="fx">i(t) = <span class="frac"><span class="num">E</span><span class="den">R</span></span>(1 − e<sup>−t/τ</sup>)</div>
+        <div class="fmeta">t=0에서 0 → t→∞에서 E/R</div><div class="fdesc">스위치를 닫은 순간 전류는 0에서 시작해 E/R로 서서히 올라갑니다. 코일 L이 전류 변화를 막기 때문입니다.</div></div><div class="fcard filt"><div class="fname">RC 충전</div><div class="fx">v<sub>C</sub>(t) = E(1 − e<sup>−t/τ</sup>)<br>i(t) = <span class="frac"><span class="num">E</span><span class="den">R</span></span>e<sup>−t/τ</sup></div>
+        <div class="fmeta">콘덴서 전압은 연속 · t=0⁺ 전류는 V/R</div><div class="fdesc">콘덴서 전압은 0에서 E로 올라가고 전류는 최대 E/R에서 0으로 떨어집니다. 전압과 전류가 반대 방향으로 움직입니다.</div></div><div class="fcard filt"><div class="fname">전달함수</div><div class="fx">G(s) = <span class="frac"><span class="num">출력 Y(s)</span><span class="den">입력 X(s)</span></span></div>
+        <div class="fmeta">초기값 0에서 라플라스 변환한 비</div><div class="fdesc">입력을 넣었을 때 출력이 어떻게 나오는지의 비입니다. 초기값을 0으로 두고 라플라스 변환한 Y(s)/X(s)입니다.</div></div></div>
     </div>
 
     <div class="block">
@@ -3744,6 +3776,16 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
   </main>
 </div>
 
+<button class="calcbtn" id="calcbtn" type="button" aria-expanded="false" aria-controls="calcp"><span class="em">🧮</span> 계산기</button>
+<div class="calcp" id="calcp" hidden>
+  <div class="calcbar">
+    <span class="ct">🧮 계산기</span><span class="cs">fx-570ES PLUS</span>
+    <button class="cx" id="calcx" type="button" aria-label="계산기 닫기">✕</button>
+  </div>
+  <div class="calcstage">
+    <iframe id="calcif" data-src="../calc/" title="fx-570ES 공학용 계산기" allow="clipboard-read; clipboard-write"></iframe>
+  </div>
+</div>
 <button class="topbtn" id="topbtn" type="button" aria-label="맨 위로">↑</button>
 <script>
 (function(){
@@ -3835,6 +3877,26 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
   var top = document.getElementById('topbtn');
   window.addEventListener('scroll', function(){ top.classList.toggle('on', window.scrollY > 700); }, {passive:true});
   top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ── 🧮 계산기 패널 (../calc/ 를 iframe으로) ── */
+  var cb = document.getElementById('calcbtn'), cp = document.getElementById('calcp');
+  var cx = document.getElementById('calcx'), cif = document.getElementById('calcif');
+  function openCalc(){
+    if (!cif.getAttribute('src')) cif.setAttribute('src', cif.getAttribute('data-src'));
+    cp.removeAttribute('hidden');
+    cb.classList.add('on'); cb.setAttribute('aria-expanded', 'true');
+  }
+  function closeCalc(){
+    cp.setAttribute('hidden', '');
+    cb.classList.remove('on'); cb.setAttribute('aria-expanded', 'false');
+  }
+  if (cb && cp) {
+    cb.addEventListener('click', function(){ cp.hasAttribute('hidden') ? openCalc() : closeCalc(); });
+    cx.addEventListener('click', closeCalc);
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && !cp.hasAttribute('hidden')) closeCalc();
+    });
+  }
 })();
 </script>
 </body>
