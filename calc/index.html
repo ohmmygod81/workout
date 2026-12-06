@@ -36,7 +36,7 @@
   #device{width:393px;height:var(--devH);flex:none;padding:2px 8px 6px;border-radius:32px;
     --devH:748px;
     --labH:20px;--labFs:14px;--labLs:-.85px;--xsFs:12px;--hlFs:14px;
-    --keysGap:4px;--rowGap:5px;--n5Gap:6px;
+    --keysGap:3px;--rowGap:5px;--n5Gap:6px;
     --fsFn:17px;--fsNum:26px;--fsOrange:17px;--fsSys:14px;--fsFg:15.5px;--fsSm:14px;
     --padMax:92px;--keyR:10px;
     background:linear-gradient(165deg,#414a75 0%,#2a3050 42%,#171d35 100%);
@@ -65,7 +65,7 @@
   #lcdWrap{margin-top:3px;padding:3px 5px 4px;border-radius:8px;position:relative;z-index:1;
     background:linear-gradient(180deg,#b4bac2 0%,#8c929a 30%,#676d77 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.12)}
-  #lcd{position:relative;height:76px;border-radius:2px;padding:2px 6px 3px;display:flex;flex-direction:column;
+  #lcd{position:relative;height:92px;border-radius:2px;padding:2px 6px 3px;display:flex;flex-direction:column;
     color:var(--ink);background:linear-gradient(180deg,#c6dcd8 0%,#b5d1cc 32%,#a5c5bf 68%,#99bbb4 100%);
     box-shadow:inset 0 0 0 1px rgba(18,42,36,.42),inset 0 2px 7px rgba(18,42,36,.18);
     font-family:"CalcLCD","SF Mono",Menlo,"Noto Sans Mono CJK KR",Consolas,monospace;overflow:hidden}
@@ -99,6 +99,14 @@
   sup{font-size:.6em;line-height:0;vertical-align:baseline;position:relative;top:-.42em;margin-left:.02em}
   .box{display:inline-block;width:.72em;height:.72em;border:1.4px solid currentColor;border-radius:1px;vertical-align:-.02em;margin-left:.05em}
   .box.empty{border-color:rgba(27,36,29,.65)}
+  /* ---------- 자연표기 편집 블록 (지수·루트) ---------- */
+  sup.supx{display:inline-block;font-size:.62em;line-height:1;position:relative;top:-.52em;margin-left:.03em;min-width:.3em;min-height:1em;vertical-align:baseline}
+  sup.supx .sbox{display:inline-block;width:.68em;height:.68em;border:1.4px solid currentColor;border-radius:1px;vertical-align:-.06em;opacity:.92}
+  .rad{display:inline-flex;align-items:flex-end;vertical-align:baseline;margin-left:.02em}
+  .rad .rs{display:flex;align-items:flex-end;font-size:.95em;line-height:1;padding-bottom:.04em}
+  .rad .rb{display:inline-flex;align-items:flex-end;border-top:1.5px solid currentColor;padding:.02em 2px 0 1px;min-height:1.02em;min-width:.42em}
+  .rad.rx .rxi{display:inline-flex;align-items:flex-end;font-size:.5em;line-height:1;position:relative;top:-.62em;padding-right:.02em;min-width:.42em}
+  .cur.cursm{height:12px;transform:translateY(1px);width:1.6px}
   #menu{position:absolute;left:6px;right:6px;top:12px;bottom:4px;display:none;flex-direction:column;justify-content:center;gap:1px;font-size:12px;line-height:1.45}
   #menu.show{display:flex}
   #menu .mrow{display:flex;justify-content:space-between;padding:0 4px}
@@ -370,7 +378,7 @@ function absV(a){
 /* ---------------- parser ---------------- */
 function startsAtom(t){
   if(!t) return false;
-  return t.k==='num'||t.k==='const'||t.k==='var'||t.k==='lp'||t.k==='fn'||t.k==='fracOpen'||t.k==='neg';
+  return t.k==='num'||t.k==='const'||t.k==='var'||t.k==='lp'||t.k==='fn'||t.k==='fracOpen'||t.k==='radOpen'||t.k==='rootxOpen'||t.k==='neg';
 }
 
 function evaluate(tokens){
@@ -424,6 +432,13 @@ function evaluate(tokens){
   }
   function power(){
     var base=postfix();
+    if(peek()&&peek().k==='supOpen'){
+      i++;
+      var exv=expr();
+      while(peek()&&peek().k==='rp') i++;
+      if(peek()&&peek().k==='supClose') i++;
+      return powV(base,exv);
+    }
     if(peek()&&peek().k==='op'&&peek().s==='^'){ i++; return powV(base,unary()); }
     return base;
   }
@@ -480,11 +495,30 @@ function evaluate(tokens){
     }
     if(t.k==='fracOpen'){
       i++;
-      var n=expr();
+      var fn1=expr();
       if(peek()&&peek().k==='fracSep') i++;
-      var d=expr();
+      var fd1=expr();
+      while(peek()&&peek().k==='rp') i++;
       if(peek()&&peek().k==='fracClose') i++;
-      return div(n,d);
+      return div(fn1,fd1);
+    }
+    if(t.k==='radOpen'){
+      i++;
+      var rv=expr();
+      while(peek()&&peek().k==='rp') i++;
+      if(peek()&&peek().k==='radClose') i++;
+      if(t.s==='³√'){ if(!isReal(rv)) mathError(); return V(Math.cbrt(rv.re),0,null); }
+      return sqrtV(rv);
+    }
+    if(t.k==='rootxOpen'){
+      i++;
+      var ixv=expr();
+      while(peek()&&peek().k==='rp') i++;
+      if(peek()&&peek().k==='rootxSep') i++;
+      var rdx=expr();
+      while(peek()&&peek().k==='rp') i++;
+      if(peek()&&peek().k==='rootxClose') i++;
+      return powV(rdx, div(oneV(),ixv));
     }
     syntaxError();
   }
@@ -709,6 +743,89 @@ function postTok(s){return {k:'post',s:s};}
 function fnTok(s){return {k:'fn',s:s};}
 function constTok(s){return {k:'const',s:s};}
 
+/* ---------- 자연표기 블록(분수·지수·루트) 탐색 헬퍼 ----------
+   토큰은 평평한 배열이고 open/sep/close 토큰이 구조를 표시한다.
+   커서는 토큰 사이의 위치이며, 블록 밖으로 나가는 것은 ▶/◀ 한 칸으로 이뤄진다. */
+var OPEN_K={fracOpen:'frac',supOpen:'sup',radOpen:'rad',rootxOpen:'rootx'};
+var CLOSE_K={fracClose:'frac',supClose:'sup',radClose:'rad',rootxClose:'rootx'};
+var SEP_K={fracSep:'frac',rootxSep:'rootx'};
+var BLOCK_GLYPH={frac:'/',sup:'',rad:'√',rootx:'ˣ√'};
+
+function blockCloseAt(kind,open,limit){
+  var d=0, lim=(limit==null?S.tokens.length:limit);
+  for(var j=open;j<lim;j++){
+    var k=S.tokens[j].k;
+    if(OPEN_K[k]===kind) d++;
+    else if(CLOSE_K[k]===kind){ d--; if(d===0) return j; }
+  }
+  return -1;
+}
+function blockSepAt(kind,open,close){
+  var d=0;
+  for(var j=open+1;j<close;j++){
+    var k=S.tokens[j].k;
+    if(OPEN_K[k]===kind) d++;
+    else if(CLOSE_K[k]===kind) d--;
+    else if(d===0&&SEP_K[k]===kind) return j;
+  }
+  return -1;
+}
+function blockAtCursor(){
+  var stack=[];
+  for(var j=0;j<S.cursor&&j<S.tokens.length;j++){
+    var t=S.tokens[j], k=t.k;
+    if(OPEN_K[k]) stack.push({kind:OPEN_K[k],open:j,sep:-1,close:-1});
+    else if(SEP_K[k]){ if(stack.length) stack[stack.length-1].sep=j; }
+    else if(CLOSE_K[k]){ if(stack.length&&stack[stack.length-1].kind===CLOSE_K[k]) stack.pop(); }
+  }
+  if(!stack.length) return null;
+  var b=stack[stack.length-1];
+  b.close=blockCloseAt(b.kind,b.open);
+  if(b.close<0) return null;
+  b.slot=(b.sep>=0&&S.cursor>b.sep)?1:0;
+  return b;
+}
+
+function insertBlock(kind,radSign){
+  beginInput('new');
+  var toks;
+  if(kind==='frac') toks=[{k:'fracOpen'},{k:'fracSep'},{k:'fracClose'}];
+  else if(kind==='rootx') toks=[{k:'rootxOpen'},{k:'rootxSep'},{k:'rootxClose'}];
+  else if(kind==='rad') toks=[{k:'radOpen',s:radSign||'√'},{k:'radClose'}];
+  else toks=[{k:'supOpen'},{k:'supClose'}];
+  Array.prototype.splice.apply(S.tokens,[S.cursor,0].concat(toks));
+  S.cursor+=1;
+}
+/* 10^□ / e^□ — 밑수 + 위첨자 지수 칸 */
+function insertSupBase(baseToks){
+  beginInput('new');
+  var toks=baseToks.concat([{k:'supOpen'},{k:'supClose'}]);
+  Array.prototype.splice.apply(S.tokens,[S.cursor,0].concat(toks));
+  S.cursor+=baseToks.length+1;
+}
+
+/* ▲▼ — 실물처럼 위아래 칸(분모/분자·지수)으로 커서를 옮긴다.
+   옮길 곳이 없으면 false를 돌려줘 기록(히스토리) 기능으로 넘진다. */
+function moveVertical(dir){
+  var b=blockAtCursor();
+  if(!b) return false;
+  if(b.kind==='frac'||b.kind==='rootx'){
+    if(dir>0&&b.slot===0){ S.cursor=b.close; return true; }   /* 분자 → 분모 */
+    if(dir<0&&b.slot===1){ S.cursor=b.sep; return true; }     /* 분모 → 분자 */
+    if(dir<0&&b.slot===0){ S.cursor=b.open; return true; }    /* 분자 맨앞 → 블록 밖(위) */
+    S.cursor=b.close+1; return true;                          /* 분모 끝 → 블록 밖(아래) */
+  }
+  if(b.kind==='sup'){
+    if(dir>0){ S.cursor=b.close+1; return true; }
+    S.cursor=b.open; return true;
+  }
+  if(b.kind==='rad'){
+    if(dir>0){ S.cursor=b.close+1; return true; }
+    S.cursor=b.open; return true;
+  }
+  return false;
+}
+
 var FN_TEXT={
   'sin(':'sin(', 'cos(':'cos(', 'tan(':'tan(',
   'sin⁻¹(':'sin⁻¹(', 'cos⁻¹(':'cos⁻¹(', 'tan⁻¹(':'tan⁻¹(',
@@ -736,6 +853,11 @@ function tokText(t){
     case 'ncr': return 'C';
     case 'comma': return ',';
     case 'e10': return '×10';
+    case 'supOpen': case 'supClose':
+    case 'fracOpen': case 'fracSep': case 'fracClose':
+    case 'radClose': case 'rootxSep': case 'rootxClose': return '';
+    case 'radOpen': return t.s||'√';
+    case 'rootxOpen': return 'ˣ√';
   }
   return '';
 }
@@ -807,18 +929,20 @@ function delChar(){
   var prev=S.tokens[S.cursor-1];
   if(prev.k==='num'&&prev.s.length>1){ prev.s=prev.s.slice(0,-1); return; }
   if(prev.k==='e10'&&prev.digits.length>0){ prev.digits=prev.digits.slice(0,-1); return; }
-  if(prev.k==='fracClose'||prev.k==='fracSep'||prev.k==='fracOpen'){
-    // remove the whole fraction template around the cursor
-    var start=S.cursor-1;
-    while(start>0&&S.tokens[start].k!=='fracOpen') start--;
-    var depth=0,end=start;
-    for(var j=start;j<S.tokens.length;j++){
-      if(S.tokens[j].k==='fracOpen') depth++;
-      else if(S.tokens[j].k==='fracClose'){ depth--; if(depth===0){end=j;break;} }
+  if(OPEN_K[prev.k]||SEP_K[prev.k]){
+    /* 빈 칸에서 DEL → 템플릿(분수·지수·루트) 통째로 지움 — 실물과 같음 */
+    var b0=blockAtCursor();
+    if(b0&&b0.close>b0.open){
+      S.tokens.splice(b0.open,b0.close-b0.open+1);
+      S.cursor=b0.open;
+    }else{
+      S.tokens.splice(S.cursor-1,1); S.cursor--;
     }
-    S.tokens.splice(start,end-start+1);
-    S.cursor=start;
     return;
+  }
+  if(CLOSE_K[prev.k]){
+    /* 블록 바로 밖에서 DEL → 블록 안 마지막 글자 삭제 */
+    S.cursor--; delChar(); return;
   }
   S.tokens.splice(S.cursor-1,1);
   S.cursor--;
@@ -1012,11 +1136,11 @@ function handleShift(id){
     case 'xi': beginInput('new'); insertTok(postTok('!')); return true;
     case 'logbox': flash('Σ는 지원하지 않습니다'); return true;
     case 'frac': S.fracFmt = S.fracFmt==='d/c'?'a b/c':'d/c'; saveSettings(); return true;
-    case 'sqrt': beginInput('new'); insertTok(fnTok('³√(')); return true;
+    case 'sqrt': insertBlock('rad','³√'); return true;
     case 'x2': beginInput('new'); insertTok(postTok('³')); return true;
-    case 'xpow': beginInput('new'); insertTok(fnTok('ˣ√(')); return true;
-    case 'log': beginInput('new'); insertTok(fnTok('10^(')); return true;
-    case 'ln': beginInput('new'); insertTok(fnTok('e^(')); return true;
+    case 'xpow': insertBlock('rootx'); return true;
+    case 'log': insertSupBase([numTok('10')]); return true;
+    case 'ln': insertSupBase([constTok('e')]); return true;
     case 'neg':
       if(S.mode==='CMPLX'){ beginInput('new'); insertTok({k:'angle'}); }
       else flash('CMPLX 모드에서만 사용할 수 있습니다');
@@ -1114,8 +1238,8 @@ function handleKey(id){
     case 'EQ': doEquals(); return;
     case 'LEFT': if(S.cursor>0)S.cursor--; return;
     case 'RIGHT': if(S.cursor<S.tokens.length)S.cursor++; return;
-    case 'UP': histUp(); return;
-    case 'DOWN': histDown(); return;
+    case 'UP': if(!moveVertical(-1)) histUp(); return;
+    case 'DOWN': if(!moveVertical(1)) histDown(); return;
     case 'CALC': doEquals(); return;
     case 'INTEG': flash('적분은 지원하지 않습니다'); return;
     case 'SD': toggleSD(); return;
@@ -1124,12 +1248,10 @@ function handleKey(id){
     case 'RCL': S.pending='RCL'; return;
     case 'xi': beginInput('new'); insertTok(postTok('⁻¹')); return;
     case 'logbox': beginInput('new'); insertTok(fnTok('log(')); return;
-    case 'frac': beginInput('new');
-      S.tokens.splice(S.cursor,0,{k:'fracOpen'},{k:'fracSep'},{k:'fracClose'});
-      S.cursor+=1; return;
-    case 'sqrt': beginInput('new'); insertTok(fnTok('√(')); return;
+    case 'frac': insertBlock('frac'); return;
+    case 'sqrt': insertBlock('rad','√'); return;
     case 'x2': beginInput('new'); insertTok(postTok('²')); return;
-    case 'xpow': beginInput('new'); insertTok(opTok('^')); return;
+    case 'xpow': insertBlock('sup'); return;
     case 'log': beginInput('new'); insertTok(fnTok('log(')); return;
     case 'ln': beginInput('new'); insertTok(fnTok('ln(')); return;
     case 'neg': beginInput('new'); insertTok({k:'neg'}); return;
@@ -1153,10 +1275,18 @@ function handleKey(id){
 
 function inputOp(s){
   beginInput('cont');
+  var b=blockAtCursor();
+  if(b&&b.kind==='sup'){
+    var inner=S.tokens.slice(b.open+1,Math.min(S.cursor,b.close));
+    /* 지수 칸 맨앞에서 − → 괄호 없이 지수 안의 음수 */
+    if(s==='−'&&inner.length===0){ insertTok({k:'neg'}); return; }
+    /* 지수는 값 하나짜리 칸 — 연산자는 지수 밖(기준선)으로 */
+    S.cursor=b.close+1;
+  }
   var prev=S.tokens[S.cursor-1];
   if(prev&&prev.k==='e10'&&prev.digits===''&&s==='−'){ prev.digits='-'; return; }
   if(prev&&prev.k==='op'){ prev.s=s; return; }
-  if(prev&&prev.k==='neg'){ prev.s=s; return; }
+  if(prev&&prev.k==='neg'){ prev.k='op'; prev.s=s; return; }
   insertTok(opTok(s));
 }
 
@@ -1238,47 +1368,56 @@ function setInd(id,on){ var e=document.getElementById(id); if(e) e.classList.tog
 
 function renderExpr(){
   var box=$('#expr');
-  var frag=document.createDocumentFragment();
-  function build(a,b){
+  function buildRange(a,b,inSup){
     var f=document.createDocumentFragment();
     var j=a;
     while(j<b){
-      if(j===S.cursor){ f.appendChild(cursorEl()); }
+      if(j===S.cursor){ f.appendChild(cursorEl(inSup)); }
       var t=S.tokens[j];
-      if(t.k==='fracOpen'){
-        var depth=0,sep=-1,end=-1,k;
-        for(k=j;k<b;k++){
-          var kk=S.tokens[k].k;
-          if(kk==='fracOpen') depth++;
-          else if(kk==='fracClose'){ depth--; if(depth===0){ end=k; break; } }
-          else if(kk==='fracSep'&&depth===1) sep=k;
+      var kind=OPEN_K[t.k];
+      if(kind){
+        var end=blockCloseAt(kind,j,b);
+        if(end<0){ f.appendChild(document.createTextNode(BLOCK_GLYPH[kind]||'')); j++; continue; }
+        var node;
+        if(kind==='frac'){
+          var sep=blockSepAt(kind,j,end);
+          node=el('span','fr');
+          var nel=el('span','frn'); nel.appendChild(buildRange(j+1,sep>=0?sep:end,false)); node.appendChild(nel);
+          var del=el('span','frd'); del.appendChild(buildRange(sep>=0?sep+1:end,end,false)); node.appendChild(del);
+        }else if(kind==='sup'){
+          node=el('sup','supx');
+          node.appendChild(buildRange(j+1,end,true));
+          if(end===j+1) node.appendChild(el('span','sbox empty'));
+        }else if(kind==='rad'){
+          node=el('span','rad');
+          var sg=el('span','rs'); sg.textContent=(t.s||'√'); node.appendChild(sg);
+          var bd=el('span','rb'); bd.appendChild(buildRange(j+1,end,false)); node.appendChild(bd);
+        }else{
+          var sep2=blockSepAt(kind,j,end);
+          node=el('span','rad rx');
+          var ix=el('span','rxi'); ix.appendChild(buildRange(j+1,sep2>=0?sep2:end,false)); node.appendChild(ix);
+          var sg2=el('span','rs'); sg2.textContent='√'; node.appendChild(sg2);
+          var bd2=el('span','rb'); bd2.appendChild(buildRange(sep2>=0?sep2+1:end,end,false)); node.appendChild(bd2);
         }
-        if(end<0){ f.appendChild(document.createTextNode('▭/▭')); j++; continue; }
-        var fr=el('span','fr');
-        var nEl=el('span','frn'); nEl.appendChild(build(j+1,sep>=0?sep:end));
-        fr.appendChild(nEl);
-        if(sep>=0){ var dEl=el('span','frd'); dEl.appendChild(build(sep+1,end)); fr.appendChild(dEl); }
-        f.appendChild(fr);
+        f.appendChild(node);
         j=end+1; continue;
       }
-      if(t.k==='fracSep'||t.k==='fracClose'){ j++; continue; }
+      if(CLOSE_K[t.k]||SEP_K[t.k]){ j++; continue; }
       var sp=el('span','tok');
       if(t.k==='e10'){
         sp.innerHTML='×10<sup>'+(t.digits?sup(t.digits):'<span class="box empty" style="border-color:currentColor"></span>')+'</sup>';
       }else if(t.k==='fn'){
         sp.appendChild(document.createTextNode(FN_TEXT[t.s]||t.s));
-        var missing=countMissing(t.s);
-        if(missing){ /* visual only */ }
       }else{
         sp.appendChild(document.createTextNode(tokText(t)));
       }
       f.appendChild(sp);
       j++;
     }
-    if(S.cursor===b) f.appendChild(cursorEl());
+    if(S.cursor===b) f.appendChild(cursorEl(inSup));
     return f;
   }
-  frag=build(0,S.tokens.length);
+  var frag=buildRange(0,S.tokens.length,false);
   box.innerHTML='';
   box.appendChild(frag);
   var host=$('#exprBox');
@@ -1290,7 +1429,7 @@ function renderExpr(){
   }
 }
 function countMissing(){return 0;}
-function cursorEl(){ var c=el('span','cur'); if(S.done) c.style.display='none'; return c; }
+function cursorEl(inSup){ var c=el('span','cur'+(inSup?' cursm':'')); if(S.done) c.style.display='none'; return c; }
 
 function renderResult(){
   var e=$('#result');
