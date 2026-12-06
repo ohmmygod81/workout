@@ -41,6 +41,9 @@ img{max-width:100%}
 .searchbox .ic{font-size:16px;color:var(--mut);flex:0 0 auto}
 .searchbox input{flex:1 1 auto;min-width:0;border:0;background:transparent;outline:0;font-size:16px;font-family:inherit;color:var(--ink);padding:0}
 .searchbox input::placeholder{color:#9CA3AF}
+.searchbox input::-webkit-search-cancel-button,
+.searchbox input::-webkit-search-decoration,
+.searchbox input::-webkit-search-results-button{-webkit-appearance:none;display:none}
 .searchbox .clr{flex:0 0 auto;border:0;background:#D1D5DB;color:#fff;width:22px;height:22px;border-radius:50%;
   font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
 .searchbox.has .clr{display:flex}
@@ -75,7 +78,7 @@ main{min-width:0;max-width:880px;padding-top:10px}
 .banner .bsub b{color:var(--blue);font-weight:800}
 
 /* ── PART ── */
-.part{scroll-margin-top:calc(var(--hdr) + env(safe-area-inset-top) + 12px)}
+.part{scroll-margin-top:calc(var(--hh, 150px) + 10px)}
 .phead{background:#fff;border:1px solid var(--line);border-left:7px solid var(--red);border-radius:16px;
   padding:20px 24px;margin-top:24px}
 .pkrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -190,10 +193,10 @@ figcaption{margin-top:7px;font-size:13px;line-height:1.55;color:var(--mut)}
   .chs li{font-size:17px}
   .step p{font-size:17px}
   .step .eq{font-size:18px}
-  .part{scroll-margin-top:calc(var(--hdr) + env(safe-area-inset-top) + 96px)}
+  .part{scroll-margin-top:calc(var(--hh, 150px) + 10px)}
 }
 @media (min-width:981px){
-  .part{scroll-margin-top:calc(var(--hdr) + env(safe-area-inset-top) + 14px)}
+  .part{scroll-margin-top:calc(var(--hh, 78px) + 10px)}
 }
 .topbtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
   width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);
@@ -2296,6 +2299,16 @@ figcaption{margin-top:7px;font-size:13px;line-height:1.55;color:var(--mut)}
 <script>
 (function(){
   var parts = [].slice.call(document.querySelectorAll('.part'));
+  var topbar = document.querySelector('.top');
+
+  /* 헤더 실제 높이 → PART 이동 시 제목이 가리지 않도록 */
+  function setHdr(){
+    var h = topbar ? topbar.offsetHeight : 0;
+    if (h) document.documentElement.style.setProperty('--hh', h + 'px');
+  }
+  setHdr();
+  window.addEventListener('resize', setHdr);
+  window.addEventListener('load', setHdr);
 
   /* ── 풀이 토글 (위임) ── */
   document.addEventListener('click', function(e){
@@ -2335,8 +2348,11 @@ figcaption{margin-top:7px;font-size:13px;line-height:1.55;color:var(--mut)}
       return {el: el, s: norm(el.textContent), box: el.closest('.block'), part: el.closest('.part')};
     });
   }
+  var wasEmpty = true;
   function run(){
     var raw = input.value, v = norm(raw);
+    var firstSearch = !!v && wasEmpty;
+    wasEmpty = !v;
     sbox.classList.toggle('has', !!raw);
     if (!v) {
       idx && idx.forEach(function(o){ o.el.style.display = ''; o.box && (o.box.style.display=''); o.part && (o.part.style.display=''); });
@@ -2360,6 +2376,14 @@ figcaption{margin-top:7px;font-size:13px;line-height:1.55;color:var(--mut)}
     sres.style.display='block';
     sres.textContent = '‘' + raw.trim() + '’ 검색 결과 ' + hits + '개';
     empty.style.display = hits ? 'none' : 'block';
+    if (firstSearch) {
+      var firstPart = parts.filter(function(p){ return p.style.display !== 'none'; })[0];
+      if (firstPart) setTimeout(function(){
+        setHdr();
+        var off = (topbar ? topbar.offsetHeight : 0) + 10;
+        window.scrollTo({ top: firstPart.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+      }, 80);
+    }
   }
   input.addEventListener('input', run);
   clr.addEventListener('click', function(){ input.value=''; run(); input.focus(); });
