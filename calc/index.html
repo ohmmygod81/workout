@@ -7,7 +7,7 @@
 <meta name="description" content="카시오 fx-570ES 공학용 계산기 웹 버전 — 복소수·극좌표·삼각함수·분수">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="fx-570ES">
 <meta name="theme-color" content="#171d26">
 <link rel="manifest" href="manifest.json">
@@ -601,7 +601,7 @@ function fmtReal(x, eng){
   }
   if(S.sci!=null) return sciStr(x,S.sci);
   var ax=Math.abs(x);
-  if(ax>=1e10||ax<1e-2) return sciStr(x,10);
+  if(ax>=1e10||ax<(S.norm===2?1e-9:1e-2)) return sciStr(x,10);
   var n=Number(x.toPrecision(10));
   var s=n.toString();
   if(s.indexOf('e')>=0) return sciStr(x,10);
@@ -796,6 +796,7 @@ var MODE_ITEMS=[['1','COMP'],['2','CMPLX'],['3','STAT'],['4','BASE-N'],['5','EQN
 var SETUP1=[['1','MthIO'],['2','LineIO'],['3','Deg'],['4','Rad'],['5','Gra'],['6','Fix'],['7','Sci'],['8','Norm']];
 var SETUP2=[['1','a b/c'],['2','d/c'],['3','CMPLX'],['4','STAT'],['5','Disp'],['6','◄CONT►']];
 var CMPLX_ITEMS=[['1','arg'],['2','Conjg'],['3','▶r∠θ'],['4','▶a+bi']];
+var CMPFMT_ITEMS=[['1','a+bi'],['2','r∠θ']];
 
 function openMode(){S.menu={kind:'mode'};}
 function openSetup(){S.menu={kind:'setup',page:0};}
@@ -811,6 +812,10 @@ function handleMenu(id){
   }
   if(m.stage==='confirm'){
     if(id==='EQ'){ applyReset(m.kind); }
+    return;
+  }
+  if(m.stage==='norm'){
+    if(id==='d1'||id==='d2'){ S.norm=parseInt(id.slice(1),10); S.menu=null; saveSettings(); }
     return;
   }
   if(m.stage==='digits'){
@@ -851,7 +856,7 @@ function selectMenu(m,k){
     }else{
       if(k===1){S.fracFmt='a b/c';S.menu=null;saveSettings();}
       else if(k===2){S.fracFmt='d/c';S.menu=null;saveSettings();}
-      else if(k===3){S.cmplxFmt='a+bi';S.menu=null;saveSettings();}
+      else if(k===3){S.menu={kind:'cmpfmt'};}
       else { S.menu=null; flash('이 계산기에서는 지원하지 않습니다'); }
     }
     return;
@@ -860,6 +865,13 @@ function selectMenu(m,k){
     if(k===1){m.stage='confirm';m.what='setup';}
     else if(k===2){m.stage='confirm';m.what='memory';}
     else if(k===3){m.stage='confirm';m.what='all';}
+    return;
+  }
+  if(m.kind==='cmpfmt'){
+    S.menu=null;
+    if(k===1) S.cmplxFmt='a+bi';
+    else if(k===2) S.cmplxFmt='r∠θ';
+    saveSettings();
     return;
   }
   if(m.kind==='cmplx'){
@@ -1271,6 +1283,7 @@ function renderMenu(){
   else if(k==='setup') html=S.menu.page===0?rows(SETUP1,4):rows(SETUP2,3);
   else if(k==='clr') html=rows([['1','Setup'],['2','Memory'],['3','All']],3);
   else if(k==='cmplx') html=rows(CMPLX_ITEMS,2);
+  else if(k==='cmpfmt') html=rows(CMPFMT_ITEMS,2);
   if(S.menu.stage==='confirm'){
     var t=S.menu.what==='setup'?'Reset Setup?':(S.menu.what==='memory'?'Reset Memory?':'Reset All?');
     html='<div class="confirm">'+t+'<br>[=]:Yes&nbsp;&nbsp;&nbsp;[AC]:Cancel</div>';
