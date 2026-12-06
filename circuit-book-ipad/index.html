@@ -347,11 +347,11 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
 .chs li[data-i]:hover{background:#F8FAFC}
 .qcard.answered .chs li[data-i]{cursor:default}
 .qcard.answered .chs li[data-i]:hover{background:transparent}
-.chs li.is-correct{background:var(--greenbg);border-color:#6EE7B7}
-.chs li.is-correct .no{color:var(--green)}
-.chs li.is-wrong{background:var(--redbg);border-color:#FCA5A5}
-.chs li.is-wrong .no{color:var(--red)}
-.chs li.is-wrong .tx{color:#991B1B}
+.qcard.answered .chs li.is-correct{background:var(--greenbg);border-color:#6EE7B7}
+.qcard.answered .chs li.is-correct .no{color:var(--green)}
+.qcard.answered .chs li.is-wrong{background:var(--redbg);border-color:#FCA5A5}
+.qcard.answered .chs li.is-wrong .no{color:var(--red)}
+.qcard.answered .chs li.is-wrong .tx{color:#991B1B}
 .qcard.answered .chs li.is-correct::after{content:'✓';margin-left:auto;font-weight:900;color:var(--green);font-size:17px;flex:0 0 auto}
 .qcard.answered .chs li.is-wrong::after{content:'✕';margin-left:auto;font-weight:900;color:var(--red);font-size:17px;flex:0 0 auto}
 
@@ -380,7 +380,34 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
   .pn b{font-size:16.5px}
   .pn i{font-size:10px}
 }
-@media print{.prog,.qact,.starbtn,.toast{display:none !important}}
+@media print{.prog,.qact,.starbtn,.toast,.ytm{display:none !important}}
+
+/* ══════════ 유튜브 풀이영상 — 교재 화면 안 플레이어 ══════════ */
+.ytm{position:fixed;inset:0;z-index:999;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(8,12,20,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:0}
+.ytm.on{display:flex}
+.ytm-panel{width:100%;max-width:820px;background:#0F1115;border-radius:16px 16px 0 0;
+  box-shadow:0 -12px 34px rgba(0,0,0,.42);overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.ytm-bar{display:flex;align-items:center;gap:9px;padding:10px 11px 10px 15px;color:#fff}
+.ytm-t{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#F8FAFC;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytm-ext{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#CBD5E1;text-decoration:none;background:#1A2029;
+  border:1px solid #334155;border-radius:8px;padding:6px 9px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ytm-ext:active{background:#243044}
+.ytm-x{flex:0 0 auto;width:32px;height:32px;padding:0;border:0;border-radius:9px;background:#1F2937;color:#fff;
+  font-family:inherit;font-size:14px;font-weight:900;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.ytm-x:active{background:#374151}
+.ytm-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.ytm-stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
+html.ytlock,html.ytlock body{overflow:hidden}
+@media (min-width:760px){
+  .ytm{align-items:center;padding:24px}
+  .ytm-panel{border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .ytm-bar{padding:11px 13px 11px 16px}
+  .ytm-t{font-size:14.5px}
+}
+@media print{.ytm{display:none !important}}
 </style>
 </head>
 <body>
@@ -4774,7 +4801,7 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     var lis = c.querySelectorAll('.chs li');
     for (var i = 0; i < lis.length; i++) {
       var n = +lis[i].dataset.i;
-      lis[i].classList.toggle('is-correct', n === ans);
+      lis[i].classList.toggle('is-correct', !!a && n === ans);
       lis[i].classList.toggle('is-wrong', !!a && n === a && a !== ans);
       lis[i].classList.toggle('picked', n === a);
       lis[i].setAttribute('aria-pressed', n === a ? 'true' : 'false');
@@ -4796,6 +4823,7 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     var act = c.querySelector('.qact'), vr = c.querySelector('.vres'), wc = c.querySelector('.wclear');
     if (act) {
       act.hidden = !a;
+      if (!a && vr) { vr.className = 'vres'; vr.textContent = ''; }
       if (a) {
         vr.className = 'vres ' + (a === ans ? 'ok' : 'no');
         vr.textContent = a === ans ? '✓ 정답!' : '✗ 오답 · 정답은 ' + CIR[ans - 1];
@@ -5116,6 +5144,128 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
   }
   try { window.__cbsync = { state: S, get net() { return SY; } }; } catch (e) { }   /* 점검용(읽기 전용) */
 
+  /* ── 유튜브 풀이영상 — 교재 화면 안 플레이어 ────────
+     iOS는 YouTube 앱이 같은 영상의 마지막 재생 위치를 기억해 t= 를 무시한다.
+     그래서 타임스탬프 링크는 앱으로 넘기지 않고 embed 플레이어를 매번 새로 띄운다. */
+  var YT = { box: null, stage: null, ifr: null, ttl: null, ext: null, last: 0 };
+
+  function ytSec(st) {
+    st = (st || '').replace(/\s+/g, '').toLowerCase();
+    if (!st) return 0;
+    if (/^\d+$/.test(st)) return +st;
+    var m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(st);
+    if (!m) return 0;
+    return (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + (+(m[3] || 0));
+  }
+
+  function ytParse(href) {
+    try {
+      var u = new URL(href, location.href);
+      var host = u.hostname.replace(/^www\./, '');
+      if (host !== 'youtube.com' && host !== 'm.youtube.com' && host !== 'youtu.be') return null;
+      var v = u.searchParams.get('v') || '';
+      if (!v && host === 'youtu.be') v = u.pathname.replace(/^\/+/, '').split('/')[0];
+      if (!/^[A-Za-z0-9_-]{11}$/.test(v)) return null;
+      var raw = u.searchParams.get('t') || u.searchParams.get('start') || '';
+      return { v: v, sec: ytSec(raw), ts: !!raw };
+    } catch (e) { return null; }
+  }
+
+  function ytFmt(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var out = h ? h + ':' + pad(m) : String(m);
+    return out + ':' + pad(s);
+  }
+
+  function ytBuild() {
+    if (YT.box) return YT.box;
+    var box = document.createElement('div');
+    box.className = 'ytm';
+    box.id = 'ytm';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', '유튜브 풀이영상');
+    box.innerHTML =
+      '<div class="ytm-panel" role="document">' +
+        '<div class="ytm-bar">' +
+          '<span class="ytm-t">유튜브 풀이영상</span>' +
+          '<a class="ytm-ext" href="#" target="_blank" rel="noopener">YouTube 앱에서 열기</a>' +
+          '<button class="ytm-x" type="button" aria-label="닫기">✕</button>' +
+        '</div>' +
+        '<div class="ytm-stage"></div>' +
+      '</div>';
+    document.body.appendChild(box);
+    YT.box = box;
+    YT.stage = box.querySelector('.ytm-stage');
+    YT.ttl = box.querySelector('.ytm-t');
+    YT.ext = box.querySelector('.ytm-ext');
+    box.addEventListener('click', function (e) {
+      if (e.target === box || (e.target.closest && e.target.closest('.ytm-x'))) { e.preventDefault(); ytClose(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && YT.box && YT.box.classList.contains('on')) ytClose();
+    });
+    return box;
+  }
+
+  function ytClose() {
+    if (!YT.box) return;
+    YT.stage.innerHTML = '';              /* iframe을 걷어 소리가 남지 않게 */
+    YT.ifr = null;
+    YT.box.classList.remove('on');
+    document.documentElement.classList.remove('ytlock');
+    if (YT.last) { YT.last.focus({ preventScroll: true }); YT.last = null; }
+  }
+
+  function ytOpen(y) {
+    /* 제목 — 링크가 속한 문제 번호 + 시작 시각 */
+    var href = y.link.getAttribute('href');
+    var card = y.link.closest('.qcard');
+    var title;
+    if (card) {
+      var idxnum = (card.querySelector('.qno') || {}).firstChild;
+      title = '문제 ' + ((idxnum && idxnum.textContent) || '').replace(/[^0-9]/g, '') + ' · ' + ytFmt(y.sec);
+    } else if (y.link.classList.contains('mainlec')) {
+      title = '이 PART 유튜브 강의 · ' + ytFmt(y.sec);
+    } else if (y.link.classList.contains('lec')) {
+      title = '영상 구간 · ' + ytFmt(y.sec);
+    } else {
+      var t2 = (y.link.textContent || '').replace(/\s+/g, ' ').trim();
+      title = (t2 || '유튜브 풀이영상') + ' · ' + ytFmt(y.sec);
+    }
+    ytBuild();
+    YT.last = y.link;
+    YT.ttl.textContent = title;
+    YT.ext.href = href;
+    YT.stage.innerHTML = '';                       /* 매번 새 iframe → start= 초부터 새로 재생 */
+    var f = document.createElement('iframe');
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.title = title;
+    f.src = 'https://www.youtube.com/embed/' + y.v +
+      '?start=' + y.sec + '&autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    YT.stage.appendChild(f);
+    YT.ifr = f;
+    YT.box.classList.add('on');
+    document.documentElement.classList.add('ytlock');
+    var x = YT.box.querySelector('.ytm-x');
+    if (x) x.focus({ preventScroll: true });
+  }
+
+  function ytHit(t) {
+    var a = t.closest && t.closest('a[href]');
+    if (!a) return null;
+    if (!(a.classList.contains('qsrc') || a.classList.contains('vlink') ||
+          a.classList.contains('lec') || a.classList.contains('mainlec'))) return null;
+    var y = ytParse(a.getAttribute('href'));
+    if (!y || !y.ts) return null;                  /* 타임스탬프 링크만 화면 안에서 */
+    y.link = a;
+    return y;
+  }
+
   /* ── 헤더 높이 · 목차 · 맨 위로 · 계산기 ───────────── */
   function setHdr() {
     var h = topbar ? topbar.offsetHeight : 0;
@@ -5150,6 +5300,10 @@ figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+        var yy = ytHit(t);
+        if (yy) { e.preventDefault(); ytOpen(yy); return; }
+      }
       var fb = t.closest('.fchips button');
       if (fb) { F = fb.dataset.f; refresh(); return; }
       if (t.closest('#newround')) { newRound(); return; }
