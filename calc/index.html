@@ -23,6 +23,7 @@
     --muted:#8E8E93;
     --line:#E4E4EA;
     --charcoal:#2C2C2E;
+    --frame:#3A3A3C;
     --syskey:#E5E7EB;
     --blue:#007AFF;
     --blueDeep:#0057D9;
@@ -42,14 +43,15 @@
     padding:calc(var(--sat,0px) + 4px) 0 calc(var(--sab,0px) + 4px);
     background:#E6E8EE;overflow:hidden}
   /* 아이패드·교재 패널에서는 떠 있는 카드 한 장, 아이폰에서는 화면과 한 몸 */
-  #device{width:393px;height:var(--devH);flex:none;padding:8px;border-radius:28px;
+  #device{width:393px;height:var(--devH);flex:none;padding:5px;border-radius:26px;
+    border:4px solid var(--frame);overflow:hidden;
     --devH:748px;
     --labH:20px;--labFs:14px;--labLs:-.85px;--xsFs:12px;--hlFs:14px;
     --keysGap:4px;--rowGap:6px;--n5Gap:6px;
     --fsFn:17px;--fsNum:25px;--fsOrange:17px;--fsSys:14px;--fsFg:15.5px;--fsSm:14px;
     --padMax:92px;--keyR:13px;
     background:var(--bg);
-    box-shadow:0 20px 48px rgba(16,24,40,.12),0 2px 8px rgba(16,24,40,.05),inset 0 0 0 1px rgba(15,23,42,.05);
+    box-shadow:0 20px 48px rgba(16,24,40,.14),0 2px 8px rgba(16,24,40,.06),inset 0 0 0 1px rgba(255,255,255,.06);
     transform-origin:center center}
   /* 깔끔한 밝은 단색 바탕 — 글자 대비 극대화 */
   #calc{width:100%;height:100%;border-radius:22px;padding:4px 12px 8px;display:flex;flex-direction:column;
@@ -61,9 +63,9 @@
      케이스 없이 화면 전체를 한 면으로 채운다: 위는 상태바 바로 아래,
      아래는 홈 인디케이터 영역까지 이어지되 마지막 키 줄은 홈 바 위로 띄운다. */
   html.tall #stage{align-items:stretch;padding:calc(var(--sat,0px) + 2px) 0 0;background:var(--bg)}
-  html.tall #device{--devH:auto;width:393px;margin:0 auto;padding:0;border-radius:0;box-shadow:none}
+  html.tall #device{--devH:auto;width:393px;margin:0 auto;padding:0;border-radius:26px;box-shadow:none}
   html:not(.tall) #calc{padding-left:8px;padding-right:8px}
-  html.tall #calc{border-radius:0;padding:4px 12px calc(max(var(--sab,0px),8px) + 2px)}
+  html.tall #calc{border-radius:22px;padding:4px 12px calc(max(var(--sab,0px),8px) + 2px)}
 
   /* ---------- header ---------- */
   header{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;position:relative;z-index:1}
