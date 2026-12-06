@@ -17,54 +17,45 @@
   :root{
     --sat:env(safe-area-inset-top,0px);
     --sab:env(safe-area-inset-bottom,0px);
-    --ink:#0f1f1a;
-    --metal-hi:#f7f8f9;
-    --metal:#e2e4e7;
-    --metal-mid:#c9cdd3;
-    --metal-lo:#b0b5bd;
-    --shift:#b45309;
-    --alpha:#dc2626;
-    --base:#0284c7;
-    --sys-lab:#2b3138;
-    --key-b:#3a3b40;
-    --num-b:#fdfbf4;
-    --orange:#ee8f24;
+    --ink:#0b1f19;
+    --paper:#F8FAFC;
+    --shift:#B45309;
+    --alpha:#DC2626;
+    --base:#0369A1;
+    --sys-lab:#111827;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0;overflow:hidden;background:#e7e9ec;
+  html,body{height:100%;margin:0;overflow:hidden;background:#E8ECF2;
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Liberation Sans",Arial,sans-serif;
     -webkit-user-select:none;user-select:none;touch-action:manipulation}
   /* 홈 화면 앱·브라우저 어느 쪽에서도 상단 상태바·하단 홈인디케이터를 침범하지 않음 */
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
-    padding:calc(var(--sat,0px) + 4px) 4px calc(var(--sab,0px) + 4px);
-    background:radial-gradient(120% 90% at 50% 0%,#f5f6f8 0%,#e7e9ec 55%,#d7dade 100%);overflow:hidden}
-  /* 남색 보호 케이스가 좌우·아래로 감싸는 은색 메탈 본체 */
-  #device{width:393px;height:800px;flex:none;padding:2px 9px 16px;border-radius:38px;
-    background:linear-gradient(165deg,#414a72 0%,#2b3150 42%,#1a1f38 100%);
-    box-shadow:0 20px 42px rgba(20,24,40,.42),0 4px 10px rgba(20,24,40,.3),inset 0 1px 0 rgba(255,255,255,.2);
+    padding:calc(var(--sat,0px) + 4px) 0 calc(var(--sab,0px) + 4px);
+    background:#E8ECF2;overflow:hidden}
+  /* 남색 보호 케이스 — 두께를 줄여 버튼 공간을 넓힘 */
+  #device{width:393px;height:748px;flex:none;padding:2px 8px 12px;border-radius:32px;
+    background:linear-gradient(165deg,#414a75 0%,#2a3050 42%,#171d35 100%);
+    box-shadow:0 14px 30px rgba(20,24,40,.30),0 3px 8px rgba(20,24,40,.22),inset 0 1px 0 rgba(255,255,255,.22);
     transform-origin:center center}
-  #calc{width:100%;height:100%;border-radius:26px;padding:8px 9px 10px;display:flex;flex-direction:column;
-    background:
-      repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.012) 1px 3px,rgba(255,255,255,0) 3px 4px),
-      linear-gradient(168deg,#e9ebee 0%,#dbdee3 12%,#cbd0d6 38%,#bcc1c8 64%,#afb4bc 86%,#a4aab2 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -3px 9px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.28);
+  /* 깨끗한 밝은 단색 바탕 — 글자 대비 극대화 */
+  #calc{width:100%;height:100%;border-radius:24px;padding:6px 8px 8px;display:flex;flex-direction:column;
+    background:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(15,23,42,.07),inset 0 1px 0 #fff;
     position:relative;overflow:hidden}
-  #calc::after{content:"";position:absolute;left:0;right:0;top:0;height:18%;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
 
   /* ---------- header ---------- */
-  header{display:flex;align-items:baseline;justify-content:space-between;padding:2px 5px 0;position:relative;z-index:1}
-  .brand{font-family:"Liberation Sans",Arial,Helvetica,sans-serif;font-weight:900;font-size:15.5px;letter-spacing:2.6px;color:#23272d}
-  .model{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:700;font-size:13px;color:#24282e;letter-spacing:0}
-  .displayname{text-align:center;font-style:italic;font-weight:800;font-size:9.5px;letter-spacing:2.2px;color:#0e7b82;margin:2px 0 0;position:relative;z-index:1}
+  header{display:flex;align-items:baseline;justify-content:space-between;padding:1px 4px 0;position:relative;z-index:1}
+  .brand{font-family:"Liberation Sans",Arial,Helvetica,sans-serif;font-weight:900;font-size:16px;letter-spacing:2.8px;color:#1f2937}
+  .model{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:700;font-size:13.5px;color:#1f2937;letter-spacing:0}
+  .displayname{text-align:center;font-style:italic;font-weight:800;font-size:9.5px;letter-spacing:2.2px;color:#0e7b82;margin:1px 0 0;position:relative;z-index:1}
 
   /* ---------- LCD ---------- */
-  #lcdWrap{margin-top:6px;padding:4px 6px 6px;border-radius:8px;position:relative;z-index:1;
-    background:linear-gradient(180deg,#a9afb7 0%,#81878f 28%,#5c626c 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(0,0,0,.14)}
-  #lcd{position:relative;height:118px;border-radius:2px;padding:3px 6px 6px;display:flex;flex-direction:column;
-    color:var(--ink);background:linear-gradient(180deg,#c4dad6 0%,#b3cfca 32%,#a3c3bd 68%,#97b9b2 100%);
-    box-shadow:inset 0 0 0 1px rgba(18,42,36,.42),inset 0 2px 7px rgba(18,42,36,.2);
+  #lcdWrap{margin-top:4px;padding:4px 5px 5px;border-radius:8px;position:relative;z-index:1;
+    background:linear-gradient(180deg,#b4bac2 0%,#8c929a 30%,#676d77 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.12)}
+  #lcd{position:relative;height:102px;border-radius:2px;padding:3px 6px 5px;display:flex;flex-direction:column;
+    color:var(--ink);background:linear-gradient(180deg,#c6dcd8 0%,#b5d1cc 32%,#a5c5bf 68%,#99bbb4 100%);
+    box-shadow:inset 0 0 0 1px rgba(18,42,36,.42),inset 0 2px 7px rgba(18,42,36,.18);
     font-family:"CalcLCD","SF Mono",Menlo,"Noto Sans Mono CJK KR",Consolas,monospace;overflow:hidden}
   #lcd::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;pointer-events:none;z-index:2;
     background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0))}
@@ -77,15 +68,15 @@
   #ind span{opacity:0;transition:opacity .06s}
   #ind span.on{opacity:1}
   #ind span.h{font-size:8px}
-  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
   #exprBox::-webkit-scrollbar{display:none}
   #expr{display:inline-flex;align-items:flex-end;vertical-align:top;white-space:nowrap;font-size:19px;line-height:1.2;letter-spacing:.2px;min-height:23px;padding-right:2px}
   .tok{white-space:pre}
-  .cur{display:inline-block;width:2px;height:19px;background:#1b241d;margin:0 .6px;transform:translateY(3px);animation:blink 1.05s steps(1,end) infinite}
+  .cur{display:inline-block;width:2px;height:18px;background:#1b241d;margin:0 .6px;transform:translateY(3px);animation:blink 1.05s steps(1,end) infinite}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:1}} /* solid like the real cursor */
-  #result{height:40px;min-height:40px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:29px;line-height:34px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;font-weight:500}
-  #result.small{font-size:21px;line-height:34px}
-  #result.tiny{font-size:17px;line-height:34px}
+  #result{height:38px;min-height:38px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:29px;line-height:32px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;font-weight:500}
+  #result.small{font-size:21px;line-height:32px}
+  #result.tiny{font-size:17px;line-height:32px}
   #result.err{font-size:20px}
   #result .fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 1px;font-size:.56em;line-height:1.02}
   #result .fr .frn{border-bottom:1.6px solid var(--ink);padding:0 2px 1px}
@@ -105,51 +96,53 @@
   #lcd.poweroff > *{visibility:hidden}
 
   /* ---------- keypad ---------- */
-  #keys{flex:1;display:flex;flex-direction:column;gap:3px;margin-top:5px;min-height:0;position:relative;z-index:1}
+  #keys{flex:1;display:flex;flex-direction:column;gap:3px;margin-top:4px;min-height:0;position:relative;z-index:1}
   .row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;flex:1;min-height:0}
   .row.n5{grid-template-columns:repeat(5,1fr);gap:5px}
   .cell{display:flex;flex-direction:column;min-width:0;min-height:0}
   .cell.empty{visibility:hidden}
-  /* 버튼 위 보조 라벨 — 은색 본체에서도 크고 또렷하게 */
-  .lab{height:13px;line-height:13px;font-size:9.3px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;
-    letter-spacing:-.2px;color:var(--shift);text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.7);padding:0 1px;position:relative;z-index:2}
+  /* 버튼 위 보조 라벨 — 밝은 단색 바탕에서 가장 크고 또렷하게 */
+  .lab{height:16.5px;line-height:16.5px;font-size:12px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;
+    letter-spacing:-.45px;color:var(--shift);padding:0;position:relative;z-index:2}
+  .lab span+span{margin-left:3px}
   .lab .s{color:var(--shift)}
   .lab .r{color:var(--alpha)}
   .lab .n{color:var(--base)}
-  .lab .k{color:var(--sys-lab);text-shadow:0 1px 0 rgba(255,255,255,.85)}
-  .lab .xs{font-size:8.2px;letter-spacing:-.3px}
-  .lab .hl{font-size:10.2px;letter-spacing:-.2px}
-  .lab sup{font-size:.74em;line-height:0;vertical-align:baseline;position:relative;top:-.3em;font-weight:800}
-  .key{flex:1;border:0;border-radius:999px;background:linear-gradient(180deg,#4c4d52 0%,#333438 46%,#1f2024 100%);color:#f6f7f9;
-    font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;justify-content:center;
+  .lab .k{color:var(--sys-lab)}
+  .lab .xs{font-size:10.8px;letter-spacing:-.6px}
+  .lab .hl{font-size:13px;letter-spacing:-.3px}
+  .lab sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:-.34em;font-weight:800;margin-left:0}
+  .lab .xs sup{font-size:.78em}
+  .key{flex:1;border:0;border-radius:10px;background:linear-gradient(180deg,#4c4d52 0%,#333438 46%,#1f2024 100%);color:#f8fafc;
+    font-family:inherit;font-size:16px;font-weight:800;letter-spacing:0;display:flex;align-items:center;justify-content:center;
     padding:0 2px;min-width:0;min-height:0;position:relative;
-    box-shadow:0 2.5px 0 #121316,0 4px 6px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .04s,box-shadow .04s,filter .04s}
+    box-shadow:0 2.5px 0 #121316,0 3px 5px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .04s,box-shadow .04s,filter .04s}
   .key:active,.key.press{transform:translateY(1.8px);box-shadow:0 0 0 #121316,inset 0 1px 0 rgba(255,255,255,.1);filter:brightness(.93)}
-  .key.num{background:linear-gradient(180deg,#fffefa 0%,#f7f4ea 46%,#e5e0d1 100%);color:#1f242b;font-size:20px;font-weight:600;
-    border-radius:999px;box-shadow:0 2.5px 0 #a8a294,0 4px 6px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+  .key.num{background:linear-gradient(180deg,#fffefa 0%,#f8f5ec 46%,#e9e4d6 100%);color:#111827;font-size:24px;font-weight:700;
+    border-radius:10px;box-shadow:0 2.5px 0 #a8a294,0 3px 5px rgba(0,0,0,.16),inset 0 1px 0 #fff}
   .key.num:active{box-shadow:0 0 0 #a8a294}
-  .key.orange{background:linear-gradient(180deg,#f9b44e 0%,#ef9127 46%,#d97413 100%);color:#2a1708;font-size:11.5px;font-weight:800;letter-spacing:.3px;
-    box-shadow:0 2.5px 0 #92490d,0 4px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.45)}
-  .key.sys{background:linear-gradient(180deg,#c3c7d3 0%,#a7adbb 46%,#868d9c 100%);color:#242b3a;font-size:10px;font-weight:800;letter-spacing:.3px;
-    box-shadow:0 2.5px 0 #575d6c,0 4px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6)}
-  .key .sm{font-size:10px;letter-spacing:0}
+  .key.orange{background:linear-gradient(180deg,#f9b44e 0%,#ef9127 46%,#d97413 100%);color:#241203;font-size:15.5px;font-weight:800;letter-spacing:.3px;
+    box-shadow:0 2.5px 0 #92490d,0 3px 5px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+  .key.sys{background:linear-gradient(180deg,#d5d9e2 0%,#bcc2ce 46%,#9aa1b0 100%);color:#111827;font-size:13px;font-weight:800;letter-spacing:.3px;
+    box-shadow:0 2.5px 0 #575d6c,0 3px 5px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.6)}
+  .key .sm{font-size:13px;letter-spacing:0}
   .key sup{font-size:.62em;top:-.5em;font-weight:700}
   .key .fx{font-style:italic;font-weight:700}
-  .key .inv{font-size:10.5px}
-  .fg{display:flex;flex-direction:column;line-height:.62;font-size:12.5px;align-items:center}
-  .fg .fn{border-bottom:1.6px solid currentColor;padding:0 3px 1px}
+  .key .inv{font-size:13px}
+  .fg{display:flex;flex-direction:column;line-height:.62;font-size:14.5px;align-items:center}
+  .fg .fn{border-bottom:1.6px solid currentColor;padding:0 4px 1px}
   .fg .fd{padding-top:1px}
 
   .dpadCell{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;grid-column:span 2}
-  .pad{height:100%;aspect-ratio:1/1;max-width:88px;border-radius:50%;position:relative;display:grid;
-    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
-    background:radial-gradient(circle at 36% 26%,#adb4c4 0%,#929aad 38%,#737b8f 72%,#5c6478 100%);
-    box-shadow:0 3px 0 #3b4252,0 5px 9px rgba(0,0,0,.3),inset 0 1px 2px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.22)}
-  .pad .rl{grid-area:2/2/3/3;display:flex;align-items:center;justify-content:center;font-size:6.4px;letter-spacing:.3px;color:#262d3e;font-weight:800}
-  .pad button{background:none;border:0;color:#2a3143;font-size:11px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .pad{height:100%;aspect-ratio:1/1;max-width:86px;border-radius:50%;position:relative;display:grid;
+    grid-template-columns:1fr 1.45fr 1fr;grid-template-rows:1fr 1.3fr 1fr;
+    background:radial-gradient(circle at 36% 26%,#b6bccb 0%,#9aa2b4 38%,#7b8397 72%,#636b7f 100%);
+    box-shadow:0 3px 0 #3b4252,0 4px 8px rgba(0,0,0,.26),inset 0 1px 2px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.18)}
+  .pad .rl{grid-area:2/2/3/3;display:flex;align-items:center;justify-content:center;font-size:7.4px;letter-spacing:.1px;color:#1f2536;font-weight:800;white-space:nowrap}
+  .pad button{background:none;border:0;color:#1f2536;font-size:12px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;font-weight:800}
   .pad button:active{filter:brightness(.8)}
   .pad .u{grid-area:1/2/2/3}.pad .d{grid-area:3/2/4/3}.pad .l{grid-area:2/1/3/2}.pad .r{grid-area:2/3/3/4}
-  .pad .arrow{font-size:11px;transform:scaleY(.85)}
+  .pad .arrow{font-size:12px;transform:scaleY(.88)}
 </style>
 </head>
 <body>
@@ -1549,8 +1542,8 @@ function fit(){
   var w=stage.clientWidth-padL-padR;
   var h=stage.clientHeight-padT-padB;
   if(!(w>0)) w=(window.innerWidth||393)-padL-padR;
-  if(!(h>0)) h=(window.innerHeight||800)-padT-padB;
-  var s=Math.min(w/393, h/800, 440/393);
+  if(!(h>0)) h=(window.innerHeight||748)-padT-padB;
+  var s=Math.min(w/393, h/748, 440/393);
   if(!(s>0)) s=1;
   dev.style.transform='scale('+s+')';
 }
