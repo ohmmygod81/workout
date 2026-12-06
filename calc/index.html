@@ -52,7 +52,7 @@
   /* ---------- 세로 여유 모드 (아이폰 단독 앱·브라우저) ----------
      스크롤 없이 화면 가용 높이를 그대로 채운다(393×~755).
      남는 높이는 전부 키 높이·행 간격·부가기능 라벨에 넣는다. */
-  html.tall #stage{align-items:center;overflow:hidden;padding:calc(var(--sat,0px) + 2px) 0 calc(var(--sab,0px) + 4px)}
+  html.tall #stage{align-items:center;overflow:hidden;padding:calc(var(--sat,0px) + 2px) 0 calc(var(--sab,0px) + 2px)}
   html.tall #device{--devH:auto;width:393px;margin:0 auto}
 
   /* ---------- header ---------- */
@@ -1679,19 +1679,36 @@ function applyMode(){
   return tall;
 }
 
-/* env() 가 0으로 나오는 standalone(검은 상태바 위로 본체가 올라가는 경우)에서도
-   상단 로고·하단 0 .= 키가 잘리지 않도록 안전 여백을 보장한다. */
+/* 안전 여백 계산.
+   iOS 단독 앱에서 상태바를 '이미 잘라낸 뷰포트'인지 화면 기하로 판별한다.
+     gap = screen.height - innerHeight  (시스템이 이미 비켜준 높이)
+   · gap < 40  : 뷰포트가 상태바까지 덮음 → 상태바·홈바가 본문 위에 겹치므로 안전 여백을 준다.
+   · gap >= 40 : iOS가 상태바(59)를 이미 제외하고 뷰포트를 내려줌 → 상단 여백은 반드시 0.
+                 여기에 59px를 또 더하면 시계 아래에 빈 띠가 생기는 '이중 여백'이 된다.
+   하단도 같은 원리로, 뷰포트가 홈 인디케이터 위까지 덮고 있을 때만 그 높이만큼 비운다. */
 function applyInsets(){
   var top=readEnvInset('top'), bottom=readEnvInset('bottom');
   var standalone=isStandalone();
-  var narrow=window.innerWidth<700;
+  var narrow=(window.innerWidth||0)<700;
+  var barH=narrow?59:24, homeH=narrow?34:20;
   if(standalone){
-    var full=Math.max(window.screen?window.screen.height:0, window.innerHeight||0);
-    var gap=full-(window.innerHeight||0);
-    var cover=gap<60;   /* 뷰포트가 화면 전체를 덮고 있으면 상태바·홈바가 본문 위에 겹침 */
-    if(cover){
-      if(top<1) top = narrow?59:24;
-      if(bottom<1) bottom = narrow?34:20;
+    var winH=window.innerHeight||0;
+    var full=Math.max(window.screen?window.screen.height:0, winH);
+    var gap=full-winH;
+    if(gap<40){
+      /* 뷰포트가 상태바 위로 올라가 있는 경우에만 최소 안전 여백 보장 */
+      if(top<1) top=barH;
+      if(bottom<1) bottom=homeH;
+    }else{
+      /* iOS가 이미 상태바를 제외했다 → 중복 상단 여백 금지 */
+      top=0;
+      if(gap<barH+8){
+        /* 상태바만 제외된 뷰포트: 아래는 아직 홈 인디케이터 위까지 덮고 있음 */
+        if(bottom<1) bottom=homeH;
+      }else{
+        /* 상태바·홈바 모두 제외된 뷰포트 */
+        bottom=0;
+      }
     }
   }
   /* 안전 여백이 화면을 지나치게 잡아먹는 경우를 막는 상한 */
