@@ -61,6 +61,8 @@
     --keysGap:4px;--rowGap:6px;--n5Gap:6px;
     --fsFn:17px;--fsNum:25px;--fsOrange:17px;--fsSys:14px;--fsFg:15.5px;--fsSm:14px;
     --padMax:92px;--keyR:13px;
+    /* 액정 높이와 수식·결과 글자 크기 (노안 대응 — 아이폰 세로에서는 더 키운다) */
+    --lcdH:118px;--exFs:22px;--resFs:30px;--resLH:35px;
     background:var(--bg);
     box-shadow:0 20px 48px rgba(16,24,40,.14),0 2px 8px rgba(16,24,40,.06),inset 0 0 0 1px rgba(255,255,255,.06);
     transform-origin:center center}
@@ -83,6 +85,11 @@
   html.tall #stage{align-items:stretch;padding:calc(var(--sat,0px) + 2px) 0 0;background:var(--bg)}
   html.tall #device{--devH:auto;width:393px;margin:0 auto;padding:0;border-radius:26px;box-shadow:none;
     display:flex;flex-direction:column;min-height:0;
+    /* 아이폰 세로: 화면 높이에 맞춰 액정을 96 → 최대 134px까지 키운다.
+       작은 아이폰(667px)에서는 15.7vh≈105px로 줄어 키패드가 눌리지 않는다. */
+    --lcdH:clamp(100px,15.7vh,134px);
+    --exFs:clamp(22px,4vh,34px);
+    --resFs:clamp(27px,3.9vh,33px);--resLH:calc(var(--resFs) * 1.12);
     border-bottom:none;border-bottom-left-radius:55px;border-bottom-right-radius:55px}
   html:not(.tall) #calc{padding-left:8px;padding-right:8px}
   /* 무대가 남긴 높이를 본체가 그대로 받는다(늘어남) → 상태바·홈바 여백이 늦게 잡혀도
@@ -90,18 +97,18 @@
   html.tall #calc{height:auto;flex:1 1 auto;min-height:0;
     border-bottom-left-radius:52px;border-bottom-right-radius:52px;
     /* 마지막 키 줄은 홈 인디케이터 바로 위 28px(홈바가 없는 뷰포트에서는 24px)에 둔다 */
-    padding:4px 12px max(24px, calc(var(--sab,0px) - 6px))}
+    padding:3px 12px max(24px, calc(var(--sab,0px) - 6px))}
 
   /* ---------- header ---------- */
   header{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;position:relative;z-index:1}
   .brand{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
     font-weight:800;font-size:12px;letter-spacing:2.6px;color:var(--ink2)}
   .model{font-weight:650;font-size:11.5px;color:var(--muted);letter-spacing:.1px}
-  .displayname{text-align:center;font-weight:700;font-size:9px;letter-spacing:2px;color:#AEAEB2;margin:1px 0 0;position:relative;z-index:1}
+  .displayname{text-align:center;font-weight:700;font-size:9px;letter-spacing:2px;color:#AEAEB2;margin:0;position:relative;z-index:1;line-height:1.05}
 
   /* ---------- LCD ---------- */
-  #lcdWrap{margin-top:6px;padding:0;border-radius:18px;position:relative;z-index:1}
-  #lcd{position:relative;height:96px;border-radius:18px;padding:6px 14px 6px;display:flex;flex-direction:column;
+  #lcdWrap{margin-top:5px;padding:0;border-radius:18px;position:relative;z-index:1}
+  #lcd{position:relative;height:var(--lcdH);border-radius:18px;padding:6px 14px 6px;display:flex;flex-direction:column;
     color:var(--ink);background:var(--lcd);
     /* 액정 경계: 바탕(#F2F2F7)과 초록 액정 사이를 얇게 끊어 주는 1.5px 선 + 은은한 안쪽 그림자 */
     box-shadow:0 1px 2px rgba(16,24,40,.07),inset 0 1px 3px rgba(0,0,0,.08),inset 0 0 0 1.5px var(--lcdEdge);
@@ -117,28 +124,31 @@
   #ind span.h{font-size:8px}
   /* 수식 영역은 세로로도 스크롤된다 — 중첩 분수가 액정보다 커져도 반쪽이 잘리지 않고,
      커서가 항상 보이도록 JS가 scrollTop/scrollLeft를 따라간다. 스크롤바는 숨긴다. */
-  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:4px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:7px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
   #exprBox::-webkit-scrollbar{display:none}
   /* 글자 크기는 JS(fitExpr)가 --exFs 로 줄여 넣는다 — 중첩 분수가 액정 높이를 넘으면
      비율을 낮춰 통째로 들어오게 한다. */
-  #expr{display:inline-flex;align-items:flex-end;vertical-align:top;white-space:nowrap;font-size:var(--exFs,20px);line-height:1.2;letter-spacing:.2px;min-height:22px;padding-right:2px;color:var(--ink2)}
+  #expr{display:inline-flex;align-items:flex-end;vertical-align:top;white-space:nowrap;font-size:var(--exFs,23px);line-height:1.2;letter-spacing:.2px;min-height:22px;padding-right:2px;color:var(--ink2)}
   .tok{white-space:pre}
   /* 커서는 지금 글자 크기에 맞춘다 — 분수·루트 안에서도 실물처럼 줄 높이만 차지한다 */
   .cur{display:inline-block;width:2px;height:.9em;background:var(--blue);margin:0 .6px;transform:translateY(.15em);animation:blink 1.05s steps(1,end) infinite;border-radius:1px}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:1}} /* solid like the real cursor */
-  #result{height:34px;min-height:34px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:29px;line-height:33px;letter-spacing:0;white-space:nowrap;overflow:hidden;font-weight:600;color:var(--ink)}
+  #result{height:var(--resLH);min-height:var(--resLH);display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:var(--resFs);line-height:calc(var(--resLH) - 1px);letter-spacing:0;white-space:nowrap;overflow:hidden;font-weight:600;color:var(--ink)}
   /* 수식을 입력하는 동안(결과 줄이 비어 있을 때) 중첩 분수가 들어오도록 결과 줄 높이를 잠시 내준다 */
   #lcd.tight #result{height:14px;min-height:14px}
-  #result.small{font-size:21px;line-height:33px}
-  #result.tiny{font-size:17px;line-height:33px}
-  #result.err{font-size:19px}
+  #result.small{font-size:calc(var(--resFs) * .74);line-height:calc(var(--resLH) - 1px)}
+  #result.tiny{font-size:calc(var(--resFs) * .6);line-height:calc(var(--resLH) - 1px)}
+  #result.err{font-size:calc(var(--resFs) * .66)}
   #result .fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 1px;font-size:.56em;line-height:1.02;transform:none}
   /* 분수 결과는 위아래 두 줄이라 34px 줄에 꼭 맞지 않는다 — 넘길 때만 3px 더 쓰고,
      나머지 결과(십진수)는 예전 그대로 34px */
-  #result.hasfr{height:37px;min-height:37px}
+  #result.hasfr{height:calc(var(--resLH) + 3px);min-height:calc(var(--resLH) + 3px)}
   #result .fr .frn{border-bottom:1.6px solid currentColor;padding:0 2px 1px}
   #result .fr .frd{padding:1px 2px 0}
-  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 1px;line-height:1.0;font-size:.66em;transform:translateY(-.16em)}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 1px;line-height:1.0;font-size:.71em;transform:translateY(-.16em)}
+  /* 분수 안에 다시 들어간 분수·루트는 한 단계 덜 줄인다 — 4중첩에서도 속 글자가 읽히게 */
+  #expr .fr .fr{font-size:.74em}
+  #expr .fr .fr .fr{font-size:.78em}
   .fr .frn{border-bottom:1.5px solid currentColor;padding:0 2px 1px;min-width:7px;min-height:9px;text-align:center}
   .fr .frd{padding:1px 2px 0;min-width:7px;min-height:9px;text-align:center}
   /* 수식 영역 안에서는 빈 칸 높이도 글자에 비례한다 — 중첩 분수가 작아져도 같이 줄어 잘림이 없다 */
@@ -166,7 +176,7 @@
   /* 9줄을 남은 높이에 똑같이 나눠 넣는다 — 각 줄은 minmax(0,1fr)이라
      내용(라벨·키)이 커져도 줄 높이를 밀어내지 못한다. */
   #keys{grid-row:2;display:grid;grid-template-rows:repeat(9,minmax(0,1fr));gap:var(--keysGap);
-    margin-top:6px;min-height:0;overflow:hidden;position:relative;z-index:1}
+    margin-top:5px;min-height:0;overflow:hidden;position:relative;z-index:1}
   .row{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--rowGap);min-height:0;align-content:stretch}
   .row.n5{grid-template-columns:repeat(5,1fr);gap:var(--n5Gap)}
   .cell{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -1502,7 +1512,7 @@ function renderExpr(){
    2) 넘치면, 결과 줄이 비어 있을 때만(수식 입력 중) 결과 줄 높이를 잠시 빌려 더 넣어 본다.
    3) 그래도 넘치면 글자 크기를 비율로 줄여 통째로 들어오게 하고(최소 .62배),
       최소 크기에서도 넘치면 세로 스크롤 + 커서 따라가기로 반쪽이 잘리지 않게 한다. */
-var EXPR_FS=20, EXPR_MIN_SCALE=.62;
+var EXPR_FS=23, EXPR_MIN_SCALE=.62;
 /* 수식 영역 안 실제 그림(자식 전부)의 위·아래 끝 — 분수는 transform으로 살짝 띄워 그려지므로
    레이아웃 높이 대신 보이는 경계로 재야 반쪽 잘림을 정확히 잡는다. */
 function exprBounds(){
@@ -1527,6 +1537,8 @@ function fitExpr(){
   var lcd=$('#lcd'), box=$('#exprBox'), ex=$('#expr');
   lcd.classList.remove('tight');
   ex.style.fontSize='';
+  /* 기본 크기는 CSS 변수(--exFs)가 정한다 — 기기·화면 높이에 따라 달라진다 */
+  var base=parseFloat(getComputedStyle(ex).fontSize)||EXPR_FS;
   var o=exprOverflow();
   if(o.over<=0.5){ box.scrollTop=0; return; }
   /* 결과 줄이 비어 있으면(수식 입력 중) 그 높이를 수식에 내준다 */
@@ -1535,10 +1547,10 @@ function fitExpr(){
     o=exprOverflow();
     if(o.over<=0.5){ box.scrollTop=0; return; }
   }
-  var k=1, avail=box.clientHeight;
+  var k=1, avail=Math.max(1, box.getBoundingClientRect().height);
   for(var i=0;i<6&&k>EXPR_MIN_SCALE;i++){
     k=Math.max(EXPR_MIN_SCALE, Math.min(1, k*avail/(o.b.h+o.over)));
-    ex.style.fontSize=(EXPR_FS*k).toFixed(2)+'px';
+    ex.style.fontSize=(base*k).toFixed(2)+'px';
     o=exprOverflow();
     if(o.over<=0.5) break;
   }
@@ -1571,8 +1583,8 @@ function renderResult(){
   e.innerHTML=html;
   e.classList.toggle('hasfr',!!e.querySelector('.fr'));
   var len=e.textContent.length;
-  if(len>16) e.classList.add('tiny');
-  else if(len>11) e.classList.add('small');
+  if(len>17) e.classList.add('tiny');
+  else if(len>13) e.classList.add('small');
 }
 
 function renderMenu(){
