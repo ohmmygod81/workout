@@ -7,9 +7,9 @@
 <meta name="description" content="카시오 fx-570ES PLUS 공학용 계산기 웹 버전 — 복소수·극좌표·삼각함수·분수">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="fx-570ES PLUS">
-<meta name="theme-color" content="#F2F2F7">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -42,6 +42,13 @@
     /* iOS가 글자를 임의로 부풀리면 줄 높이가 커져 마지막 줄이 화면 밖으로 밀린다 → 배율 고정 */
     -webkit-text-size-adjust:100%;text-size-adjust:100%;
     -webkit-user-select:none;user-select:none;touch-action:manipulation}
+  /* 상단 상태바(시간·배터리) 뒤를 순수 검정으로 채우는 띠.
+     홈 화면 앱(standalone)에서만 보인다 — 상태바가 화면 위에 겹치는 black-translucent
+     모드에서는 이 띠가 상태바 글자(흰색) 뒤를 받쳐 주고, 안전 여백(sat)까지 덮어
+     계산기 본체 위에 회색 틈이 남지 않는다. */
+  #statusbarFill{display:none;position:fixed;left:0;right:0;top:0;
+    height:calc(var(--sat,0px) + 2px);background:#000000;z-index:60;pointer-events:none}
+  @media all and (display-mode:standalone){#statusbarFill{display:block}}
   /* 애플 화이트 통합 바탕 — 상태바 아래부터 홈 인디케이터 끝까지 한 면으로 채운다 */
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
     padding:calc(var(--sat,0px) + 4px) 0 calc(var(--sab,0px) + 4px);
@@ -211,6 +218,7 @@ try{ if(window.self===window.top && (window.innerWidth||0)<700){ document.docume
 </script>
 </head>
 <body>
+<div id="statusbarFill" aria-hidden="true"></div>
 <div id="stage">
   <div id="device">
     <div id="calc">
