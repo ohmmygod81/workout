@@ -147,3 +147,15 @@ table.thtbl td.l { font-family: inherit; }
   table.thtbl th { font-size: 12px; }
   .thc { margin: 16px 0 22px; }
 }
+
+/* ── 이론만 있는 과목(전기설비기술기준) : 문제 번호·진행 숫자 숨김 ── */
+#exam-root [data-only] .sr,
+#exam-root [data-only] .sw,
+#exam-root [data-only] .tr,
+#exam-root .parthead .pr.thpr { }
+#exam-root #snparts[data-only] .sr,
+#exam-root #snparts[data-only] .sw { display: none; }
+#exam-root #toc[data-only] .tr { display: none; }
+
+/* 이론만 과목에서 숨기는 도구 */
+#exam-root .tonly-off { display: none !important; }

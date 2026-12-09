@@ -87,7 +87,8 @@
     var closed = isClosed(sid, p.k);
     var n = (p.items || []).length;
     var h = ['<div class="thc' + (p.only ? ' only' : '') + (closed ? ' closed' : '') +
-      '" data-sid="' + sid + '" data-k="' + p.k + '">'];
+      '" data-sid="' + sid + '" data-k="' + p.k + '"' +
+      (p.pg ? ' data-pg="' + p.pg[0] + '–' + p.pg[1] + '"' : '') + '>'];
     h.push('<button type="button" class="thh" aria-expanded="' + (closed ? 'false' : 'true') + '">' +
       '<span class="thi" aria-hidden="true">📖</span>' +
       '<span class="tht">PART ' + pad2(p.k) + ' 이론</span>' +
@@ -171,7 +172,7 @@
     return any;
   }
 
-  /* 이론만 있는 과목(kec)의 과목 탭 숫자를 '이론'으로, PART 번호 칩에 책 아이콘 */
+  /* 이론만 있는 과목(kec)의 표시 정리 — 과목 탭 숫자·PART 번호·진행 숫자를 숨긴다 */
   function decorate() {
     var books = document.querySelectorAll('#exam-root .book[data-sid]');
     for (var i = 0; i < books.length; i++) {
@@ -181,6 +182,35 @@
       for (var j = 0; j < btns.length; j++) btns[j].textContent = '이론';
       var pml = document.querySelectorAll('.pmlive[data-sid="' + sid + '"]');
       for (var k = 0; k < pml.length; k++) pml[k].textContent = '이론만';
+      var prs = books[i].querySelectorAll('.parthead .pr');
+      for (var m = 0; m < prs.length; m++) {
+        if (prs[m].textContent.indexOf('이론') < 0) {
+          prs[m].textContent = '이론 정리';
+          prs[m].classList.add('thpr');
+        }
+      }
+    }
+    patchOnlyNav();
+  }
+
+  /* 이론만 과목일 때 목차·PART 숫자를 CSS로 숨긴다 */
+  function patchOnlyNav() {
+    var act = document.querySelector('#exam-root .sb.on');
+    var sid = act ? act.dataset.sid : '';
+    var book = sid ? document.querySelector('#exam-root .book[data-sid="' + sid + '"]') : null;
+    var only = !!(book && DATA[sid] && !book.querySelectorAll('.q').length);
+    var ids = ['snparts', 'toc', 'chips', 'chiprow'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      if (only) el.setAttribute('data-only', '1'); else el.removeAttribute('data-only');
+    }
+    /* 회독·필터·오답 도구는 문제가 있는 과목에서만 의미가 있다 */
+    var hideSel = ['.rpanel', '#rbar', '#tools', '#sall', '#tnote'];
+    for (var j = 0; j < hideSel.length; j++) {
+      var h = document.querySelector('#exam-root ' + hideSel[j]);
+      if (!h) continue;
+      if (only) h.classList.add('tonly-off'); else h.classList.remove('tonly-off');
     }
   }
 
@@ -257,6 +287,18 @@
           if (n >= 12) clearInterval(t);
         }, 400);
         setTimeout(function () { if (obs) obs.disconnect(); }, 12000);
+        /* 목차·사이드바가 다시 그려질 때 ‘이론만 과목’ 표시를 유지한다 */
+        var navT = 0;
+        try {
+          var navObs = new MutationObserver(function () {
+            if (navT) return;
+            navT = setTimeout(function () { navT = 0; patchOnlyNav(); }, 200);
+          });
+          ['snparts', 'toc', 'chips', 'chiprow', 'subjbar', 'ssubj'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) navObs.observe(el, { childList: true, subtree: true });
+          });
+        } catch (e) { }
       })
       .catch(function () { /* 이론 파일이 없으면 기존 앱 그대로 */ });
   }
