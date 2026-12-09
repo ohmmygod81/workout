@@ -115,22 +115,34 @@
   #ind span{opacity:0;transition:opacity .06s}
   #ind span.on{opacity:1}
   #ind span.h{font-size:8px}
-  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  /* 수식 영역은 세로로도 스크롤된다 — 중첩 분수가 액정보다 커져도 반쪽이 잘리지 않고,
+     커서가 항상 보이도록 JS가 scrollTop/scrollLeft를 따라간다. 스크롤바는 숨긴다. */
+  #exprBox{flex:1;display:flex;align-items:flex-start;padding-top:4px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
   #exprBox::-webkit-scrollbar{display:none}
-  #expr{display:inline-flex;align-items:flex-end;vertical-align:top;white-space:nowrap;font-size:20px;line-height:1.2;letter-spacing:.2px;min-height:22px;padding-right:2px;color:var(--ink2)}
+  /* 글자 크기는 JS(fitExpr)가 --exFs 로 줄여 넣는다 — 중첩 분수가 액정 높이를 넘으면
+     비율을 낮춰 통째로 들어오게 한다. */
+  #expr{display:inline-flex;align-items:flex-end;vertical-align:top;white-space:nowrap;font-size:var(--exFs,20px);line-height:1.2;letter-spacing:.2px;min-height:22px;padding-right:2px;color:var(--ink2)}
   .tok{white-space:pre}
-  .cur{display:inline-block;width:2px;height:18px;background:var(--blue);margin:0 .6px;transform:translateY(3px);animation:blink 1.05s steps(1,end) infinite;border-radius:1px}
+  /* 커서는 지금 글자 크기에 맞춘다 — 분수·루트 안에서도 실물처럼 줄 높이만 차지한다 */
+  .cur{display:inline-block;width:2px;height:.9em;background:var(--blue);margin:0 .6px;transform:translateY(.15em);animation:blink 1.05s steps(1,end) infinite;border-radius:1px}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:1}} /* solid like the real cursor */
   #result{height:34px;min-height:34px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:29px;line-height:33px;letter-spacing:0;white-space:nowrap;overflow:hidden;font-weight:600;color:var(--ink)}
+  /* 수식을 입력하는 동안(결과 줄이 비어 있을 때) 중첩 분수가 들어오도록 결과 줄 높이를 잠시 내준다 */
+  #lcd.tight #result{height:14px;min-height:14px}
   #result.small{font-size:21px;line-height:33px}
   #result.tiny{font-size:17px;line-height:33px}
   #result.err{font-size:19px}
-  #result .fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 1px;font-size:.56em;line-height:1.02}
+  #result .fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 1px;font-size:.56em;line-height:1.02;transform:none}
+  /* 분수 결과는 위아래 두 줄이라 34px 줄에 꼭 맞지 않는다 — 넘길 때만 3px 더 쓰고,
+     나머지 결과(십진수)는 예전 그대로 34px */
+  #result.hasfr{height:37px;min-height:37px}
   #result .fr .frn{border-bottom:1.6px solid currentColor;padding:0 2px 1px}
   #result .fr .frd{padding:1px 2px 0}
   .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 1px;line-height:1.0;font-size:.66em;transform:translateY(-.16em)}
   .fr .frn{border-bottom:1.5px solid currentColor;padding:0 2px 1px;min-width:7px;min-height:9px;text-align:center}
   .fr .frd{padding:1px 2px 0;min-width:7px;min-height:9px;text-align:center}
+  /* 수식 영역 안에서는 빈 칸 높이도 글자에 비례한다 — 중첩 분수가 작아져도 같이 줄어 잘림이 없다 */
+  #expr .fr .frn,#expr .fr .frd{min-height:.68em}
   sup{font-size:.6em;line-height:0;vertical-align:baseline;position:relative;top:-.42em;margin-left:.02em}
   .box{display:inline-block;width:.72em;height:.72em;border:1.4px solid currentColor;border-radius:2px;vertical-align:-.02em;margin-left:.05em}
   .box.empty{border-color:rgba(10,10,10,.35)}
@@ -141,7 +153,7 @@
   .rad .rs{display:flex;align-items:flex-end;font-size:.95em;line-height:1;padding-bottom:.04em}
   .rad .rb{display:inline-flex;align-items:flex-end;border-top:1.5px solid currentColor;padding:.02em 2px 0 1px;min-height:1.02em;min-width:.42em}
   .rad.rx .rxi{display:inline-flex;align-items:flex-end;font-size:.5em;line-height:1;position:relative;top:-.62em;padding-right:.02em;min-width:.42em}
-  .cur.cursm{height:12px;transform:translateY(1px);width:1.6px}
+  .cur.cursm{height:.95em;transform:translateY(.05em);width:1.6px}
   #menu{position:absolute;left:10px;right:10px;top:10px;bottom:8px;display:none;flex-direction:column;justify-content:center;gap:1px;font-size:12px;line-height:1.45;color:var(--ink2)}
   #menu.show{display:flex}
   #menu .mrow{display:flex;justify-content:space-between;padding:0 4px}
@@ -1480,13 +1492,69 @@ function renderExpr(){
   var frag=buildRange(0,S.tokens.length,false);
   box.innerHTML='';
   box.appendChild(frag);
-  var host=$('#exprBox');
-  var c=box.querySelector('.cur');
-  if(c){
-    var left=c.offsetLeft;
-    if(left>host.scrollLeft+host.clientWidth-26) host.scrollLeft=left-host.clientWidth+26;
-    else if(left<host.scrollLeft+10) host.scrollLeft=Math.max(0,left-10);
+  fitExpr();
+  scrollExprCursor();
+}
+
+/* ---------- 액정 수식 맞춤 ----------
+   중첩 분수(분수 안의 루트·분수·×10ⁿ)는 높이가 액정보다 커지기 쉽다.
+   1) 원래 크기로 40px 안에 들어오면 그대로 둔다.
+   2) 넘치면, 결과 줄이 비어 있을 때만(수식 입력 중) 결과 줄 높이를 잠시 빌려 더 넣어 본다.
+   3) 그래도 넘치면 글자 크기를 비율로 줄여 통째로 들어오게 하고(최소 .62배),
+      최소 크기에서도 넘치면 세로 스크롤 + 커서 따라가기로 반쪽이 잘리지 않게 한다. */
+var EXPR_FS=20, EXPR_MIN_SCALE=.62;
+/* 수식 영역 안 실제 그림(자식 전부)의 위·아래 끝 — 분수는 transform으로 살짝 띄워 그려지므로
+   레이아웃 높이 대신 보이는 경계로 재야 반쪽 잘림을 정확히 잡는다. */
+function exprBounds(){
+  var ex=$('#expr'), r=ex.getBoundingClientRect();
+  var t=r.top, b=r.bottom, l=r.left, rr=r.right;
+  var all=ex.getElementsByTagName('*');
+  for(var i=0;i<all.length;i++){
+    var q=all[i].getBoundingClientRect();
+    if(!q.width&&!q.height) continue;
+    if(q.top<t) t=q.top;
+    if(q.bottom>b) b=q.bottom;
+    if(q.left<l) l=q.left;
+    if(q.right>rr) rr=q.right;
   }
+  return {t:t, b:b, l:l, r:rr, h:b-t, w:rr-l};
+}
+function exprOverflow(){
+  var box=$('#exprBox'), br=box.getBoundingClientRect(), b=exprBounds();
+  return {over:Math.max(0, br.top-b.t, b.b-br.bottom), b:b};
+}
+function fitExpr(){
+  var lcd=$('#lcd'), box=$('#exprBox'), ex=$('#expr');
+  lcd.classList.remove('tight');
+  ex.style.fontSize='';
+  var o=exprOverflow();
+  if(o.over<=0.5){ box.scrollTop=0; return; }
+  /* 결과 줄이 비어 있으면(수식 입력 중) 그 높이를 수식에 내준다 */
+  if(!((($('#result').textContent)||'').trim())){
+    lcd.classList.add('tight');
+    o=exprOverflow();
+    if(o.over<=0.5){ box.scrollTop=0; return; }
+  }
+  var k=1, avail=box.clientHeight;
+  for(var i=0;i<6&&k>EXPR_MIN_SCALE;i++){
+    k=Math.max(EXPR_MIN_SCALE, Math.min(1, k*avail/(o.b.h+o.over)));
+    ex.style.fontSize=(EXPR_FS*k).toFixed(2)+'px';
+    o=exprOverflow();
+    if(o.over<=0.5) break;
+  }
+  if(o.over<=0.5) box.scrollTop=0;
+}
+
+/* 커서가 수식 영역 밖으로 나가지 않게 가로·세로로 따라간다 */
+function scrollExprCursor(){
+  var box=$('#exprBox'), c=$('#expr').querySelector('.cur');
+  if(!c) return;
+  var br=box.getBoundingClientRect(), cr=c.getBoundingClientRect();
+  if(cr.right>br.right-24) box.scrollLeft+=(cr.right-br.right)+24;
+  else if(cr.left<br.left+8) box.scrollLeft-=(br.left+8-cr.left);
+  if(exprOverflow().over<=0.5){ box.scrollTop=0; return; }   /* 다 보이면 세로로 움직이지 않는다 */
+  if(cr.bottom>br.bottom-2) box.scrollTop+=(cr.bottom-br.bottom)+2;
+  else if(cr.top<br.top+2) box.scrollTop-=(br.top+2-cr.top);
 }
 function countMissing(){return 0;}
 function cursorEl(inSup){ var c=el('span','cur'+(inSup?' cursm':'')); if(S.done) c.style.display='none'; return c; }
@@ -1501,6 +1569,7 @@ function renderResult(){
   try{ html=fmtResult(S.R); }
   catch(err){ e.textContent='Math ERROR'; return; }
   e.innerHTML=html;
+  e.classList.toggle('hasfr',!!e.querySelector('.fr'));
   var len=e.textContent.length;
   if(len>16) e.classList.add('tiny');
   else if(len>11) e.classList.add('small');
@@ -1552,8 +1621,10 @@ function render(){
   setInd('indAng',true);
   setInd('indUp',S.histIdx>0);
   setInd('indDown',S.histIdx<S.history.length);
-  renderExpr();
+  /* 결과 줄을 먼저 그린 뒤 수식을 맞춘다 — fitExpr가 결과 줄 내용을 보고
+     높이를 내줄지 판단하기 때문 */
   renderResult();
+  renderExpr();
   renderMenu();
   $('#exprBox').style.visibility=S.menu?'hidden':'visible';
   $('#result').style.visibility=S.menu?'hidden':'visible';
