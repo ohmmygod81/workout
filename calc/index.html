@@ -464,6 +464,16 @@ function startsAtom(t){
 }
 
 function evaluate(tokens){
+  /* 붙어 있는 숫자 토큰은 실물처럼 한 수로 읽는다.
+     (수식 중간·맨 앞에 커서를 두고 숫자를 넣으면 "9|2" → 92, 곱셈이 아니다) */
+  var merged=[], mt;
+  for(var q=0;q<tokens.length;q++){
+    mt=tokens[q];
+    if(mt.k==='num'&&merged.length&&merged[merged.length-1].k==='num'){
+      merged[merged.length-1]={k:'num',s:merged[merged.length-1].s+mt.s};
+    }else merged.push(mt);
+  }
+  tokens=merged;
   var i=0;
   function peek(){return tokens[i];}
   function expr(){
@@ -968,6 +978,19 @@ function insertTok(t){
   S.cursor++;
 }
 
+/* =을 눌러 결과가 뜬 상태(S.done)에서 ◀/▶·DEL·액정 탭으로
+   방금 계산한 수식을 그대로 불러와 고칠 수 있게 한다(실물 fx-570ES PLUS REPLAY).
+   where: 'end' → 수식 맨 끝에서 편집, 'start' → 수식 맨 앞에서 편집. */
+function resumeEdit(where){
+  if(!S.done) return false;
+  S.done=false;
+  S.R=null;
+  S.error=null;
+  S.histIdx=S.history.length;
+  S.cursor=(where==='start')?0:S.tokens.length;
+  return true;
+}
+
 function inputDigit(d){
   beginInput('new');
   var prev=S.tokens[S.cursor-1];
@@ -1316,12 +1339,23 @@ function handleKey(id){
     case 'AC':
       S.tokens=[];S.cursor=0;S.done=false;S.R=null;S.error=null;S.menu=null;S.histIdx=S.history.length;S.pending=null;
       return;
-    case 'DEL': delChar(); return;
+    case 'DEL':
+      /* 결과 표시 중 DEL → 방금 수식의 마지막 글자를 지우고 바로 편집 모드 */
+      if(S.done){ resumeEdit('end'); delChar(); return; }
+      delChar(); return;
     case 'EQ': doEquals(); return;
-    case 'LEFT': if(S.cursor>0)S.cursor--; return;
-    case 'RIGHT': if(S.cursor<S.tokens.length)S.cursor++; return;
-    case 'UP': if(!moveVertical(-1)) histUp(); return;
-    case 'DOWN': if(!moveVertical(1)) histDown(); return;
+    /* 결과 표시 중 ◀ → 수식 맨 끝(커서 활성)에서 편집, ▶ → 수식 맨 앞에서 편집 */
+    case 'LEFT':
+      if(S.done){ resumeEdit('end'); return; }
+      if(S.cursor>0)S.cursor--;
+      return;
+    case 'RIGHT':
+      if(S.done){ resumeEdit('start'); return; }
+      if(S.cursor<S.tokens.length)S.cursor++;
+      return;
+    /* 결과가 떠 있을 때는 ▲▼가 곧바로 계산 기록을 오간다(실물과 같음) */
+    case 'UP': if(!S.done&&moveVertical(-1)) return; histUp(); return;
+    case 'DOWN': if(!S.done&&moveVertical(1)) return; histDown(); return;
     case 'CALC': doEquals(); return;
     case 'INTEG': flash('적분은 지원하지 않습니다'); return;
     case 'SD': toggleSD(); return;
@@ -1374,8 +1408,11 @@ function inputOp(s){
 
 function histUp(){
   if(!S.history.length) return;
-  if(S.histIdx<=0) return;
-  S.histIdx--;
+  var idx=S.histIdx;
+  /* 결과가 떠 있을 때 첫 ▲는 '그 전 계산'부터 — 실물처럼 한 번에 하나씩 거슬러 오른다 */
+  if(S.done&&idx>=S.history.length&&S.history.length>1) idx=S.history.length-1;
+  if(idx<=0) return;
+  S.histIdx=idx-1;
   var h=S.history[S.histIdx];
   S.tokens=h.tokens.slice();
   S.cursor=S.tokens.length;
@@ -1389,7 +1426,8 @@ function histDown(){
     S.histIdx++;
     var h=S.history[S.histIdx];
     S.tokens=h.tokens.slice();S.cursor=S.tokens.length;S.R=h.R;S.done=true;S.error=null;
-  }else{
+  }else if(S.done&&S.histIdx<S.history.length){
+    /* 기록 보기에서 마지막 다음 → 빈 화면(새 계산). 수식 입력 중에는 지우지 않는다 */
     S.histIdx=S.history.length;
     S.tokens=[];S.cursor=0;S.R=null;S.done=false;
   }
@@ -1761,6 +1799,20 @@ document.addEventListener('click',function(ev){
   setTimeout(function(){ t.classList.remove('press'); },90);
   press(id);
 }, false);
+
+/* 액정(수식·결과)을 직접 터치 → 결과 표시를 닫고 방금 수식 끝에서 편집(모바일 편의) */
+(function(){
+  var lcd=document.getElementById('lcd');
+  if(!lcd) return;
+  lcd.addEventListener('pointerdown',function(ev){
+    if(!S.power||S.menu) return;
+    if(ev.target.closest&&ev.target.closest('[data-k]')) return;
+    if(!S.done) return;
+    if(S.flashText){ S.flashText=null; clearTimeout(flashTimer); }
+    resumeEdit('end');
+    render();
+  },{passive:true});
+})();
 
 document.addEventListener('keydown',function(e){
   var k=e.key, id=null;
