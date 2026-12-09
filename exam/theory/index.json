@@ -1,7 +1,78 @@
 {
-  "version": 1,
-  "note": "25년 개정판 『전기기사 필기 치트키 F』(207쪽) 이론 정리 — 원본 PDF PART 번호 그대로",
-  "subjects": [
-    { "sid": "circuit", "file": "circuit.json", "name": "회로이론", "chapter": "CHAPTER 01", "pg": [4, 31], "parts": 14, "items": 40 }
-  ]
+ "version": 2,
+ "note": "25년 개정판 『전기기사 필기 치트키 F』(207쪽) 이론 정리 — 원본 PDF PART 번호 그대로",
+ "subjects": [
+  {
+   "sid": "circuit",
+   "file": "circuit.json",
+   "name": "회로이론",
+   "chapter": "CHAPTER 01",
+   "pg": [
+    4,
+    31
+   ],
+   "parts": 14,
+   "items": 40
+  },
+  {
+   "sid": "control",
+   "file": "control.json",
+   "name": "제어공학",
+   "chapter": "CHAPTER 02",
+   "pg": [
+    34,
+    50
+   ],
+   "parts": 9,
+   "items": 20
+  },
+  {
+   "sid": "emag",
+   "file": "emag.json",
+   "name": "전기자기학",
+   "chapter": "CHAPTER 03",
+   "pg": [
+    54,
+    95
+   ],
+   "parts": 13,
+   "items": 38
+  },
+  {
+   "sid": "machine",
+   "file": "machine.json",
+   "name": "전기기기",
+   "chapter": "CHAPTER 04",
+   "pg": [
+    100,
+    140
+   ],
+   "parts": 14,
+   "items": 44
+  },
+  {
+   "sid": "power",
+   "file": "power.json",
+   "name": "전력공학",
+   "chapter": "CHAPTER 05",
+   "pg": [
+    144,
+    178
+   ],
+   "parts": 12,
+   "items": 40
+  },
+  {
+   "sid": "kec",
+   "file": "kec.json",
+   "name": "전기설비기술기준",
+   "chapter": "CHAPTER 06",
+   "pg": [
+    182,
+    207
+   ],
+   "parts": 9,
+   "items": 36
+  }
+ ]
 }
