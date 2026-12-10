@@ -5,7 +5,7 @@
   'use strict';
 
   var MARK = ['①', '②', '③', '④'];
-  var DVER = 6;                                     /* 문제 데이터 버전 — data/*.json 이 바뀌면 올린다 */
+  var DVER = 5;                                     /* 문제 데이터 버전 — data/*.json 이 바뀌면 올린다 */
   var LSKEY = 'exam.ipad.v1';
   var APP = document.getElementById('exam-root');   /* 이 앱의 루트 — 한 페이지 안의 CBT 앱과 분리 */
   function $(id) { return document.getElementById(id); }
