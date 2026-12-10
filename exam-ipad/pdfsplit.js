@@ -323,8 +323,10 @@
 
   /* PART 카드의 '📄 p.7–8' 단추 — 그 PART를 골라 왼쪽 패널로 보여 준다 */
   function focusPart(sid, k, page) {
+    if (window.innerWidth < 1000) return false;          /* 세로 모드 — 전체 화면 보기로 넘긴다 */
     var book = books.querySelector('.book[data-sid="' + sid + '"]');
     if (!book) return false;
+    if (st.fold) setFold(false);
     if (!book.classList.contains('on')) {
       var sb = document.querySelector('#ssubj .sb[data-sid="' + sid + '"]');
       if (!sb) return false;
