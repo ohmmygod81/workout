@@ -1,6 +1,9 @@
-/* ══════════ 📄 내 이론서 PDF 뷰어 — 아이패드(exam-ipad) 전용 ══════════
+/* ══════════ 📄 내 이론서 PDF — 아이패드(exam-ipad) 전용 ══════════
    · 파일은 이 브라우저의 IndexedDB에만 저장한다(서버·GitHub에 올리지 않는다).
-   · PART 이론 카드의 '📄 p.4–5' 단추 → 그 PART 시작 페이지로 바로 이동.
+   · 두 가지로 쓴다.
+     ① 좌우 분할(기본) — 왼쪽 패널에 PART 원본 페이지를 연속 스크롤로 그린다(pdfsplit.js).
+        → 이 파일이 PDF 문서·저장소를 맡고, window.__pdfv 로 나눠 준다.
+     ② 전체 화면 — '⤢' 로 연다. 한 쪽씩 크게 보고 다른 PDF로 바꾸거나 저장을 지운다.
    · PDF가 없으면 아무것도 바꾸지 않고, 안내 문구만 남긴다. */
 (function () {
   'use strict';
@@ -15,6 +18,13 @@
     loading: false,
     savedAt: 0
   };
+
+  var listeners = [];    /* 문서가 바뀌면 알린다(분할 패널이 다시 그린다) */
+  function notify(kind) {
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](kind || 'change'); } catch (e) { }
+    }
+  }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -66,7 +76,7 @@
     });
   }
 
-  /* ───────────────────────── 화면 뼈대 ───────────────────────── */
+  /* ───────────────────────── 화면 뼈대(전체 화면 보기) ───────────────────────── */
   function buildViewer() {
     if ($('pdfv')) return;
     var d = document.createElement('div');
@@ -112,7 +122,7 @@
       else if (a === 'next') goPage(state.page + 1);
       else if (a === 'zi') setZoom(state.zoom + 0.25);
       else if (a === 'zo') setZoom(state.zoom - 0.25);
-      else if (a === 'pick') $('pvFile').click();
+      else if (a === 'pick') pick();
       else if (a === 'del') clearSaved();
       else if (a === 'close') close();
     });
@@ -156,6 +166,45 @@
     });
   }
 
+  /* 저장해 둔 PDF를 연다(이미 열려 있으면 그대로). 없으면 null */
+  var loading = null;
+  function getDoc() {
+    if (state.doc) return Promise.resolve(state.doc);
+    if (loading) return loading;
+    if (!pdfjsOK()) return Promise.reject(new Error('pdf.js를 불러오지 못했습니다'));
+    loading = idbGet().then(function (rec) {
+      if (!rec || !rec.data) return null;
+      return loadFromBytes(rec.data, rec.name, rec.size).then(function (doc) {
+        state.savedAt = rec.savedAt || 0;
+        notify('load');
+        return doc;
+      });
+    }).then(function (d) { loading = null; return d; }, function (e) { loading = null; throw e; });
+    return loading;
+  }
+
+  /* 파일을 골라 저장하고 연다 — 분할 패널·전체 화면 모두 이 저장소를 쓴다 */
+  function saveFile(f) {
+    if (!f) return Promise.reject(new Error('파일 없음'));
+    return f.arrayBuffer().then(function (buf) {
+      return idbPut({ data: buf, name: f.name, size: f.size, savedAt: Date.now() })
+        .then(function () {
+          if (state.doc && state.doc.destroy) { try { state.doc.destroy(); } catch (e) { } }
+          state.doc = null;
+          return loadFromBytes(buf, f.name, f.size);
+        });
+    }).then(function (doc) {
+      state.savedAt = Date.now();
+      return doc;
+    });
+  }
+
+  function pick() {
+    buildViewer();
+    var fi = $('pvFile');
+    if (fi) fi.click();
+  }
+
   function openAt(page, label) {
     buildViewer();
     state.label = label || '';
@@ -179,6 +228,7 @@
       return loadFromBytes(rec.data, rec.name, rec.size).then(function () {
         state.savedAt = rec.savedAt || 0;
         goPage(page || 1);
+        notify('load');
       });
     }).catch(function (err) {
       showEmpty(err);
@@ -204,15 +254,14 @@
     $('pvMsg').hidden = false;
     $('pvCanvas').hidden = true;
     $('pvMsg').innerHTML = '<b>' + esc(f.name) + '</b>읽는 중…';
-    f.arrayBuffer().then(function (buf) {
-      return idbPut({ data: buf, name: f.name, size: f.size, savedAt: Date.now() })
-        .then(function () { return loadFromBytes(buf, f.name, f.size); });
-    }).then(function () {
+    saveFile(f).then(function () {
       toast('PDF를 이 기기에 저장했어요 · 다음부터 자동으로 열립니다');
       decorate();
       goPage(state.page || 1);
+      notify('pick');
     }).catch(function (err) {
       showEmpty(err);
+      notify('error');
     });
   }
 
@@ -223,6 +272,7 @@
       showEmpty();
       decorate();
       toast('이 기기에 저장한 PDF를 지웠어요');
+      notify('clear');
     }).catch(function () { });
   }
 
@@ -371,10 +421,12 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();               /* 카드 접기/펼치기와 분리 */
         e.preventDefault();
-        var sid2 = this.dataset.sid, k = this.dataset.k;
+        var sid2 = this.dataset.sid, k = +this.dataset.k;
         var nm = (CARDS[sid2] || {}).name || '';
         var rng = ((CARDS[sid2] || {}).parts || {})[k];
         var pg2 = this.dataset.pg || (rng ? (rng[0] + '–' + rng[1]) : '');
+        /* 분할 패널이 있으면 그 PART를 골라 왼쪽 패널로 보여 준다 */
+        if (window.__pdfsplit && window.__pdfsplit.focusPart(sid2, k, +this.dataset.page)) return;
         openAt(+this.dataset.page, nm + ' · PART ' + ('0' + k).slice(-2) + (pg2 ? ' · p.' + pg2 : ''));
       });
       h.appendChild(btn);
@@ -402,13 +454,30 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  /* 검증용 읽기 전용 훅 */
+  /* ── 다른 스크립트(분할 패널)가 쓰는 공용 저장소 ── */
+  try {
+    window.__pdfv = {
+      state: state,
+      doc: function () { return state.doc; },
+      name: function () { return state.name; },
+      getDoc: getDoc,
+      saveFile: saveFile,
+      pick: pick,
+      clear: clearSaved,
+      openModal: openAt,
+      onChange: function (fn) { if (typeof fn === 'function') listeners.push(fn); },
+      pages: function () { return state.doc ? state.doc.numPages : 0; }
+    };
+  } catch (e) { }
+
+  /* 검증용 읽기 전용 훅(예전 이름 유지) */
   try {
     window.__pdfviewer = {
       state: state,
       openAt: openAt,
       goPage: goPage,
-      decorate: decorate
+      decorate: decorate,
+      getDoc: getDoc
     };
   } catch (e) { }
 })();
