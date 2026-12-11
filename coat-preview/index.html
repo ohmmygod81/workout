@@ -124,25 +124,6 @@ body{
 }
 .nav-btn.active .nav-badge{background:var(--cobalt); color:#fff;}
 .nav-btn:hover .nav-badge{background:rgba(255,255,255,.20); color:#fff;}
-.sb-shift{
-  position:relative; z-index:1; margin:0 14px 14px; padding:13px 14px 14px;
-  border-radius:12px; border:1px solid rgba(96,165,250,.30);
-  background:linear-gradient(150deg,rgba(37,99,235,.26),rgba(37,99,235,.05));
-}
-.sb-shift-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px;}
-.sb-shift-label{font-size:9.5px; font-weight:800; letter-spacing:.09em; color:#9db3d2;}
-.sb-shift-date{font-size:10px; font-weight:700; color:#8195b2; font-variant-numeric:tabular-nums;}
-.sb-shift-value{display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; color:#fff; letter-spacing:-.2px;}
-.sb-shift-badge{
-  display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
-  border-radius:8px; font-size:12px; font-weight:800; flex-shrink:0;
-}
-.sb-shift-badge.sh-day{background:#1d4ed8; color:#fff; box-shadow:0 0 0 1px rgba(147,197,253,.55);}
-.sb-shift-badge.sh-night{background:#5b21b6; color:#fff; box-shadow:0 0 0 1px rgba(196,181,253,.55);}
-.sb-shift-badge.sh-off{background:#334155; color:#cbd5e1; box-shadow:0 0 0 1px rgba(148,163,184,.45);}
-.sb-foot{padding:15px 20px 18px; border-top:1px solid rgba(255,255,255,.07); position:relative; z-index:1;}
-.sb-sync{display:flex; align-items:center; gap:8px; font-size:10.5px; font-weight:600; color:#8fa0b8; letter-spacing:-.1px;}
-.sb-sync .dot{width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 0 3px rgba(52,211,153,.16); flex-shrink:0;}
 .sb-backdrop{display:none;}
 
 /* ═══════════ MAIN / TOPBAR ═══════════ */
@@ -403,13 +384,6 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   padding:0 6px; border-radius:7px; background:var(--cobalt); color:#fff; font-weight:800;
   box-shadow:0 6px 12px -7px rgba(37,99,235,.95);
 }
-.cell-shift{
-  flex-shrink:0; font-size:9.5px; font-weight:800; line-height:1; letter-spacing:0;
-  padding:3px 5px; border-radius:5px; border:1px solid transparent;
-}
-.cell-shift.sh-day{color:#1d4ed8; background:#e7efff; border-color:#d3e0ff;}
-.cell-shift.sh-night{color:#5b21b6; background:#f2ecff; border-color:#e4daff;}
-.cell-shift.sh-off{color:#64748b; background:#f1f5f9; border-color:#e2e8f0;}
 .cal-ev{
   display:block; padding:2px 6px; margin-top:3px; border-radius:5px; border-left:3px solid transparent;
   font-size:10.5px; font-weight:700; line-height:1.45; letter-spacing:-.15px;
@@ -615,8 +589,6 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   .nav-btn{justify-content:center; padding:8px; gap:0;}
   .nav-txt{display:none;}
   .nav-badge{display:none;}
-  .sb-shift{display:none;}
-  .sb-foot{display:none;}
   .stat-grid{grid-template-columns:repeat(2,1fr);}
   .form-group{flex:1 1 45%;}
   .form-group.wide{flex:1 1 100%;}
@@ -656,7 +628,6 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   .cal-week-row{gap:5px;}
   .cal-cell{min-height:80px; padding:5px 5px 6px; border-radius:8px;}
   .cal-ev{font-size:9.5px; padding:1px 4px; border-left-width:2px;}
-  .cell-shift{font-size:8.5px; padding:2px 4px;}
   .cal-legend{display:none;}
   .edit-modal-box{max-height:calc(100vh - 24px);}
   .modal-bg,.edit-modal-bg{padding:12px;}
@@ -768,20 +739,6 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
     </button>
   </nav>
 
-  <div class="sb-shift" id="sbShift">
-    <div class="sb-shift-top">
-      <span class="sb-shift-label">오늘 근무</span>
-      <span class="sb-shift-date" id="sbShiftDate">—</span>
-    </div>
-    <div class="sb-shift-value">
-      <span class="sb-shift-badge sh-off" id="sbShiftBadge">휴</span>
-      <span id="sbShiftText">—</span>
-    </div>
-  </div>
-
-  <div class="sb-foot">
-    <div class="sb-sync"><span class="dot"></span><span>코팅반 Note · 실시간 동기화</span></div>
-  </div>
 </aside>
 <div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar()"></div>
 
@@ -1020,9 +977,6 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
             <div class="cal-legend">
               <span><i style="background:#ec4899;"></i>근태</span>
               <span><i style="background:#3b82f6;"></i>일정</span>
-              <span><i style="background:#e7efff;border:1px solid #d3e0ff;"></i>주</span>
-              <span><i style="background:#f2ecff;border:1px solid #e4daff;"></i>야</span>
-              <span><i style="background:#f1f5f9;border:1px solid #e2e8f0;"></i>휴</span>
             </div>
             <button class="btn-excel btn-sm" onclick="exportAttSchExcel()" style="margin-left:6px;">
               <svg class="ic"><use href="#i-download"></use></svg> 엑셀 저장
@@ -1410,34 +1364,9 @@ const ADMIN_PW = '2580';
 // ── 인라인 SVG 아이콘 헬퍼 (상단 스프라이트 심볼 참조) ──
 const IC = (name, cls) => `<svg class="ic${cls ? ' ' + cls : ''}"><use href="#i-${name}"></use></svg>`;
 
-/* ════ 교대 근무 계산 (12일 주기: 휴2 · 주4 · 휴2 · 야4) ════
-   기준: 2026-11-19(목) = 휴무 1일차 (coat-m / 코팅반 Note와 동일 기준)
-   날짜 문자열을 UTC 자정으로 환산해 일수 차이만 사용하므로
-   브라우저 로컬 타임존/서머타임과 무관하게 날짜가 밀리지 않습니다. */
 /* 목록 배지 색상표 (캘린더 칩과 동일한 톤) */
 const ATT_TYPE_BADGE = {'연차':'ba','오전반차':'bw','오후반차':'bw','시간차':'bp','출근미기찰':'bc','퇴근미기찰':'bc'};
 const SCH_CAT_BADGE = {'교육':'ba','면담':'bw','일정':'bs','기타':'bp'};
-
-const SHIFT_CYCLE_START = Date.UTC(2026, 10, 19);
-function shiftInfoForDate(dateStr){
-  if(!dateStr) return null;
-  const p = String(dateStr).split('-').map(Number);
-  if(p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
-  const dayUTC = Date.UTC(p[0], p[1] - 1, p[2]);
-  const idx = ((Math.round((dayUTC - SHIFT_CYCLE_START) / 86400000) % 12) + 12) % 12;
-  let kind, day;
-  if(idx < 2){ kind = 'off'; day = idx + 1; }        // 휴무 1~2일차
-  else if(idx < 6){ kind = 'day'; day = idx - 1; }   // 주간 1~4일차
-  else if(idx < 8){ kind = 'off'; day = idx - 5; }   // 휴무 1~2일차
-  else { kind = 'night'; day = idx - 7; }            // 야간 1~4일차
-  const label = kind === 'off' ? '휴무' : kind === 'day' ? '주간' : '야간';
-  return {
-    kind, day,
-    char: kind === 'off' ? '휴' : kind === 'day' ? '주' : '야',
-    cls: 'sh-' + kind,
-    full: label + ' ' + day + '일차'
-  };
-}
 
 function getTogglePW(){
   const d = new Date();
@@ -1530,7 +1459,7 @@ function switchPage(page){
   
   const titles = {attendance:'개인 근태 등록', schedule:'일정 등록', calendar:'근태/일정 현황 달력', trouble:'TROUBLE 내역취합', notice:'중요전달 사항'};
   
-  const subtitles = {attendance:'팀원의 근무 현황을 기록하고 관리합니다', schedule:'주요 일정과 미팅을 등록합니다', calendar:'월별 근태·일정과 교대 근무(휴2·주4·휴2·야4)를 한눈에 확인합니다', trouble:'설비·조액·공정 트러블과 조치 사항을 기록합니다', notice:'팀원에게 전달할 중요 사항을 등록·관리합니다'};
+  const subtitles = {attendance:'팀원의 근무 현황을 기록하고 관리합니다', schedule:'주요 일정과 미팅을 등록합니다', calendar:'월별 근태·일정을 한눈에 확인합니다', trouble:'설비·조액·공정 트러블과 조치 사항을 기록합니다', notice:'팀원에게 전달할 중요 사항을 등록·관리합니다'};
   
   const crumbEl = document.getElementById('pageCrumb');
   
@@ -2064,14 +1993,9 @@ function renderUnifiedCalendar(){
     }).join('');
     
     const col = (fd + d - 1) % 7; // 0=일 ... 6=토
-    const shInfo = shiftInfoForDate(date);
-    const shiftHtml = shInfo
-      ? `<span class="cell-shift ${shInfo.cls}" title="${shInfo.full}">${shInfo.char}</span>`
-      : '';
     html+=`<div class="cal-cell ${date===today?'today':''}" title="${allEventsInfo}">
       <div class="cell-top">
         <span class="cell-num ${col===0?'sun':col===6?'sat':''} ${date===today?'today-num':''}">${d}</span>
-        ${shiftHtml}
       </div>
       ${eventHtml}
     </div>`;
@@ -2102,9 +2026,8 @@ function renderUnifiedCalendar(){
   
   let todayScheduleHtml = '';
   const dayStr = String(d).padStart(2, '0');
-  const todayShift = shiftInfoForDate(today);
   document.getElementById('today-date-label').textContent =
-    `오늘 (${month}월 ${dayStr}일, ${dayName}요일)` + (todayShift ? ` · ${todayShift.full}` : '');
+    `오늘 (${month}월 ${dayStr}일, ${dayName}요일)`;
   
   if (todayAttEvents.length === 0 && todaySchEvents.length === 0) {
     todayScheduleHtml = '<div class="today-none">오늘 등록된 근태·일정이 없습니다.</div>';
@@ -2751,23 +2674,6 @@ window.onload=async ()=>{
   }
   tick();
   setInterval(tick, 15000);
-
-  /* 오늘 교대 근무 표시 (12일 주기 계산은 본 스크립트의 shiftInfoForDate 사용) */
-  try{
-    var todayKR = getTodayKR();
-    var si = shiftInfoForDate(todayKR);
-    if(si){
-      var bg = document.getElementById('sbShiftBadge');
-      var tx = document.getElementById('sbShiftText');
-      var dt = document.getElementById('sbShiftDate');
-      if(bg){ bg.className = 'sb-shift-badge ' + si.cls; bg.textContent = si.char; }
-      if(tx) tx.textContent = si.full;
-      if(dt){
-        var pp = todayKR.split('-');
-        dt.textContent = Number(pp[1]) + '.' + pp[2];
-      }
-    }
-  }catch(e){ console.warn('교대 근무 표시 실패', e); }
 
   window.toggleSidebar = function(){
     document.body.classList.toggle('sb-open');
