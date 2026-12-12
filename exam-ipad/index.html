@@ -3,146 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="color-scheme" content="light">
-<title>전기기사 기출 · 핵심기출 525 · 아이패드</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="전기기사 기출 iPad">
+<meta name="theme-color" content="#FCFAF7">
+<meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="전기기사 필기 한 앱(아이패드 에어 가로모드) — ⚡ 전기치트키 525 + 📝 기출 2,200(2019~2026 22회차) · 좌측 사이드바에서 모드·과목·회차 전환 · 회독 체크·Skip·오답 모아보기">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
-<link rel="icon" href="apple-touch-icon.png?v=6" sizes="180x180">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=10">
-<link rel="stylesheet" href="cbt.css?v=3">
-<link rel="stylesheet" href="shell.css?v=1">
+<title>전기기사 기출 · 새 주소로 통합되었습니다 (아이패드)</title>
+<style>
+  :root{
+    --paper:#FCFAF7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#4A4744; --mut:#86868B;
+    --line:#E4E2E0; --line2:#F1EFED; --coral:#C85A53; --pink2:#FBF2F1;
+    --shadow:0 1px 2px rgba(60,40,35,.05), 0 10px 30px -16px rgba(60,40,35,.22);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
+    font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+    display:flex;align-items:center;justify-content:center;padding:28px 18px 44px;
+  }
+  .wrap{width:100%;max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--coral),#E4A6A0)}
+  .kick{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--coral)}
+  h1{margin:10px 0 6px;font-size:27px;line-height:1.24;font-weight:900;letter-spacing:-.05em}
+  .sub{margin:0;color:var(--mut);font-size:13.5px}
+  .body{margin:16px 0 0;font-size:15px;color:var(--ink2)}
+  .body b{color:var(--ink);font-weight:800}
+  .rule{height:1px;background:var(--line2);margin:22px 0 18px}
+  .lab{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
+  .links{display:grid;gap:9px}
+  a.go{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:13px 16px;
+    transition:border-color .12s,box-shadow .12s,transform .08s
+  }
+  a.go:hover{border-color:#D6CAC5;box-shadow:0 8px 24px -18px rgba(60,40,35,.35)}
+  a.go:active{transform:scale(.995)}
+  a.go .nm{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  a.go .nm em{font-style:normal;font-size:17px}
+  a.go .url{margin:0;font-size:11.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media (max-width:430px){ a.go{gap:8px;padding:12px 13px} a.go .url{font-size:10.5px} a.go .nm{font-size:14.5px} }
+  .foot{margin:18px 2px 0;font-size:11.5px;color:var(--mut);line-height:1.7}
+  .foot b{font-weight:700;color:var(--ink2)}
+</style>
 </head>
 <body>
-<!-- ══════════ ⚡ 전기치트키 525 ══════════ -->
-<div id="exam-root" class="approot">
-<aside class="side">
-  <div class="sbrand">
-    <nav class="mtabs" aria-label="문제 모드 선택">
-      <button type="button" class="mt on" data-mode="exam" aria-pressed="true">⚡ 전기치트키 <b>525</b></button>
-      <button type="button" class="mt" data-mode="cbt" aria-pressed="false">📝 기출 <b>2,200</b></button>
-    </nav>
-    <div class="skick">전기기사 필기 · 통합</div>
-    <h1>핵심 기출<b id="hcnt">525</b></h1>
-    <p class="snote">아이패드 에어 가로모드판</p>
-  </div>
-  <nav class="ssubj" id="ssubj" aria-label="과목 선택"></nav>
-  <section class="rpanel" aria-label="회독 관리">
-    <div class="rnorm" id="rnorm">
-      <div class="rrow">
-        <span class="rctl">
-          <button type="button" class="rst" data-d="-1" aria-label="회독 수 줄이기">−</button>
-          <b class="rnum"><span id="rnum2">1</span>회독</b>
-          <button type="button" class="rst" data-d="1" aria-label="회독 수 늘리기">+</button>
-        </span>
-        <span class="rprog">이번 회독 <b id="rprog">0/0</b></span>
-      </div>
-      <div class="pbar"><i id="pbarfill"></i></div>
-      <div class="rfilt" role="group" aria-label="문제 필터">
-        <button type="button" class="fb on" data-w="0">전체</button>
-        <button type="button" class="fb w1" data-w="1">틀린 <b id="fwcnt">0</b></button>
-        <button type="button" class="fb w2" data-w="2">Skip <b id="fscnt">0</b></button>
-        <button type="button" class="fb w3" data-w="3">★ <b id="fstcnt">0</b></button>
-      </div>
-      <div class="tools">
-        <button type="button" class="tool main" id="nextbtn"><span class="tb">다음 회독 시작</span><b class="nt" id="nt">2회독</b></button>
-        <button type="button" class="tool alt" id="wbtn"><span class="tb">오답 모아보기</span><b class="wn" id="wn">0</b></button>
-        <button type="button" class="tool stats" id="sbtn"><span class="tb">📊 과목별 현황</span></button>
-      </div>
-    </div>
-    <div class="rwrong" id="rwrong" hidden>
-      <b>오답 모아보기</b><span id="rwcnt">0문제</span>
-      <button type="button" class="rback" id="rback">과목으로</button>
-    </div>
-  </section>
-  <nav class="chiprow" id="chiprow" aria-label="PART 선택"></nav>
-  <nav class="snav">
-    <a class="sall" id="sall" href="#"><span>전체 문제</span><span class="cnt"><b id="sallp">0/0</b></span></a>
-    <div class="slbl">PART 목차 · 문항 번호</div>
-    <div id="snparts"></div>
-  </nav>
-  <div class="sfoot">회로이론 99 · 제어공학 51 · 전기자기학 130 · 전력공학 120 · 전기기기 125 · 도표 93장<br>「전기기사 필기 치트키」 복습 정리본</div>
-</aside>
-<main>
-<div class="wrap"><div id="todayCard" hidden></div><div id="books"><div class="loading">문제 데이터를 불러오는 중…</div></div><div id="wview" hidden></div></div>
-</main>
-<footer class="foot">
-  <span>전기기사 핵심기출 통합 · 아이패드 가로모드판</span>
-  <span>배러데이 소현쌤 「전기기사 필기 치트키」 강의 기반 개인 복습 정리본</span>
-</footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<div class="stat" id="stat" hidden>
-  <div class="statbox" role="dialog" aria-modal="true" aria-label="과목별 현황">
-    <div class="stathead"><b>📊 과목별 현황</b><span class="stmode">전기치트키 525 · 5과목</span>
-      <button type="button" class="statx" id="statx">닫기</button></div>
-    <div class="statbody" id="statbody"></div>
-  </div>
-</div>
-</div>
+<div class="wrap">
+  <div class="card">
+    <div class="kick">2027 전기기사 필기</div>
+    <h1>이 사이트는<br>새 주소로 통합되었습니다</h1>
+    <p class="sub">기출·전자책 사이트가 하나로 합쳐져 이 주소는 종료되었습니다.</p>
 
-<!-- ══════════ 📝 기출 2,200 ══════════ -->
-<div id="cbt-root" class="approot" hidden>
-<div class="app">
-  <aside class="topbar">
-    <div class="brand">
-      <nav class="mtabs" aria-label="문제 모드 선택">
-        <button type="button" class="mt" data-mode="exam" aria-pressed="false">⚡ 전기치트키 <b>525</b></button>
-        <button type="button" class="mt on" data-mode="cbt" aria-pressed="true">📝 기출 <b>2,200</b></button>
-      </nav>
-      <div class="kick">전기기사 필기 · 2019~2026 기출</div>
-      <h1>기출 CBT<span class="cnt" id="c-hcnt">2,200</span></h1>
-    </div>
-    <div class="pbox"><div class="pbar"><i id="c-pfill"></i></div><span id="c-ptext">0/100</span></div>
-    <div class="sideh">회차 <b id="c-exnow"></b></div>
-    <nav class="exbar" id="c-exbar" aria-label="회차 선택"></nav>
-    <div class="sideh">과목</div>
-    <div class="subbar" id="c-subbar" role="group" aria-label="과목 필터"></div>
-    <div class="fbar">
-      <div class="fbrow">
-        <button type="button" class="fb on" data-f="0">전체</button>
-        <button type="button" class="fb w1" data-f="1">틀린 <b id="c-fwc">0</b></button>
-        <button type="button" class="fb w2" data-f="2">Skip <b id="c-fsc">0</b></button>
-        <button type="button" class="fb w3" data-f="3">★ <b id="c-fstc">0</b></button>
-      </div>
-      <div class="fbact">
-        <button type="button" class="wbtn" id="c-wbtn">오답 <b id="c-wn">0</b></button>
-        <button type="button" class="sbtn" id="c-sbtn">📊 현황</button>
-      </div>
-    </div>
-  </aside>
-  <main id="c-main"><div class="loading">문제 데이터를 불러오는 중…</div></main>
-</div>
-<div class="sheet" id="c-sheet" hidden>
-  <div class="sheetbox" role="dialog" aria-modal="true" aria-label="오답 모아보기">
-    <div class="shead"><b>오답 모아보기</b><span id="c-scnt">0문제</span>
-      <button type="button" class="clr" id="c-wclear">오답 전체 해제</button>
-      <button type="button" class="xbtn" id="c-wback">닫기</button></div>
-    <div class="sbody" id="c-wbody"></div>
-  </div>
-</div>
-<div class="stat" id="c-stat" hidden>
-  <div class="statbox" role="dialog" aria-modal="true" aria-label="과목별 현황">
-    <div class="stathead"><b>📊 과목별 현황</b><span class="stmode" id="c-stmode"></span>
-      <button type="button" class="statx" id="c-statx">닫기</button></div>
-    <div class="scopebar" role="group" aria-label="집계 범위">
-      <button type="button" class="sc on" data-scope="ex">현재 회차</button>
-      <button type="button" class="sc" data-scope="all">전체 22회차</button>
-    </div>
-    <div class="statbody" id="c-statbody"></div>
-  </div>
-</div>
-<div class="ctoast" id="c-toast" role="status" aria-live="polite"></div>
-</div>
+    <p class="body">
+      기출 <b>2,200문제(2019~2026 · 22회차)</b>와 <b>전기치트키 743문제</b>,
+      <b>이론 치트키 27년 개정판 전자책</b>이 <b>ebook2027</b> 하나에 담겼습니다.
+      쓰시는 기기의 새 주소로 들어가 이어서 공부하세요.
+    </p>
 
-<script>window.CBT_CONF = { dataBase: '../exam/cbt-data/', imgPrefix: '../exam/cbt-img/', lsKey: 'cbt.ipad.v1', layout: 'ipad' };</script>
-<script src="app.js?v=14"></script>
-<script src="cbt.js?v=8"></script>
-<script src="shell.js?v=3"></script>
+    <div class="rule"></div>
+    <div class="lab">새 주소</div>
+    <div class="links">
+      <a class="go" href="https://ohmmygod81.github.io/ebook2027/">
+        <span class="nm"><em>📲</em> 아이패드</span>
+        <span class="url">ohmmygod81.github.io/ebook2027/</span>
+      </a>
+      <a class="go" href="https://ohmmygod81.github.io/ebook2027-iphone/">
+        <span class="nm"><em>📱</em> 아이폰</span>
+        <span class="url">ohmmygod81.github.io/ebook2027-iphone/</span>
+      </a>
+      <a class="go" href="https://ohmmygod81.github.io/ebook2027-pc/">
+        <span class="nm"><em>🖥️</em> PC</span>
+        <span class="url">ohmmygod81.github.io/ebook2027-pc/</span>
+      </a>
+    </div>
+
+    <p class="foot">
+      <b>과년도 기출</b>은 새 앱 서재의 <b>📝 과년도 기출</b> 메뉴에 있습니다 —
+      회차 목록에서 22회차 중 하나를 골라 <b>1~5싸이클 ○·△·✕</b>로 풀고,
+      <b>오답 모아보기</b>에서 틀린 문제만 모아 다시 봅니다.
+      아이폰·아이패드·PC에서 보던 자리와 회독 기록이 이어집니다.
+    </p>
+  </div>
+</div>
 </body>
 </html>
